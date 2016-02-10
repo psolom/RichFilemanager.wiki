@@ -14,6 +14,7 @@
 * [[How to open (exclusively) a given subfolder]]
 * [[How to use the Filemanager with colorbox]]
 * [[How to open the Filemanager from CKEditor in a modal window]]
+* [[How to open the Filemanager from ImperaviRedactor in a modal window]]
 * [[How to use the Filemanager from a simple textfield]]
 * [[How to allow users to have their own folder]]
 * [[How to change files and folders order in list]]
