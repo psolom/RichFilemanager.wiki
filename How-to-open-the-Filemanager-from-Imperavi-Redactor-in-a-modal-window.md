@@ -57,5 +57,5 @@ $(function()
 });
 </script>
  
-<textarea id="redactor" name="content">...</textarea>
+<textarea id="redactor" name="redactor">...</textarea>
 ```
