@@ -3,7 +3,7 @@ Note that [Imperavi Redactor](https://imperavi.com/redactor/) is a commercial WY
 It is easy to integrate Filemanager with Imperavi Redactor as a plugin.
 
 The example below assumes that you have a HTML textarea tag with id 'redactor'.
-Plugin option "fmFilemanagerOptions" is optional and was added to give an insight of how to pass params to Imperavi plugin.
+It was tested on Imperavi Redactor I v.10.2.x
 
 A full example page is given below:
 
@@ -59,3 +59,5 @@ $(function()
  
 <textarea id="redactor" name="redactor">...</textarea>
 ```
+
+Plugin option "fmFilemanagerOptions" is optional and was added to give an insight of how to pass params to Imperavi plugin.
