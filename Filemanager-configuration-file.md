@@ -51,6 +51,8 @@ The default configuration file is visible from code source repository : https://
 
 `fileRoot`. Default value _false_. The application will determine the path itself. Can be overwritten, to display a specific folder under server root or a folder not located under Server root directory. If used with `serverRoot` set to _true_, do not provide initial slash to `fileRoot` value.
 
+`fileConnector`. Default value _/connectors/(options.lang)/filemanager.(options.lang)_. Path to server-side connector script. By default the application will determine it based on `lang` option. For PHP language it would be: _/connectors/php/filemanager.php_. Can be overwritten to your own connector script path. 
+
 `baseUrl`. Default value _false_. The application will determine the path itself. Can be overwritten, to display a folder not located under Server root directory.
 
 `capabilities`. Take an array as value. By default, all capabilities handled by the application are available : _["select", "download", "rename", "move", "delete"]_. You can restrict it by suppressing some of them. 
@@ -67,9 +69,11 @@ The default configuration file is visible from code source repository : https://
 
 `allowNoExtension`: Default value is _false_. If set to _true_, allow users to upload file with no extension.
 
-`uploadPolicy`. Default value _"DISALLOW_ALL"_. takes value "ALLOW_ALL" / "DISALLOW_ALL". If is set to "DISALLOW_ALL", only files with extensions contained in _uploadRestrictions_ array will be allowed. If is set to "ALLOW_ALL", all files will be accepted for upload except for files with extensions contained in _uploadRestrictions_.
+`normalizeFilename`. Default value is _true_. Clean, transliterate and sanitize file/folder name on client-side (javascript part). There is server-side (PHP for sure) normalization implemented as well, so consider this option as an extra layer of protection. Note: doesn't impact while simple file upload (`upload.multiple` set to _false_).
 
-`uploadRestrictions`. Fix restrictions on upload checking extension files. 
+`uploadPolicy`. Default value _"DISALLOW_ALL"_. takes value "ALLOW_ALL" / "DISALLOW_ALL". If is set to "DISALLOW_ALL", only files with extensions contained in _uploadRestrictions_ array will be allowed. If is set to "ALLOW_ALL", all files will be accepted for upload except for files with extensions contained in `uploadRestrictions`.
+
+`uploadRestrictions`. Array of files extensions. Fix restrictions on upload checking extension files.  
 
 
 ## The _upload_ section

@@ -3,6 +3,7 @@
 ## Configuration
 
 * [[Filemanager configuration file]]
+* [[Filemanager global configuration]]
 * [[Specify user folder, configuration cases]]
 * [[Passing parameters to the FM]]
 * [[Security concern]]

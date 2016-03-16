@@ -1,16 +1,18 @@
 ## With current version
 
-1. Create a  _user.config.php_ file to set dynamically your folder path with session var, for example.
+1. Setup `/connectors/php/filemanager.php` file to set dynamically your folder path with session var, for example.
 
 ```php
 session_start();
+require_once('filemanager.helper.php');
 
-$folderPath = '/assets/userfiles/' . $_SESSION['userfoldername'].'/';
-$fm = new Filemanager();
+$folderPath = '/assets/userfiles/' . $_SESSION['userfoldername'] . '/';
+$fm = FmHelper::getInstance();
 $fm->setFileRoot($folderPath);
+$fm->handleRequest();
 ```
 
-Don't forget to redefined the auth() function, see example below : 
+Don't forget to redefined the auth() function, see example below: 
 
 ```php
 function auth() {

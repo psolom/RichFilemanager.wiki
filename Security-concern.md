@@ -4,29 +4,20 @@ Since the Filemanager is able to manipulate files on your server, it is necessar
 
 By default, everyone is able to use the Filemanager. This is because you want you to be able to fix your **own rules** with your **own authentication mechanism**.
 
-Deploying the Filemanager in a production environment, copy/paste the [/connectors/php/default.config.php](https://github.com/simogeo/Filemanager/blob/master/connectors/php/default.config.php) file to **/connectors/php/user.config.php** and implement your own `auth()` function  to be sure only wanted users can use it.
+After deploying the Filemanager in a production environment you should declare the `auth()` function in [/connectors/php/filemanager.php](https://github.com/simogeo/Filemanager/blob/master/connectors/php/filemanager.php) file with your own implementation to be sure only wanted users can use it.
 
-If **/connectors/php/user.config.php** exists, the default configuration file will simply be ignored.
-
-The **user.config.php** file should at least :
-
-1. declare the `auth()` function
-2. instantiate the Filemanager, named as follow : `$fm = new Filemanager();`
-
-
-
-Here comes an example of a user defined config file :
+Here comes an example of _filemanager.php_ file where session variables are used for authentication:
 
 ```php
+require_once('filemanager.helper.php');
 
-<?php
 function auth() {
-  session_start();
-  return isset($_SESSION['authenticated']) && $_SESSION['user_type'] ==  'admin';
+    session_start();
+    return isset($_SESSION['authenticated']) && $_SESSION['user_type'] == 'admin';
 }
 
-$fm = new Filemanager();
-?>
+$fm = FmHelper::getInstance();
+$fm->handleRequest();
 ```
 
 # Configuration - security options
