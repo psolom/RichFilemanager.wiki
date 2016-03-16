@@ -1,6 +1,8 @@
-Default [[Filemanager configuration file]] describes all possible options, but some settings should be defined before config file is loaded.
+Default [[Filemanager configuration file]] describes all possible options, but some settings should be defined before configuration file is loaded.
 
-For example, you may want to locate Filemanager folder in some "dynamic" folder. This is useful when "publish" Filemanager folder from some secured location. It is a common action for some server-side frameworks. For this case define `_FMConfig` global scope variable before you load plugin scripts.
+For example, you can use server-side framework which performs "publishing" of Filemanager folder from secured location to some "dynamic" folder. In this case you should define `_FMConfig` global scope variable and set `pluginPath` option before you load plugin scripts.
+Check http://stackoverflow.com/questions/2188218/relative-paths-in-javascript-in-an-external-file to get detailed information.
+
 
 ```javascript
 window._FMConfig = {
@@ -8,8 +10,8 @@ window._FMConfig = {
 };
 ```
 
-_Note_: all global options affect client-side only. Don't forget to setup your server-side connector script likewise.
+**Note**: all global options affect client-side only. Don't forget to setup the configuration file of your server-side connector likewise. For PHP connector check [/connectors/php/filemanager.config.php](https://github.com/servocoder/Filemanager/blob/master/connectors/php/filemanager.config.php) file.
 
 ## Options list
 
-`pluginPath` Default value _false_. The application will determine base plugin path as web server root directory. Can be overwritten to locale Filemanager folder in a custom location.
+`pluginPath` Default value _false_. Defined as a relative path to the displayed page by default. Can be overwritten to locale Filemanager folder in a custom location. Appropriate server-side configuration option is `fmUrl`. 

@@ -25,7 +25,7 @@ You can open a given folder by passing it into the URL with  `exclusiveFolder` p
 
 http://fm.linea21.com/index.html?exclusiveFolder=My_folder/
 
-Be careful, this will allow restrict the view but it can be changed easily by user only by changing parameter value from URL. For restricted permissions on folders please have a lookn on [[How to allow users to have their own folder ?]]
+Be careful, this will allow restrict the view but it can be changed easily by user only by changing parameter value from URL. For restricted permissions on folders please have a lookn on [[How to allow users to have their own folder]]
 
 ## Restrict the view to images
 

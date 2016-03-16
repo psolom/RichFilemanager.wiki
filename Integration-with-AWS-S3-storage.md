@@ -7,7 +7,7 @@ If you don't have the Composer installed the simplest way to install SDK is to u
 You can find a link to download ZIP archive in the installation guide or follow it directly:
 http://docs.aws.amazon.com/aws-sdk-php/v3/download/aws.zip
 
-2) Unzip archive to /path/to/Filemanager/vendor folder
+2) Unzip archive to _"/path/to/Filemanager/vendor"_ folder
 
 3) Setup your S3 settings in [/connectors/php/plugins/s3/filemanager.s3.config.php](https://github.com/servocoder/Filemanager/blob/master/connectors/php/plugins/s3/filemanager.s3.config.php)
  

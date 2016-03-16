@@ -37,4 +37,4 @@ Don't forget the ending slash to `fileRoot` value.
 
 ## For setting dynamic fileRoot based on session 
 
-see [[How to allow users to have their own folder ?]]
+see [[How to allow users to have their own folder]]

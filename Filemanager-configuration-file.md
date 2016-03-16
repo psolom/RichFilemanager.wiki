@@ -37,7 +37,7 @@ The default configuration file is visible from code source repository : https://
 
 `listFiles` Default value _true_. Display files in left column (filetree). If set to _false_, will display only folders. Can take value _true_ or _false_.
 
-`fileSorting`: Default value _default_. Can take value "default", "NAME_ASC", "NAME_DESC", "TYPE_ASC", "TYPE_DESC", "MODIFIED_ASC", "MODIFIED_DESC", see [specific page for options](https://github.com/servocoder/Filemanager/wiki/How-to-change-files-and-folders-order-in-list%3F).
+`fileSorting`: Default value _default_. Can take value "default", "NAME_ASC", "NAME_DESC", "TYPE_ASC", "TYPE_DESC", "MODIFIED_ASC", "MODIFIED_DESC", see [specific page for options](https://github.com/servocoder/Filemanager/wiki/How-to-change-files-and-folders-order-in-list).
 
 `chars_only_latin`: Default value _true_. To allow non-latin characters into folders name, just set it to _false_.
 
@@ -141,7 +141,7 @@ The default configuration file is visible from code source repository : https://
 
 `codeHighlight`Default value _false_. Enable code highlighter. This feature may slow-down the filemanager.
 
-`theme` Default value _elegant_. Set the editor theme. Available themes are listed [here](https://github.com/servocoder/Filemanager/tree/master/scripts/codeMirror/theme/) (do not include css extension).
+`theme` Default value _elegant_. Set the editor theme. Available themes are listed [here](https://github.com/servocoder/Filemanager/tree/master/scripts/CodeMirror/theme/) (do not include css extension).
 
 `editExt` Array of files extensions for online edition.
 
