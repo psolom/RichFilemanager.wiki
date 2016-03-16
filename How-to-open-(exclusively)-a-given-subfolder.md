@@ -11,8 +11,8 @@ See also : [[Passing parameters to the FM]]
 ### Permissions on folder
 **Notice that this method is not safe to prevent users for browsing the default root folder.** This is not a permission mechanism. It just applies on displaying files.
 
-Please, do use the [connector technique](https://github.com/simogeo/Filemanager/wiki/How-to-allow-users-to-have-their-own-folder-%3F) to prevent users to access unwanted/forbidden folders.
+Please, do use the [connector technique](https://github.com/servocoder/Filemanager/wiki/How-to-allow-users-to-have-their-own-folder) to prevent users to access unwanted/forbidden folders.
 
 ### Combined use with _expandedFolder_ option
 The use of `exclusiveFolder` parameter can be combined with `expandedFolder` option. 
-[Read about expandedFolder option](https://github.com/simogeo/Filemanager/wiki/How-to-open-a-given-folder-different-from-root-folder-when-opening-the-filemanager%3F)
+[Read about expandedFolder option](https://github.com/servocoder/Filemanager/wiki/How-to-open-a-given-folder-different-from-root-folder-when-opening-the-filemanager)

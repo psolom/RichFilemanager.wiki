@@ -10,7 +10,7 @@ The `fileSorting` option into [[Filemanager configuration file]] allows user to 
 * _"NAME_ASC"_ : will organize the list without separating files and folders. It will display both of them from Zz to Aa, and numeric.
 
 ## Separated files and folders 
-* _"TYPE_DESC"_ : will organize the list separating files and folders. Files will be displayed first. If `fileSorting` option has _'default'_ value, the _"TYPE_DESC"_ settings will apply.
+* _"TYPE_DESC"_ : will organize the list separating files and folders. Files will be displayed first. If `fileSorting` option has _"default"_ value, the _"TYPE_DESC"_ settings will apply.
 
 * _"TYPE_ASC"_ : will organize the list separating files and folders. Folders will be displayed first.
 

@@ -22,9 +22,9 @@ function auth() {
 }
 ```
 
-Note that if `serverRoot` is set to true in _filemanager.config.js_. `$_SERVER['DOCUMENT_ROOT']` will be added automatically to the given var.
+Note that if `serverRoot` is set to true in _"filemanager.config.json"_. `$_SERVER['DOCUMENT_ROOT']` will be added automatically to the given var.
 
-2. Then, open your scripts/filemanager.config.js, and **make sure the `fileRoot` is set to '/'**;
+2. Then, open your _"scripts/filemanager.config.json"_, and **make sure the `fileRoot` is set to '/'**;
 
 3. that's all!
 

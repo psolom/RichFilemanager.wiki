@@ -25,6 +25,7 @@
 * [[I get 'language file not found' error. How to fix it]]
 * [[Enable log debug in PHP connector]]
 * [[Integrate the Filemanager with Laravel]]
+* [[Integration with AWS S3 storage]]
 
 ## [[FAQ and common issues]]
 
@@ -33,4 +34,4 @@
 
 ## They use the Filemanager
 
-* [See references and add your project/name here !](https://github.com/simogeo/Filemanager/wiki/They-use-Filemanager) 
+* [See references and add your project/name here !](https://github.com/servocoder/Filemanager/wiki/They-use-Filemanager) 

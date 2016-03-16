@@ -13,10 +13,10 @@ Edit your config.filemanager.js file, set `logger` value to _true_ and, if you w
 
 ## The connector way
 
-just edit the [filemanager.php](https://github.com/simogeo/Filemanager/blob/master/connectors/php/filemanager.php) file and add the following instructions just after creating the Filemanager obejct :
+just edit the [filemanager.php](https://github.com/servocoder/Filemanager/blob/master/connectors/php/filemanager.php) file and add the following instructions just after creating the Filemanager obejct :
 
 ```php
-$fm = new Filemanager(); // object creation
+$fm = FmHelper::getInstance(); // instance creation
 $fm->enableLog('/path/to/the/desired/file');
 ```
 
