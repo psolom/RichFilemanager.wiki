@@ -39,6 +39,8 @@ The default configuration file is visible from code source repository : https://
 
 `fileSorting`: Default value _default_. Can take value "default", "NAME_ASC", "NAME_DESC", "TYPE_ASC", "TYPE_DESC", "MODIFIED_ASC", "MODIFIED_DESC", see [specific page for options](https://github.com/servocoder/Filemanager/wiki/How-to-change-files-and-folders-order-in-list).
 
+`quickSelect`: Default value _false_. Select file on main listing - avoid an extra click.
+
 `chars_only_latin`: Default value _true_. To allow non-latin characters into folders name, just set it to _false_.
 
 `splitterWidth`: Default left column width in pixel. Default to _200_ (should be set as numeric value).
