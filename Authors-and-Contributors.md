@@ -2,6 +2,7 @@
 * Jason Huck (started the project - Lasso)
 * Riaan Los (PHP connector first release)
 * Simon Georget (main maintainer - PHP connector)
+* [Pavel Solomienko](https://github.com/servocoder) (maintainer - PHP connector)
 * [Fro99666](https://github.com/Fro99666) for ViewerJS integration
 * Dick Toussaint (JSP connector maintainer)
 * James Gibson (Coldfusion connector maintainer)

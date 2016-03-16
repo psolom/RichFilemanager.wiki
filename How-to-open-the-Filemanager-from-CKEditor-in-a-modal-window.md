@@ -143,4 +143,4 @@ CKEDITOR.on('dialogDefinition', function (event)
 
 ```
 
-Thanks to @romland for [sharing this tip](https://github.com/servocoder/simogeo/issues/205#issuecomment-41107543)!
+Thanks to @romland for [sharing this tip](https://github.com/simogeo/Filemanager/issues/205#issuecomment-41107543)!

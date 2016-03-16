@@ -7,4 +7,4 @@ Rendering result will be that one. User will still be able to make visible left 
 ![One panel FileManager](https://cloud.githubusercontent.com/assets/154323/11319252/d7bc7554-9070-11e5-9cd3-2772857cc663.png)
 
 
-See also : https://github.com/servocoder/Filemanager/blob/master/scripts/filemanager.config.default.json#L20
+See also : https://github.com/servocoder/Filemanager/blob/master/scripts/filemanager.config.default.json#L21
