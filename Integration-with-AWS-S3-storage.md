@@ -11,6 +11,6 @@ http://docs.aws.amazon.com/aws-sdk-php/v3/download/aws.zip
 
 3) Setup your S3 settings in [/connectors/php/plugins/s3/filemanager.s3.config.php](https://github.com/servocoder/Filemanager/blob/master/connectors/php/plugins/s3/filemanager.s3.config.php)
  
-4) Open your _"scripts/filemanager.config.json"_, and **make sure the `fileRoot` is set to '/'**;
+4) Open your _"scripts/filemanager.config.json"_, and make sure the **`fileRoot` is set to '/'** and **`allowFolderDownload` is set to _false_**;
 
 5) Check [how to utilize user-based folders](https://github.com/servocoder/Filemanager/wiki/How-to-allow-users-to-have-their-own-folder).
