@@ -71,7 +71,7 @@ The default configuration file is visible from code source repository : https://
 
 `allowNoExtension`: Default value is _false_. If set to _true_, allow users to upload file with no extension.
 
-`normalizeFilename`. Default value is _true_. Clean, transliterate and sanitize file/folder name on client-side (javascript part). There is server-side (PHP for sure) normalization implemented as well, so consider this option as an extra layer of protection. Note: doesn't impact while simple file upload (`upload.multiple` set to _false_).
+`normalizeFilename`. Default value is _true_. Transliterate and sanitize file/folder name, replaces gaps and some other special chars. Implemented on both client (javascript) and server (PHP connector) sides. NOTE: client-side implementation doesn't impact while simple file upload (when `upload.multiple` set to _false_), so consider it as an extra layer of protection, but rely on server-side implementation.
 
 `uploadPolicy`. Default value _"DISALLOW_ALL"_. takes value "ALLOW_ALL" / "DISALLOW_ALL". If is set to "DISALLOW_ALL", only files with extensions contained in _uploadRestrictions_ array will be allowed. If is set to "ALLOW_ALL", all files will be accepted for upload except for files with extensions contained in `uploadRestrictions`.
 
