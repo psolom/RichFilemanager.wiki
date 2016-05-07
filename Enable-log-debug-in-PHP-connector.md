@@ -16,7 +16,7 @@ Edit your _"filemanager.config.json"_, set `logger` value to _true_ and, if you 
 Edit the [filemanager.php](https://github.com/servocoder/Filemanager/blob/master/connectors/php/filemanager.php) file and add the following instructions just after creating the Filemanager instance:
 
 ```php
-$fm = FmHelper::getInstance(); // instance creation
+$fm = BaseHelper::getInstance(); // instance creation
 $fm->enableLog('/path/to/the/desired/file');
 ```
 

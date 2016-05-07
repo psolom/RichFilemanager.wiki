@@ -9,14 +9,14 @@ After deploying the Filemanager in a production environment you should declare t
 Here comes an example of _filemanager.php_ file where session variables are used for authentication:
 
 ```php
-require_once('filemanager.helper.php');
+require_once('BaseHelper.php');
 
 function auth() {
     session_start();
     return isset($_SESSION['authenticated']) && $_SESSION['user_type'] == 'admin';
 }
 
-$fm = FmHelper::getInstance();
+$fm = BaseHelper::getInstance();
 $fm->handleRequest();
 ```
 

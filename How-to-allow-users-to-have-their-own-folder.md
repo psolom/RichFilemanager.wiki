@@ -4,13 +4,18 @@
 
 ```php
 session_start();
-require_once('filemanager.helper.php');
+require_once('BaseHelper.php');
 
-$folderPath = '/assets/userfiles/' . $_SESSION['userfoldername'] . '/';
-$fm = FmHelper::getInstance();
-$fm->setFileRoot($folderPath);
+$fm = BaseHelper::getInstance();
+
+$folderPath = '/userfiles/' . $_SESSION['userfoldername'] . '/';
+$fm->setFileRoot($folderPath, true);
+
 $fm->handleRequest();
 ```
+
+The second argument in the `getInstance()` method specifies whether to create folder if it doesn't exists
+
 
 Don't forget to redefined the auth() function, see example below: 
 
