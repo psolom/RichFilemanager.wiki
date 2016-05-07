@@ -1,4 +1,4 @@
-1) Install AWS PHP SDK v.3
+1) Install AWS PHP SDK version >= 3.18.0
 
 Amazon PHP SDK installation guide:
 https://docs.aws.amazon.com/aws-sdk-php/v3/guide/getting-started/installation.html
@@ -13,4 +13,4 @@ http://docs.aws.amazon.com/aws-sdk-php/v3/download/aws.zip
  
 4) Open your _"scripts/filemanager.config.json"_, and make sure the `fileRoot` is set to **'/'** and `allowFolderDownload` is set to **_false_**;
 
-5) Create default "userfiles" folder in your S3 bucket or set root folder with `setFileRoot($rootPath, true)`. Check [how to utilize user-based folders](https://github.com/servocoder/Filemanager/wiki/How-to-allow-users-to-have-their-own-folder) for details.
+5) Create default "**userfiles**" folder in your S3 bucket OR set root folder with `setFileRoot($rootPath, true)`. Check [how to utilize user-based folders](https://github.com/servocoder/Filemanager/wiki/How-to-allow-users-to-have-their-own-folder) for details.
