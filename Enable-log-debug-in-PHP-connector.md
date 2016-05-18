@@ -13,7 +13,7 @@ Edit your _"filemanager.config.json"_, set `logger` value to _true_ and, if you 
 
 ## The connector way
 
-Edit the [filemanager.php](https://github.com/servocoder/Filemanager/blob/master/connectors/php/filemanager.php) file and add the following instructions just after creating the Filemanager instance:
+Edit the [filemanager.php](https://github.com/servocoder/RichFilemanager/blob/master/connectors/php/filemanager.php) file and add the following instructions just after creating the Filemanager instance:
 
 ```php
 $fm = BaseHelper::getInstance(); // instance creation

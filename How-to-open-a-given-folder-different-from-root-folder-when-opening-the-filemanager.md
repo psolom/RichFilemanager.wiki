@@ -11,4 +11,4 @@ See also : [[Passing parameters to the FM]]
 
 ### Combined use with _exclusiveFolder_ option
 The use of `expandedFolder` parameter can be combined with `exclusiveFolder` option. 
-[Read about exclusiveFolder option](https://github.com/servocoder/Filemanager/wiki/How-to-open-%28exclusively%29-a-given-subfolder)
+[Read about exclusiveFolder option](https://github.com/servocoder/RichFilemanager/wiki/How-to-open-%28exclusively%29-a-given-subfolder)

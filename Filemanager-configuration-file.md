@@ -2,18 +2,18 @@ The Filemanager uses now a JSON file for sharing configuration between the clien
 
 The Filemanager is highly customizable by changing vars values into config files. It is organized in sections.
 
-The default configuration file is visible from code source repository : https://github.com/servocoder/Filemanager/blob/master/scripts/filemanager.config.default.json
+The default configuration file is visible from code source repository : https://github.com/servocoder/RichFilemanager/blob/master/scripts/filemanager.config.default.json
 
 *For more information on Filemanager setup, see also [[Specify user folder, configuration cases]]*
 
 
 ## The _options_ section
 
-`culture` - Default value _"en"_. Set culture to display localized messages. Available languages are listed in [languages folder](https://github.com/servocoder/Filemanager/tree/master/scripts/languages).
+`culture` - Default value _"en"_. Set culture to display localized messages. Available languages are listed in [languages folder](https://github.com/servocoder/RichFilemanager/tree/master/scripts/languages).
 
 `lang` - Default value _"php"_. Set this to the server side language you wish to use. Available values: php, jsp, lasso, asp, cfm, ashx, asp, pl.
 
-`theme` - Default value _"flat-dark"_. 4 themes are available in the package: `default`, `flat-dark`, `flat-turquoise` and `flat-oil`. You can create your own theme, simply by [following instructions](https://github.com/servocoder/Filemanager/wiki/Create-your-own-theme).
+`theme` - Default value _"flat-dark"_. 4 themes are available in the package: `default`, `flat-dark`, `flat-turquoise` and `flat-oil`. You can create your own theme, simply by [following instructions](https://github.com/servocoder/RichFilemanager/wiki/Create-your-own-theme).
 
 `defaultViewMode` - Default value _"grid"_. Set default view mode : 'grid' or 'list'
 
@@ -33,7 +33,7 @@ The default configuration file is visible from code source repository : https://
 
 `listFiles` - Default value _true_. Display files in left column (filetree). If set to _false_, will display only folders.
 
-`fileSorting` - Default value _"NAME_ASC"_. Sorting files criteria. See [specific page](https://github.com/servocoder/Filemanager/wiki/How-to-change-files-and-folders-order-in-list) for available values.
+`fileSorting` - Default value _"NAME_ASC"_. Sorting files criteria. See [specific page](https://github.com/servocoder/RichFilemanager/wiki/How-to-change-files-and-folders-order-in-list) for available values.
 
 `folderPosition` - Default value _"bottom"_. Position of folders in files/folders list. Takes value "bottom" or "top".
 
@@ -195,7 +195,7 @@ __`thumbnail`__ subsection. Thumbnail creation settings of uploaded image.
 
 `codeHighlight` - Default value _false_. Enable code highlighter. This feature may slow-down the filemanager.
 
-`theme` - Default value _elegant_. Set the editor theme. Available themes are listed [here](https://github.com/servocoder/Filemanager/tree/master/scripts/CodeMirror/theme/) (do not include css extension).
+`theme` - Default value _elegant_. Set the editor theme. Available themes are listed [here](https://github.com/servocoder/RichFilemanager/tree/master/scripts/CodeMirror/theme/) (do not include css extension).
 
 `editExt` - Array of files extensions for online edition (default are *txt*, *csv*).
 

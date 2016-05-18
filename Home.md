@@ -34,4 +34,4 @@
 
 ## They use the Filemanager
 
-* [See references and add your project/name here !](https://github.com/servocoder/Filemanager/wiki/They-use-Filemanager) 
+* [See references and add your project/name here !](https://github.com/servocoder/RichFilemanager/wiki/They-use-Filemanager) 
