@@ -10,7 +10,7 @@ window._FMConfig = {
 };
 ```
 
-**Note**: all global options affect client-side only. Don't forget to setup the configuration file of your server-side connector likewise. For PHP connector check [/connectors/php/filemanager.config.php](https://github.com/servocoder/RichFilemanager/blob/master/connectors/php/filemanager.config.php) file.
+**Note**: all global options affect client-side only. Don't forget to setup the configuration file of your server-side connector likewise. For PHP connector check [/connectors/php/config.php](https://github.com/servocoder/RichFilemanager/blob/master/connectors/php/config.php) file.
 
 ## Options list
 
