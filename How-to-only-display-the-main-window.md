@@ -1,6 +1,6 @@
-You can set panels size from [config file](https://github.com/servocoder/RichFilemanager/blob/master/scripts/filemanager.config.default.json).
+You can set panels size from [config file](https://github.com/servocoder/RichFilemanager/blob/master/scripts/filemanager.config.default.json#L20).
 
-To make only the right panel visible, just change `splitterWidth` and `splitterMinWidth` to `0`. See [config file](https://github.com/servocoder/RichFilemanager/blob/master/scripts/filemanager.config.default.json#L20).
+To make only the right panel visible, just change `splitterWidth` and `splitterMinWidth` to `0`.
 
 Rendering result will be that one. User will still be able to make visible left panels by dragging the Splitter grip.
 
