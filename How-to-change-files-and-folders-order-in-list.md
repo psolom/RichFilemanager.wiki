@@ -1,20 +1,44 @@
 The `fileSorting` option into [[Filemanager configuration file]] allows user to specify output on ordering files/folders list.
+Note that folders are always positioned at the bottom of the list. Use `folderPosition` option to change this behavior.
 
-**_Important_** _: note that the Filemanager will always return content on alphabetical order. More option can be set as detailed below :_
+**_Important_** _: [TinySort](http://tinysort.sjeiti.com/) plugin does sorting, no need to worry about sorting while implementing server-side connectors.
 
 
 
-## Alphabetical Order : "NAME_*"
-* _"NAME_DESC"_ : will organize the list without separating files and folders. It will display both of them in alphabetical order (from Aa to Zz). Numeric will be displayed first. If `fileSorting` option is not given to config file, the _"NAME_DESC"_ settings will apply.
+## By names
 
-* _"NAME_ASC"_ : will organize the list without separating files and folders. It will display both of them from Zz to Aa, and numeric.
+* _"NAME_ASC"_ : display the list in alphabetical order from Aa to Zz. Numeric will be displayed first.
 
-## Separated files and folders 
-* _"TYPE_DESC"_ : will organize the list separating files and folders. Files will be displayed first. If `fileSorting` option has _"default"_ value, the _"TYPE_DESC"_ settings will apply.
+* _"NAME_DESC"_ : display the list in alphabetical order from Zz to Aa. Numeric will be displayed last.
 
-* _"TYPE_ASC"_ : will organize the list separating files and folders. Folders will be displayed first.
 
-## Ordered on modification dates 
-* _"MODIFIED_DESC"_ : will organize the list depending on the modification dates. Elder files/folders will be displayed at the end.
 
-* _"MODIFIED_ASC"_ : will organize the list depending on the modification dates. Elder files/folders will be displayed first.
+## By files extensions
+
+* _"TYPE_ASC"_ : display the list based on file extension from Aa to Zz.
+
+* _"TYPE_DESC"_ : display the list based on file extension from Zz to Aa.
+
+
+
+## By files size
+
+* _"SIZE_ASC"_ : display the list based on file size from Aa to Zz.
+
+* _"SIZE_DESC"_ : display the list based on file size from Zz to Aa.
+
+
+
+## By modification dates
+ 
+* _"MODIFIED_ASC"_ : display the list based on file modification date from Aa to Zz.
+
+* _"MODIFIED_DESC"_ : display the list based on file modification date from Zz to Aa.
+
+
+
+## By images dimensions (images only)
+ 
+* _"DIMENSIONS_ASC"_ : display the list based on image file dimensions from Aa to Zz.
+
+* _"DIMENSIONS_DESC"_ : display the list based on image file dimensions from Zz to Aa.
