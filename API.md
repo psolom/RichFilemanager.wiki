@@ -3,7 +3,7 @@ Each connector should implement methods of this API, described below. You can fi
 but since many changes have been done recently, **only PHP connector** is the only actual connector currently.
 
 
-# Connector Location
+## Connector Location
 
 The entry point is a script at the following location which can respond to HTTP GET requests by returning an appropriate JSON object:
 
@@ -23,11 +23,11 @@ Rich Filemanager currently includes connectors for PHP, MVC, JSP, lasso, ASP, AS
 As long as a script exists at this location to respond to requests, you may split up the code (external libraries, configuration files, etc.) however you see fit.
 
 
-# Error Handling
+## Error Handling
 
-Every response should include two keys specific to error handling: Error, and Code.
+Every response should include two keys specific to error handling: _Error_ and _Code_.
 If an error occurs in your script, you may populate these keys with whatever values you feel are most appropriate.
-If there is no error, Error should remain empty or null, and Code should be empty, null, or zero (0). Do not use zero for any actual errors.
+If there is no error, _Error_ should remain empty or null, and _Code_ should be empty, null, or zero (0). Do not use zero for any actual errors.
 The following example would be an appropriate response if the connector uses an external file for configuration (recommended), but that file cannot be found:
 
 ```json
@@ -162,7 +162,7 @@ Example Response:
     "Error": "",
     "Code": 0
   },
-  "/userfiles/folder/":{
+  "/userfiles/folder/": {
     "Path": "/userfiles/folder/",
     "Filename": "folder",
     "File Type": "dir",
@@ -175,8 +175,8 @@ Example Response:
       "Width": 0,
       "Size": 0
     },
-    "Error":"",
-    "Code":0
+    "Error": "",
+    "Code": 0
   }
 }
 ```
@@ -194,7 +194,7 @@ Example Response:
 {
   "Path": "/userfiles/images/",
   "Name": "new_logo.png",
-  "Error": "No error",
+  "Error": "",
   "Code": 0
 }
 ```
@@ -214,7 +214,7 @@ Example Response:
 {
   "Parent": "/userfiles/",
   "Name": "new_logo.png",
-  "Error": "No error",
+  "Error": "",
   "Code": 0
 }
 ```
@@ -232,12 +232,12 @@ Example Response:
 
 ```json
 {
-  "Error": "No error",
-  "Code": 0,
   "Old Path": "/a_folder_renamed/thisisareallylongincrediblylongfilenamefortesting.txt",
   "Old Name": "thisisareallylongincrediblylongfilenamefortesting.txt",
   "New Path": "/a_folder_renamed/a_renamed_file",
-  "New Name": "a_renamed_file"
+  "New Name": "a_renamed_file",
+  "Error": "",
+  "Code": 0
 }
 ```
 
@@ -254,12 +254,12 @@ Example Response:
 
 ```json
 {
-  "Error": "No error",
-  "Code": 0,
   "Old Path": "/uploads/images/original/Image/",
   "Old Name": "logo.png",
   "New Path": "/uploads/images/moved/",
-  "New Name": "logo.png"
+  "New Name": "logo.png",
+  "Error": "",
+  "Code": 0
 }
 ```
 
@@ -271,31 +271,12 @@ Example Response:
 
 ```json
 {
-  "Error": "No error",
-  "Code": 0,
   "Old Path": "/uploads/images/original/",
   "Old Name": "Image",
   "New Path": "/uploads/new_dir/",
-  "New Name": "Image"
-}
-```
-
-
-## delete
-
-The `delete` method deletes the item at the given path.
-
-Example Request:
-
-	[path to connector]?mode=delete&path=/userfiles/images/logo.png
-
-Example Response:
-
-```json
-{
-  "Error": "No error",
-  "Code": 0,
-  "Path": "/userfiles/images/logo.png"
+  "New Name": "Image",
+  "Error": "",
+  "Code": 0
 }
 ```
 
@@ -310,7 +291,7 @@ Example Response:
 {
   "Path": "/userfiles/images/",
   "Name": "new_logo.png",
-  "Error": "No error",
+  "Error": "",
   "Code": 0
 }
 ```
@@ -328,10 +309,10 @@ Example Response:
 
 ```json
 {
-  "Error": "No error",
-  "Code": 0,
   "Path": "/userfiles/MyFolder/myfile.txt",
-  "Content": "Content":"Lorem ipsum dolor sit amet, consectetur adipiscing elit.\r\n\Phasellus eu erat lorem.\r\n\r\n\Bye!"
+  "Content": "Content":"Lorem ipsum dolor sit amet, consectetur adipiscing elit.\r\n\Phasellus eu erat lorem.\r\n\r\n\Bye!",
+  "Error": "",
+  "Code": 0
 }
 ```
 
@@ -344,9 +325,52 @@ Example Response:
 
 ```json
 {
-  "Error": "No error",
-  "Code": 0,
-  "Path": "/userfiles/MyFolder/myfile.txt"
+  "Path": "/userfiles/MyFolder/myfile.txt",
+  "Error": "",
+  "Code": 0
+}
+```
+
+
+## delete
+
+The `delete` method deletes the item at the given path.
+
+Example Request:
+
+	[path to connector]?mode=delete&path=/userfiles/images/logo.png
+
+Example Response:
+
+```json
+{
+  "Path": "/userfiles/images/logo.png",
+  "Error": "",
+  "Code": 0  
+}
+```
+
+
+## summarize
+
+The `summarize` method serves to display storage (root path) summarize info:
+* Total size used (in Bytes)
+* Number of files
+* Number of folders (optional)
+
+Example Request:
+
+	[path to connector]?mode=summarize
+	
+Example Response:
+
+```json
+{
+  "Size": 25167913,
+  "Files": 25,
+  "Folders": 4,
+  "Error": "",
+  "Code": 0  
 }
 ```
 
@@ -367,3 +391,12 @@ The `download` method serves the requested file to the user. We currently use a 
 Example Request:
 
 	[path to connector]?mode=download&path=/userfiles/new%20logo.png
+
+
+## readfile (optional)
+
+The `readfile` method outputs the content of requested file to browser. Intended to use when it's not possible to get file by direct URL (e.g. protected file). Initially implemented for viewing audio/video/docs/pdf and other files hosted on AWS S3 remote server.
+
+Example Request:
+
+	[path to connector]?mode=readfile&path=/userfiles/manual.pdf
