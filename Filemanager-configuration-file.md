@@ -39,7 +39,7 @@ The default configuration file is visible from code source repository : https://
 
 `quickSelect` - Default value _false_. Select file on main listing - avoid an extra click.
 
-`charsLatinOnly` - Default value _true_. To allow non-latin characters into folders name, just set it to _false_.
+`charsLatinOnly` - Default value _false_. Deny non-latin characters in file/folder names. Transliteration attempt can be made depending on connector's implementation (PHP requires INTL extension installed), otherwise all non-latin characters will be stripped.
 
 `splitterWidth` - Default left column width in pixel. Default to _200_ (should be set as numeric value).
 
@@ -73,7 +73,7 @@ The default configuration file is visible from code source repository : https://
 
 `allowNoExtension` - Default value is _false_. If set to _true_, allow users to upload file with no extension.
 
-`normalizeFilename` - Default value is _true_. Transliterate and sanitize file/folder name, replaces gaps and some other special chars. Implemented on both client-side (javascript) and server-side (PHP connector). **_Important_**: client-side implementation doesn't impact while file uploading, so consider it as an extra layer of protection, but rely on server-side implementation.
+`normalizeFilename` - Default value is _true_. Sanitize file/folder name, replaces gaps and some other special chars. Implemented on both client-side (javascript) and server-side (PHP connector). **_Important_**: client-side implementation doesn't impact while file uploading, so consider it as an extra layer of protection, but rely on server-side implementation.
 
 `uploadPolicy` - Default value _"DISALLOW_ALL"_. Takes value "ALLOW_ALL" / "DISALLOW_ALL". If is set to "DISALLOW_ALL", only files with extensions contained in _uploadRestrictions_ array will be allowed. If is set to "ALLOW_ALL", all files will be accepted for upload except for files with extensions contained in `uploadRestrictions`.
 
