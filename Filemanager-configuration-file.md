@@ -11,8 +11,6 @@ The default configuration file is visible from code source repository : https://
 
 `culture` - Default value _"en"_. Set culture to display localized messages. Available languages are listed in [languages folder](https://github.com/servocoder/RichFilemanager/tree/master/scripts/languages).
 
-`lang` - Default value _"php"_. Set this to the server side language you wish to use. Available values: php, jsp, lasso, asp, cfm, ashx, asp, pl.
-
 `theme` - Default value _"flat-dark"_. 4 themes are available in the package: `default`, `flat-dark`, `flat-turquoise` and `flat-oil`. You can create your own theme, simply by [following instructions](https://github.com/servocoder/RichFilemanager/wiki/Create-your-own-theme).
 
 `defaultViewMode` - Default value _"grid"_. Set default view mode : 'grid' or 'list'
@@ -27,8 +25,6 @@ The default configuration file is visible from code source repository : https://
 
 `showConfirmation` - Default value _true_. Do show a confirmation message after running actions.
 
-`showThumbs` - Default value _true_. Show image previews in grid/list views.
-
 `searchBox` - Default value _true_. Display search box on the bottom (left) to let user filter results on special files.
 
 `listFiles` - Default value _true_. Display files in left column (filetree). If set to _false_, will display only folders.
@@ -39,29 +35,27 @@ The default configuration file is visible from code source repository : https://
 
 `quickSelect` - Default value _false_. Select file on main listing - avoid an extra click.
 
-`charsLatinOnly` - Default value _false_. Deny non-latin characters in file/folder names. Transliteration attempt can be made depending on connector's implementation (PHP requires INTL extension installed), otherwise all non-latin characters will be stripped.
+`charsLatinOnly` - Default value _false_. Deny non-latin characters in file/folder names.
 
 `splitterWidth` - Default left column width in pixel. Default to _200_ (should be set as numeric value).
 
 `splitterMinWidth` - Default left column width in pixel. Default to _200_ (should be set as numeric value).
-
-`dateFormat` - Default value _"d M Y H:i"_. Format of the date to display, related to connector. For example see date function page for PHP : http://www.php.net/manual/en/function.date.php 
-
-`serverRoot` - Default value _true_. By default, the application will search *fileRoot* folder under server root folder. If `fileRoot` is set to _false_, `serverRoot` value is not interpreted by the filemanager -always _true_.
-
-`fileRoot` - Default value _false_. The application will determine the path itself. Can be overwritten, to display a specific folder under server root or a folder not located under Server root directory. If used with `serverRoot` set to _true_, do not provide initial slash to `fileRoot` value.
-
-`fileConnector` - Default value _"/connectors/(options.lang)/filemanager.(options.lang)"_. Path to server-side connector script. By default the application will determine it based on `lang` option. For PHP language it would be: _/connectors/php/filemanager.php_. Can be overwritten to your own connector script path.
  
-`fileRootSizeLimit` - Default value _false_. The maximum allowed root folder total size (in Bytes). If set to _false_, no size limitations applied.
-
 `baseUrl` - Default value _false_. The application will determine the path itself. Can be overwritten, to display a folder not located under Server root directory.
 
-`capabilities` - Take an array as value. By default, all capabilities handled by the application are available : _["select", "upload", "download", "rename", "move", "replace", "delete"]_. You can restrict it by suppressing some of them. 
+`logger` - Default value _false_. If set to _true_ the filemanager will log some workflow actions to the browser debug console.
 
-`logger` - Default value _false_. If set to _true_ the filemanager will log server-side action into _/tmp/filemanager.log_ file by default. If you want to change the default file path , **add the key `logfile`** to the JSON file with the desired value - for example : `"logfile": "C:/filemanager_log.txt"`
+`capabilities` - Take an array as value. By default, all capabilities handled by the application are available : _["select", "upload", "download", "rename", "move", "replace", "delete"]_. You can restrict it by suppressing some of them.
 
-`plugins` - Plugins to init. Implementation not completed yet.
+
+
+## The _security_ section
+
+`lang` - Default value _"php"_. Set this to the server side language you wish to use. Available values: php, jsp, lasso, asp, cfm, ashx, asp, pl.
+
+`connectorUrl` - Default value _false_. Url to server-side connector script. By default the application will determine it based on `lang` option. For PHP language it would be: _"{FM_base_url}/connectors/php/filemanager.php"_. Can be overwritten with an absolute url.
+
+`requestParams` - Default value _[]_. Parameters which will be passed with each request to the connector.
 
 
 
@@ -81,18 +75,6 @@ The default configuration file is visible from code source repository : https://
 
 
 
-## The _exclude_ section
-
-`unallowed_files` - Array of files excluded from listing.
-
-`unallowed_folders` - Array of folders excluded from listing.
-
-`unallowed_files_REGEXP` - Files excluded from listing, using REGEX.
-
-`unallowed_folders_REGEXP` - Folders excluded from listing, using REGEX.
-
-
-
 ## The _upload_ section
 
 `multiple` - Default value _true_. Do enable multiple uploads, rely on [jQuery-File-Upload](https://github.com/blueimp/jQuery-File-Upload).
@@ -105,39 +87,25 @@ The default configuration file is visible from code source repository : https://
 
 `fileSizeLimit` - Default value _16000000_ (16 MB). The maximum allowed file size (in Bytes). If set to _false_, no size limitations applied. See [details](https://github.com/blueimp/jQuery-File-Upload/wiki/Options#maxfilesize).
 
-`overwrite` - Default value _false_. If set to _true_, files will be overwritten on uploads if they have same names. If set to _false_, an index will be added.
+`overwrite` - Default value _false_. If set to _true_, files will be overwritten on uploads if they have same names, otherwise an index will be added.
 
 `imagesOnly` - Default value _false_. If set to _true_, only images are accepted for upload.
 
 
 
+## The _preview_ section
+
+`absolutePath` - Default value _true_. Absolute path is used to preview images and media files. If set to _false_ files will be previewed utilizing the connector path. Helpful when files aren't reachable by direct URL.
+
+`previewUrl` - Default value _false_. Used along with `absolutePath` set to _true_, in case your files supposed to be previewed with some custom URL which differs from the `baseUrl`.
+
+
+
 ## The _images_ section
 
+`showThumbs` - Default value _true_. Show image previews in grid/list views.
+
 `imagesExt` - Array of accepted images extensions.
-
-
-__`main`__ subsection. Uploaded image settings. To disable resize set both `maxWidth` and `maxHeight` to _false_.
-
-`main.autoOrient` - Default value _true_. Automatically rotate images based on EXIF meta data.
-
-`main.maxWidth` - Default value _1280_. Resize maximum width in pixels. Takes integer values or _false_.
-
-`main.maxHeight` - Default value _1024_. Resize maximum height in pixels. Takes integer values or _false_.
-
-
-__`thumbnail`__ subsection. Thumbnail creation settings of uploaded image.
-
-`thumbnail.enabled` - Default value _true_. Generate thumbnails using PHP to increase performance on listing directory.
-
-`thumbnail.cache` - Default value _true_. If set to _false_, it will generate thumbnail each time the image is requested. Decreased performance.
-
-`thumbnail.dir` - Default value *_thumbs/*. Folder to store thumbnails, invisible via filemanager. If you want to make it visible, just remove it from `unallowed_files` configuration option.
-
-`thumbnail.crop` - Default value _true_. Crop thumbnails. Set dimensions below to create square thumbnails of a particular size.
-
-`thumbnail.maxWidth` - Default value _64_. Maximum crop width in pixels.
-
-`thumbnail.maxHeight` - Default value _64_. Maximum crop height in pixels.
 
 
 
@@ -225,6 +193,8 @@ You can enable the [jquery custom scrollbar plugin](https://github.com/malihu/ma
 
 `path` - Default value _"images/fileicons/"_. Path to icons folder.
 
-`directory` - Default value _"_Open.png"_. Default directory icon.
+`folder` - Default value _"_Open.png"_. Default folder icon.
+
+`parent` - Default value _"_Parent.png"_. Parent folder icon.
 
 `default` - Default value _"default.png"_. Default file icon.

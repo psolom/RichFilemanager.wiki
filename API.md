@@ -51,20 +51,20 @@ config -> this is the ui config filename
 time -> this is the time of the request
 
 
-## getinfo - GET
+## getfile - GET
 
-The `getinfo` method returns information about a single file.
-Requests with mode "getinfo" will include an additional parameter, "path", indicating which file to inspect.
+The `getfile` method returns information about a single file.
+Requests with mode "getfile" will include an additional parameter, "path", indicating which file to inspect.
 
 Example URL:
 
-    [path to connector]?mode=getinfo&path=/userfiles/images/logo.png&config=filemanager.config.json&time=1471269225715
+    [path to connector]?mode=getfile&path=/images/logo.png&config=filemanager.config.json&time=1471269225715
 
 Example Request:
 
 ```json
 {
-  mode: 'getinfo',
+  mode: 'getfile',
   path: '/chm.png',
   config: 'filemanager.config.json',
   time: '1471269385831'
@@ -75,10 +75,11 @@ Example Response:
 
 ```json
 {
-  "Path": "/userfiles/images/logo.png",
+  "Path": "/images/logo.png",
   "Filename": "logo.png",
   "File Type": "png",
   "Protected": 0,
+  "PreviewPath": "/userfiles/images/logo.png",
   "Properties": {
     "Date Created": null,
     "Date Modified": "02/09/2007 14:01:06",
@@ -94,13 +95,15 @@ Example Response:
 
 The keys are as follows:
 
-	Path: The path to the file. Should match what was passed in the request.
+	Path: Relative path to the file.
 
 	Filename: The name of the file, i.e., the last part of the path.
 
 	File Type: The file extension, "dir" if a directory, or "txt" if missing/unknown.
 
-	Protected: Indicates if the file has some reading / writing restrictions. If not, set to 0. Else set to 1. 
+	Protected: Indicates if the file has some reading / writing restrictions. If not, set to 0. Else set to 1.
+	 
+    PreviewPath: Relative path to the file prefixed with the userfiles root folder. Used for building absolute path to preview images and media files.
 	
 	Properties: A nested JSON object containing specific properties of the file.
 	
@@ -120,19 +123,19 @@ The keys are as follows:
 
 ## getfolder - GET
 
-The `getfolder` method returns an array of file and folder objects representing the contents of the given directory (indicated by a "path" parameter). It should call the `getinfo` method to retrieve the properties of each file.
+The `getfolder` method returns an array of file and folder objects representing the contents of the given directory (indicated by a "path" parameter). It should call the `getfile` method to retrieve the properties of each file.
 Optionally a "type" parameter can be specified to restrict returned files (depending on the connector). If a "type" parameter is given for the main index.html URL, the same parameter value is reused and passed to `getfolder`. This can be used for example to only show image files in a file system tree.
 
 Example URL:
 
-    [path to connector]?mode=getfolder&path=/userfiles/images/&getsizes=true&type=images&showThumbs=true&config=filemanager.config.json&time=1471269814932
+    [path to connector]?mode=getfolder&path=/&getsizes=true&type=images&showThumbs=true&config=filemanager.config.json&time=1471269814932
 
 Example Request:
 
 ```json
 {
   mode: 'getfolder',
-  path: '/userfiles/images/',
+  path: '/',
   type: 'images',
   showThumbs: 'true',
   config: 'filemanager.config.json',
@@ -144,11 +147,12 @@ Example Response:
 
 ```json
 {
-  "/userfiles/audio.mp3": {
-    "Path": "/userfiles/audio.mp3",
+  "/music/audio.mp3": {
+    "Path": "/music/audio.mp3",
     "Filename": "audio.mp3",
     "File Type": "mp3",
     "Protected": 0,
+    "PreviewPath": "/userfiles/music/audio.mp3",
     "Properties": {
       "Date Created": null,
       "Date Modified": "05/05/2016 11:38:42",
@@ -160,11 +164,12 @@ Example Response:
     "Error": "",
     "Code": 0
   },
-  "/userfiles/images/logo.png": {
-    "Path": "/userfiles/images/logo.png",
+  "/images/logo.png": {
+    "Path": "/images/logo.png",
     "Filename": "logo.png",
     "File Type": "png",
     "Protected": 0,
+    "PreviewPath": "/userfiles/images/logo.png",
     "Properties": {
       "Date Created": null,
       "Date Modified": "05/05/2016 11:38:42",
@@ -176,10 +181,12 @@ Example Response:
     "Error": "",
     "Code": 0
   },
-  "/userfiles/folder/": {
-    "Path": "/userfiles/folder/",
+  "/folder/": {
+    "Path": "/folder/",
     "Filename": "folder",
     "File Type": "dir",
+    "Protected": 0,
+    "PreviewPath": "/userfiles/folder/",
     "Properties": {
       "Date Created": null,
       "Date Modified": "05/05/2016 11:38:42",
@@ -197,9 +204,9 @@ Example Response:
 This is not an array, it is a JSON object were the path to an individual item is the key, and the value is the file object for that item.
 
 
-## add - POST
+## upload - POST
 
-The `add` method adds the uploaded file to the specified path. The upload form in the File Manager passes the current path as a POST param along with the uploaded file. The response includes the path as well as the name used to store the file. The uploaded file's name should be safe to use as a path component in a URL, so URL-encoded at a minimum.
+The `upload` method uploads the file to the specified path. The upload form in the File Manager passes the current path as a POST param along with the uploaded file. The response includes the path as well as the name used to store the file. The uploaded file's name should be safe to use as a path component in a URL, so URL-encoded at a minimum.
 
 Example URL:
 
@@ -209,8 +216,8 @@ Example Request:
 
 ```json
 {
-  mode: 'add',
-  currentpath: '/userfiles/',
+  mode: 'upload',
+  currentpath: '/images/',
   config: 'filemanager.config.json',
   time: '1471269814932'
 }
@@ -218,15 +225,7 @@ Example Request:
 The file comes across as a posted file, in the nodejs api, multer parses this if you would like to see an example. The name of the form element is "files[]".
 
 Example Response:
-
-```json
-{
-  "Path": "/userfiles/images/",
-  "Name": "new_logo.png",
-  "Error": "",
-  "Code": 0
-}
-```
+See https://github.com/blueimp/jQuery-File-Upload/wiki/JSON-Response
 
 
 ## addfolder - GET
@@ -235,14 +234,14 @@ The `addfolder` method creates a new directory on the server within the given pa
 
 Example URL:
 
-    [path to connector]?mode=addfolder&path=/userfiles/&name=newfolder&config=filemanager.config.json&time=1471269814932
+    [path to connector]?mode=addfolder&path=/&name=new_folder&config=filemanager.config.json&time=1471269814932
 
 Example Request:
 
 ```json
 {
   mode: 'addfolder',
-  path: '/userfiles/',
+  path: '/',
   name: 'new_folder',
   config: 'filemanager.config.json',
   time: '1471269814932'
@@ -253,7 +252,7 @@ Example Response:
 
 ```json
 {
-  "Parent": "/userfiles/",
+  "Parent": "/",
   "Name": "newfolder",
   "Error": "",
   "Code": 0
@@ -267,14 +266,14 @@ The `rename` method renames the item at the path given in the "old" parameter wi
 
 Example URL:
 
-    [path to connector]?mode=rename&old=/userfiles/images/logo.png&new=newlogo.png&config=filemanager.config.json&time=1471269814932
+    [path to connector]?mode=rename&old=/images/logo.png&new=newlogo.png&config=filemanager.config.json&time=1471269814932
 
 Example Request:
 
 ```json
 {
   mode: 'rename',
-  old: '/userfiles/images/logo.png',
+  old: '/images/logo.png',
   new: 'newlogo.png',
   config: 'filemanager.config.json',
   time: '1471269814932'
@@ -285,9 +284,9 @@ Example Response:
 
 ```json
 {
-  "Old Path": "/userfiles/images/logo.png",
+  "Old Path": "/images/logo.png",
   "Old Name": "logo.png",
-  "New Path": "/userfiles/images/newlogo.png",
+  "New Path": "/images/newlogo.png",
   "New Name": "newlogo.png",
   "Error": "",
   "Code": 0
@@ -303,15 +302,15 @@ MOVE FILE:
 
 Example URL:
 
-    [path to connector]?mode=move&old=/userfiles/images/original/logo.png&new=/userfiles/images/moved/&config=filemanager.config.json&time=1471269814932
+    [path to connector]?mode=move&old=/images/original/logo.png&new=/images/moved/&config=filemanager.config.json&time=1471269814932
 
 Example Request:
 
 ```json
 {
   mode: 'move',
-  old: '/userfiles/images/original/logo.png',
-  new: '/userfiles/images/moved/',
+  old: '/images/original/logo.png',
+  new: '/images/moved/',
   config: 'filemanager.config.json',
   time: '1471269814932'
 }
@@ -335,15 +334,15 @@ MOVE DIRECTORY - no filename in 'old' request param:
 
 Example URL:
 
-    [path to connector]?mode=move&old=/userfiles/images/&new=/userfiles/shared/&config=filemanager.config.json&time=1471269814932
+    [path to connector]?mode=move&old=/images/&new=/shared/&config=filemanager.config.json&time=1471269814932
 
 Example Request:
 
 ```json
 {
   mode: 'move',
-  old: '/userfiles/images/',
-  new: '/userfiles/shared/',
+  old: '/images/',
+  new: '/shared/',
   config: 'filemanager.config.json',
   time: '1471269814932'
 }
@@ -376,22 +375,14 @@ Example Request:
 ```json
 {
   mode: 'replace',
-  newfilepath: '/userfiles/file_to_replace.txt',
+  newfilepath: '/file_to_replace.txt',
   config: 'filemanager.config.json',
   time: '1471269814932'
 }
 ```
 
 Example Response:
-
-```json
-{
-  "Path": "/userfiles/file_to_replace.txt",
-  "Name": "file_to_replace.txt",
-  "Error": "",
-  "Code": 0
-}
-```
+See https://github.com/blueimp/jQuery-File-Upload/wiki/JSON-Response
 
 
 ## editfile - GET
@@ -400,14 +391,14 @@ The `editfile` method returns the content of a given file (passed as parameter).
 
 Example URL:
 
-    [path to connector]?mode=editfile&path=/userfiles/editable.txt&config=filemanager.config.json&time=1471269814932
+    [path to connector]?mode=editfile&path=/editable.txt&config=filemanager.config.json&time=1471269814932
 
 Example Request:
 
 ```json
 {
   mode: 'editfile',
-  path: '/userfiles/editable.txt',
+  path: '/editable.txt',
   config: 'filemanager.config.json',
   time: '1471269814932'
 }
@@ -417,8 +408,8 @@ Example Response:
 
 ```json
 {
-  "Path": "/userfiles/MyFolder/myfile.txt",
-  "Content": "Content":"Lorem ipsum dolor sit amet, consectetur adipiscing elit.\r\n\Phasellus eu erat lorem.\r\n\r\n\Bye!",
+  "Path": "/editable.txt",
+  "Content": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.\r\n\Phasellus eu erat lorem.\r\n\r\n\Bye!",
   "Error": "",
   "Code": 0
 }
@@ -437,8 +428,9 @@ Example Request:
 
 ```json
 {
+  content: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.\r\n\Phasellus eu erat lorem.\r\n\r\n\Bye!",
   mode: 'savefile',
-  path: '/userfiles/editable.txt',
+  path: '/editable.txt',
   config: 'filemanager.config.json',
   time: '1471269814932'
 }
@@ -448,7 +440,7 @@ Example Response:
 
 ```json
 {
-  "Path": "/userfiles/editable.txt",
+  "Path": "/editable.txt",
   "Error": "",
   "Code": 0
 }
@@ -461,14 +453,14 @@ The `delete` method deletes the item at the given path.
 
 Example URL:
 
-    [path to connector]?mode=delete&path=/userfiles/images/logo.png&config=filemanager.config.json&time=1471269814932
+    [path to connector]?mode=delete&path=/images/logo.png&config=filemanager.config.json&time=1471269814932
 
 Example Request:
 
 ```json
 {
   mode: 'delete',
-  path: '/userfiles/images/logo.png',
+  path: '/images/logo.png',
   config: 'filemanager.config.json',
   time: '1471269814932'
 }
@@ -478,7 +470,7 @@ Example Response:
 
 ```json
 {
-  "Path": "/userfiles/images/logo.png",
+  "Path": "/images/logo.png",
   "Error": "",
   "Code": 0  
 }
@@ -525,14 +517,14 @@ The `getimage` method serves the requested image for displaying. The image path 
 
 Example URL:
 
-    [path to connector]?mode=getimage&path=/userfiles/images/logo.png&thumbnail=true&config=filemanager.config.json&time=1471269814932
+    [path to connector]?mode=getimage&path=/images/logo.png&thumbnail=true&config=filemanager.config.json&time=1471269814932
 
 Example Request:
 
 ```json
 {
   mode: 'getimage',
-  path: '/userfiles/images/logo.png',
+  path: '/images/logo.png',
   thumbnail: 'true',
   config: 'filemanager.config.json',
   time: '1471269814932'
@@ -550,14 +542,14 @@ The download will make two requests, the first one will need only a success resp
 
 Example URL 1:
 
-    [path to connector]?mode=download&path=/userfiles/images/logo.png&config=filemanager.config.json&time=1471269814932
+    [path to connector]?mode=download&path=/images/logo.png&config=filemanager.config.json&time=1471269814932
 
 Example Request 1:
 
 ```json
 {
   mode: 'download',
-  path: '/userfiles/images/logo.png',
+  path: '/images/logo.png',
   config: 'filemanager.config.json',
   time: '1471269814932'
 }
@@ -575,14 +567,14 @@ Example Response 1:
 
 Example URL 2:
 
-    [path to connector]?mode=download&path=/userfiles/images/logo.png&force=true&config=filemanager.config.json&time=1471269814932
+    [path to connector]?mode=download&path=/images/logo.png&force=true&config=filemanager.config.json&time=1471269814932
 
 Example Request 2:
 
 ```json
 {
   mode: 'download',
-  path: '/userfiles/images/logo.png',
+  path: '/images/logo.png',
   force: 'true',
   config: 'filemanager.config.json',
   time: '1471269814932'
@@ -598,12 +590,12 @@ The `readfile` method outputs the content of requested file to browser. Intended
 
 Example URL:
 
-	[path to connector]?mode=readfile&path=/userfiles/manual.pdf&config=filemanager.config.json&time=1471281172178
+	[path to connector]?mode=readfile&path=/manual.pdf&config=filemanager.config.json&time=1471281172178
 
 ```json
 {
   mode: 'readfile',
-  path: '/userfiles/manual.pdf',
+  path: '/manual.pdf',
   config: 'filemanager.config.json',
   time: '1471269814932'
 }
