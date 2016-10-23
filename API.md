@@ -26,8 +26,8 @@ As long as a script exists at this location to respond to requests, you may spli
 
 # Response object structure
 
-Each response should implement JSON API [Document Structure](http://jsonapi.org/format/#document-structure).
-Most of Rich Filemanager [actions](#actions) inply to provide data for files and/or folders in response, which are represented as an [Resource Object](http://jsonapi.org/format/#document-resource-objects)
+The response for each API [action](#actions) should implement JSON API [Document Structure](http://jsonapi.org/format/#document-structure).
+Most of API actions are supposed to provide data for files and/or folders in a response, which are represented as an [Resource Object](http://jsonapi.org/format/#document-resource-objects)
 (hereinafter referred to "**object**"). File and folder objects are slightly different. Look at the following examples.
 
 Example of **FILE** object:
@@ -68,8 +68,6 @@ Example of **FOLDER** object:
 }
 ```
 
-**_Important_**: The "id" and "path" parameters of folder object should end with trailing slash.
-
 The keys are as follows:
 
 	(string) "id" - File/folder path relative to the user storage folder, which is "userfiles" by default.
@@ -92,9 +90,9 @@ The keys are as follows:
     Optional:
     
     (array)   "capabilities" - List of allowed actions for the particular object. See `capabilities` option in [[Filemanager configuration file]] for details.
-    
-    Capabilities (optional): 
-    
+
+**_Important_**: The "id" and "path" parameters of **FOLDER** object should end with trailing slash.
+
 
 # ACTIONS
 
