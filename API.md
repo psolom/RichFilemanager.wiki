@@ -540,27 +540,52 @@ path | Relative path of the source file to replace.
 ```
 
 
-## editfile - GET
+##GET editfile 
 
-The `editfile` method returns the content of a given file (passed as parameter). It gives the user the ability to edit a file online (extensions are specified in configuration file). Handled as GET request.
+Edit a specific file contents online (extensions are specified in configuration file).
+Note the "content" attribute in the response, which contains requested file contents.
+
+**Method** - GET
+
+Parameter | Description
+------------ | -------------
+mode | Contains "editfile" value.
+path | Relative path to the editable file.
+
+**Endpoint** example:
+
+    GET [path to connector]?mode=editfile&path=/editable.csv
 
 **Request** example:
 
 ```json
 {
   "mode": "editfile",
-  "path": "/editable.txt"
+  "path": "/editable.csv"
 }
 ```
 
-**Response** example:
+**Response** example (file to edit):
 
 ```json
 {
-  "Path": "/editable.txt",
-  "Content": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.\r\n\Phasellus eu erat lorem.\r\n\r\n\Bye!",
-  "Error": "",
-  "Code": 0
+    "data": {
+        "id": "/editable.csv",
+        "type": "file",
+        "attributes": {
+            "name": "/editable.csv",
+            "extension": "csv",
+            "path": "/rfm/userfiles/editable.csv",
+            "protected": 0,
+            "created": "23 Oct 2016 21:37",
+            "modified": "23 Oct 2016 21:52",
+            "timestamp": 1477252324,
+            "height": 0,
+            "width": 0,
+            "size": "56",
+            "content": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+        }
+    }
 }
 ```
 
