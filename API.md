@@ -100,7 +100,7 @@ All requests from Rich Filemanager include a parameter "mode" which indicates wh
 Additional parameters will provide other information required to fulfill the request, such as the current directory.
 
 
-##getfile - GET
+##GET getfile - 
 
 The `getfile` method returns information about a single file.
 Requests with mode "getfile" include an additional parameter - "path", indicating which file to inspect.
@@ -137,10 +137,21 @@ Example Response:
 }
 ```
 
-## getfolder - GET
+## getfolder 
 
-The `getfolder` method returns an array of file and folder objects representing the contents of the given directory (indicated by a "path" parameter).
-Optionally a "type" parameter can be specified to restrict returned files (depending on the connector). If a "type" parameter is given for the main index.html URL, the same parameter value is reused and passed to `getfolder`. This can be used for example to only show image files in a file system tree.
+Provides list of file and folder objects contained in a given directory.
+
+**Method** - GET
+
+Parameter | Description
+------------ | -------------
+mode | Contains "getfolder" value.
+path | Folder relative path to read its contents.
+type | _(optional)_ Can be specified to restrict returned contents, for example to show only image files in a file system tree.
+
+Endpoint:
+
+    GET [path to connector]?mode=getfolder&path=/&type=images
 
 Example Request:
 
