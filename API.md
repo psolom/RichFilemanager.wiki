@@ -1,12 +1,12 @@
 Rich Filemanager was designed to make possible a flexible integration with any of server-side programming language via [connectors](https://github.com/servocoder/RichFilemanager/tree/master/connectors).
 Each connector should implement methods of this API, described below. You can find some connectors already implemented,
 but since many changes have been done recently, **only PHP connector** is the only actual connector currently.
-All API methods implement JSON API standard, follow http://jsonapi.org/ for details.
+All API methods implement JSON API standards, follow http://jsonapi.org/ for details.
 
 
 ## Connector Location
 
-The entry point is a script at the following location which can respond to HTTP GET requests by returning an appropriate JSON object:
+The entry point is a script at the following location which can respond to HTTP GET requests by returning an appropriate [JSON response object](#response-structure):
 
 	[path to FileManager]/connectors/[language extension]/filemanager.[language extension]
 
@@ -24,13 +24,21 @@ Rich Filemanager currently includes connectors for PHP, MVC, JSP, lasso, ASP, AS
 As long as a script exists at this location to respond to requests, you may split up the code (external libraries, configuration files, etc.) however you see fit.
 
 
-## Response object structure
+## Response structure
 
-The response for each API [action](#actions) should implement JSON API [Document Structure](http://jsonapi.org/format/#document-structure).
-Most of API actions are supposed to provide data for files and/or folders in a response, which are represented as an [Resource Object](http://jsonapi.org/format/#document-resource-objects)
+The response for each API method should implement JSON API [Document Structure](http://jsonapi.org/format/#document-structure).
+The following snippet is a top level of the response structure.
+
+```json
+{
+    "data": "(resource data object OR array of resource objects)"
+}
+```
+
+Most of API [methods](#methods) are supposed to provide data for files and/or folders within a response, which are represented as an [Resource Object](http://jsonapi.org/format/#document-resource-objects)
 (hereinafter referred to "**object**"). File and folder objects are slightly different. Look at the following examples.
 
-Example of **FILE** object:
+Example of **FILE** resource data object:
 
 ```json
 {
@@ -51,7 +59,7 @@ Example of **FILE** object:
 }
 ```
 
-Example of **FOLDER** object:
+Example of **FOLDER** resource data object:
 
 ```json
 {
@@ -94,9 +102,9 @@ The keys are as follows:
 **_Important_**: The "id" and "path" parameters of **FOLDER** object should end with trailing slash.
 
 
-# ACTIONS
+## METHODS
 
-All requests from Rich Filemanager include a "mode" parameter that indicates which action method should be invoked.
+All requests from Rich Filemanager include a "mode" parameter that indicates which method should be invoked.
 Additional parameters will provide other information required to fulfill the request.
 Your script should include support for the following methods/functions.
 
