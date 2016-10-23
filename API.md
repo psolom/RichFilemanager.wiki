@@ -540,10 +540,11 @@ path | Relative path of the source file to replace.
 ```
 
 
-##GET editfile 
+##GET editfile
 
 Edit a specific file contents online (extensions are specified in configuration file).
 Note the "content" attribute in the response, which contains requested file contents.
+All special characters in the file contents should be converted to HTML entities.
 
 **Method** - GET
 
@@ -554,14 +555,14 @@ path | Relative path to the editable file.
 
 **Endpoint** example:
 
-    GET [path to connector]?mode=editfile&path=/editable.csv
+    GET [path to connector]?mode=editfile&path=/editable.txt
 
 **Request** example:
 
 ```json
 {
   "mode": "editfile",
-  "path": "/editable.csv"
+  "path": "/editable.txt"
 }
 ```
 
@@ -570,12 +571,12 @@ path | Relative path to the editable file.
 ```json
 {
     "data": {
-        "id": "/editable.csv",
+        "id": "/editable.txt",
         "type": "file",
         "attributes": {
-            "name": "/editable.csv",
-            "extension": "csv",
-            "path": "/rfm/userfiles/editable.csv",
+            "name": "/editable.txt",
+            "extension": "txt",
+            "path": "/rfm/userfiles/editable.txt",
             "protected": 0,
             "created": "23 Oct 2016 21:37",
             "modified": "23 Oct 2016 21:52",
@@ -590,10 +591,21 @@ path | Relative path to the editable file.
 ```
 
 
-## savefile - POST
+##POST savefile
 
-The `savefile` method will overwrite the content of the current file.
-The edit form in the Rich Filemanager passes the mode parameter, path of the current file and the content to save to file.
+Overwrites the content of the specific file to the "content" request parameter value.
+
+**Method** - POST
+
+Parameter | Description
+------------ | -------------
+mode | Contains "savefile" value.
+path | Relative path to the editable file to overwrite its contents.
+content | Text string initially obtained by [editfile](#get-editfile) method and then edited via editor.
+
+**Endpoint** example:
+
+    POST [path to connector]
 
 **Request** example:
 
@@ -601,17 +613,30 @@ The edit form in the Rich Filemanager passes the mode parameter, path of the cur
 {
   "mode": "savefile",
   "path": "/editable.txt",
-  "content": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+  "content": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. EDITED."
 }
 ```
 
-**Response** example:
+**Response** example (overwritten file):
 
 ```json
 {
-  "Path": "/editable.txt",
-  "Error": "",
-  "Code": 0
+    "data": {
+        "id": "/editable.txt",
+        "type": "file",
+        "attributes": {
+            "name": "/editable.txt",
+            "extension": "txt",
+            "path": "/rfm/userfiles/editable.txt",
+            "protected": 0,
+            "created": "23 Oct 2016 21:37",
+            "modified": "23 Oct 2016 22:10",
+            "timestamp": 1477253443,
+            "height": 0,
+            "width": 0,
+            "size": "64"
+        }
+    }
 }
 ```
 
