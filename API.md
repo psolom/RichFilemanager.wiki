@@ -24,7 +24,7 @@ Rich Filemanager currently includes connectors for PHP, MVC, JSP, lasso, ASP, AS
 As long as a script exists at this location to respond to requests, you may split up the code (external libraries, configuration files, etc.) however you see fit.
 
 
-# Response object structure
+## Response object structure
 
 The response for each API [action](#actions) should implement JSON API [Document Structure](http://jsonapi.org/format/#document-structure).
 Most of API actions are supposed to provide data for files and/or folders in a response, which are represented as an [Resource Object](http://jsonapi.org/format/#document-resource-objects)
@@ -94,14 +94,14 @@ The keys are as follows:
 **_Important_**: The "id" and "path" parameters of **FOLDER** object should end with trailing slash.
 
 
-# ACTIONS
+## ACTIONS
 
 All requests from Rich Filemanager include a "mode" parameter that indicates which action method should be invoked.
 Additional parameters will provide other information required to fulfill the request.
 Your script should include support for the following methods/functions.
 
 
-##GET getfile
+###GET getfile
 
 Provides data for a single file.
 
@@ -112,7 +112,7 @@ Parameter | Description
 mode | Contains "getfile" value.
 path | File relative path to retrieve data object for it.
 
-Endpoint:
+Endpoint example:
 
     GET [path to connector]?mode=getfile&path=/images/logo.png
 
@@ -148,7 +148,7 @@ Example Response:
 }
 ```
 
-##GET getfolder 
+###GET getfolder 
 
 Provides list of file and folder objects contained in a given directory.
 
@@ -160,11 +160,11 @@ mode | Contains "getfolder" value.
 path | Folder relative path to read its contents.
 type | _(optional)_ Can be specified to restrict returned contents, for example to show only image files in a file system tree.
 
-Endpoint:
+Endpoint example:
 
     GET [path to connector]?mode=getfolder&path=/&type=images
 
-Example Request:
+Request example:
 
 ```json
 {
@@ -174,7 +174,7 @@ Example Request:
 }
 ```
 
-Example Response:
+Response example:
 
 ```json
 {
@@ -228,7 +228,7 @@ Example Response:
 ```
 
 
-## addfolder - GET
+### addfolder - GET
 
 The `addfolder` method creates a new directory on the server within the given path.
 
