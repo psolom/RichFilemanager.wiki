@@ -94,14 +94,14 @@ The keys are as follows:
 **_Important_**: The "id" and "path" parameters of **FOLDER** object should end with trailing slash.
 
 
-## ACTIONS
+# ACTIONS
 
 All requests from Rich Filemanager include a "mode" parameter that indicates which action method should be invoked.
 Additional parameters will provide other information required to fulfill the request.
 Your script should include support for the following methods/functions.
 
 
-###GET getfile
+##GET getfile
 
 Provides data for a single file.
 
@@ -116,7 +116,7 @@ Endpoint example:
 
     GET [path to connector]?mode=getfile&path=/images/logo.png
 
-Example Request:
+Request example:
 
 ```json
 {
@@ -125,7 +125,7 @@ Example Request:
 }
 ```
 
-Example Response:
+Response example:
 
 ```json
 {
@@ -148,7 +148,7 @@ Example Response:
 }
 ```
 
-###GET getfolder 
+##GET getfolder 
 
 Provides list of file and folder objects contained in a given directory.
 
@@ -228,11 +228,23 @@ Response example:
 ```
 
 
-### addfolder - GET
+##GET addfolder
 
-The `addfolder` method creates a new directory on the server within the given path.
+Creates a new directory on the server within the given path.
 
-Example Request:
+**Method** - GET
+
+Parameter | Description
+------------ | -------------
+mode | Contains "addfolder" value.
+path | Folder relative path to create new folder inside.
+name | Name of a new folder.
+
+Endpoint example:
+
+    GET [path to connector]?mode=addfolder&path=/&name=new_folder
+
+Request example:
 
 ```json
 {
@@ -242,25 +254,46 @@ Example Request:
 }
 ```
 
-Example Response:
+Response example:
 
 ```json
 {
-  "Parent": "/",
-  "Name": "newfolder",
-  "Error": "",
-  "Code": 0
+    "data": {
+        "id": "/new_folder/",
+        "type": "folder",
+        "attributes": {
+            "name": "new_folder",
+            "path": "/rfm/userfiles/new_folder/",
+            "protected": 0,
+            "created": "23 Oct 2016 17:11",
+            "modified": "23 Oct 2016 17:11",
+            "timestamp": 1477235480
+        }
+    }
 }
 ```
 
 
-## upload - POST
+##POST upload 
 
-The `upload` method uploads the file to the specified path.
-Upload form in the Rich Filemanager passes the current path as a POST param along with the uploaded file.
+Uploads a new file to the given folder.
+
+**Method** - POST
+
+Parameter | Description
+------------ | -------------
+mode | Contains "upload" value.
+currentpath | Folder relative path to upload a new file.
+
+Upload form in the Rich Filemanager passes an uploaded file.
 The name of the form element is defined by `upload`.`paramName` option in [[Filemanager configuration file]] ("files[]" by default).
+The following example assumes that user uploads file named "logo.png"
 
-Example Request:
+Endpoint example:
+
+    POST [path to connector]
+
+Request example:
 
 ```json
 {
@@ -269,15 +302,35 @@ Example Request:
 }
 ```
 
-Example Response:
-See example for [getfile](#get-getfile) action.
+Response example:
+
+```json
+{
+    "data": {
+        "id": "/logo.png",
+        "type": "file",
+        "attributes": {
+            "name": "logo.png",
+            "extension": "png",
+            "path": "/rfm/userfiles/images/logo.png",
+            "protected": 0,
+            "created": "23 Oct 2016 17:19",
+            "modified": "23 Oct 2016 17:19",
+            "timestamp": 1477235998,
+            "height": 407,
+            "width": 493,
+            "size": "670014"
+        }
+    }
+}
+```
 
 
 ## rename - GET
 
 The `rename` method renames the item at the path given in the "old" parameter with the name given in the "new" parameter and returns an object indicating the results of that action.
 
-Example Request:
+Request example:
 
 ```json
 {
@@ -287,7 +340,7 @@ Example Request:
 }
 ```
 
-Example Response:
+Response example:
 
 ```json
 {
@@ -309,7 +362,7 @@ It is possible to specify absolute path from fileRoot dir or relative path from 
 
 MOVE FILE:
 
-Example Request:
+Request example:
 
 ```json
 {
@@ -319,7 +372,7 @@ Example Request:
 }
 ```
 
-Example Response:
+Response example:
 
 ```json
 {
@@ -335,7 +388,7 @@ Example Response:
 
 MOVE DIRECTORY - no filename in "old" request param:
 
-Example Request:
+Request example:
 
 ```json
 {
@@ -345,7 +398,7 @@ Example Request:
 }
 ```
 
-Example Response:
+Response example:
 
 ```json
 {
@@ -365,7 +418,7 @@ The `replace` method allow the user to replace a specific file whatever the new 
 The old file is automatically overwritten. Unlike the other methods, this method must return its JSON response wrapped in an HTML `<textarea>`, so the MIME type of the response is text/html instead of text/plain.
 The *dynamic* upload form in the File Manager passes the current file path as a POST param along with the uploaded file. The response includes the path as well as the name used to store the file.
 
-Example Request:
+Request example:
 
 ```json
 {
@@ -374,7 +427,7 @@ Example Request:
 }
 ```
 
-Example Response:
+Response example:
 See https://github.com/blueimp/jQuery-File-Upload/wiki/JSON-Response
 
 
@@ -382,7 +435,7 @@ See https://github.com/blueimp/jQuery-File-Upload/wiki/JSON-Response
 
 The `editfile` method returns the content of a given file (passed as parameter). It gives the user the ability to edit a file online (extensions are specified in configuration file). Handled as GET request.
 
-Example Request:
+Request example:
 
 ```json
 {
@@ -391,7 +444,7 @@ Example Request:
 }
 ```
 
-Example Response:
+Response example:
 
 ```json
 {
@@ -408,7 +461,7 @@ Example Response:
 The `savefile` method will overwrite the content of the current file.
 The edit form in the Rich Filemanager passes the mode parameter, path of the current file and the content to save to file.
 
-Example Request:
+Request example:
 
 ```json
 {
@@ -418,7 +471,7 @@ Example Request:
 }
 ```
 
-Example Response:
+Response example:
 
 ```json
 {
@@ -433,7 +486,7 @@ Example Response:
 
 The `delete` method deletes the item at the given path.
 
-Example Request:
+Request example:
 
 ```json
 {
@@ -442,7 +495,7 @@ Example Request:
 }
 ```
 
-Example Response:
+Response example:
 
 ```json
 {
@@ -460,7 +513,7 @@ The `summarize` method serves to display storage (root path) summarize info:
 * Number of files
 * Number of folders (optional)
 
-Example Request:
+Request example:
 
 ```json
 {
@@ -468,7 +521,7 @@ Example Request:
 }
 ```
 	
-Example Response:
+Response example:
 
 ```json
 {
@@ -486,7 +539,7 @@ Example Response:
 The `getimage` method serves the requested image for displaying.
 The image path is passed through the `path` parameter. If the `thumbnail` parameter is passed, the method should return an image thumbnail, not the original image.
 
-Example Request:
+Request example:
 
 ```json
 {
@@ -508,7 +561,7 @@ Implementation of this method should differentiate ajax requests
 
 The download will make two requests, the first one will need only a success response if the file exists, the second will contain the force=true query parameter, and this request is when you actually return the file.
 
-Example Request:
+Request example:
 
 ```json
 {
@@ -525,7 +578,7 @@ Response is a body content of the requested file.
 The `readfile` method outputs the content of requested file to browser.
 Intended to read file requested via connector path (not absolute path), for files located outside [document root folder](https://ru.godaddy.com/help/what-is-my-websites-root-directory-9123) or hosted on remote server.
 
-Example Request:
+Request example:
 
 ```json
 {
