@@ -24,13 +24,13 @@ Rich Filemanager currently includes connectors for PHP, MVC, JSP, lasso, ASP, AS
 As long as a script exists at this location to respond to requests, you may split up the code (external libraries, configuration files, etc.) however you see fit.
 
 
-# METHODS
+# Response object structure
 
-Your script should include support for the following methods/functions.
-Each response should implement base format of http://jsonapi.org/format/#document-resource-objects
-Response objects for files and folders are different. Look at the following examples.
+Each response should implement JSON API [Document Structure](http://jsonapi.org/format/#document-structure).
+Most of Rich Filemanager [actions](#actions) inply to provide data for files and/or folders in response, which are represented as an [Resource Object](http://jsonapi.org/format/#document-resource-objects)
+(hereinafter referred to "**object**"). File and folder objects are slightly different. Look at the following examples.
 
-Example of file response object:
+Example of **FILE** object:
 
 ```json
 {
@@ -51,7 +51,7 @@ Example of file response object:
 }
 ```
 
-Example of folder response object:
+Example of **FOLDER** object:
 
 ```json
 {
@@ -96,21 +96,34 @@ The keys are as follows:
     Capabilities (optional): 
     
 
-All requests from Rich Filemanager include a parameter "mode" which indicates which type of response to return.
-Additional parameters will provide other information required to fulfill the request, such as the current directory.
+# ACTIONS
+
+All requests from Rich Filemanager include a "mode" parameter that indicates which action method should be invoked.
+Additional parameters will provide other information required to fulfill the request.
+Your script should include support for the following methods/functions.
 
 
-##GET getfile - 
+##GET getfile
 
-The `getfile` method returns information about a single file.
-Requests with mode "getfile" include an additional parameter - "path", indicating which file to inspect.
+Provides data for a single file.
+
+**Method** - GET
+
+Parameter | Description
+------------ | -------------
+mode | Contains "getfile" value.
+path | File relative path to retrieve data object for it.
+
+Endpoint:
+
+    GET [path to connector]?mode=getfile&path=/images/logo.png
 
 Example Request:
 
 ```json
 {
   "mode": "getfile",
-  "path": "/chm.png"
+  "path": "/images/logo.png"
 }
 ```
 
@@ -137,7 +150,7 @@ Example Response:
 }
 ```
 
-## getfolder 
+##GET getfolder 
 
 Provides list of file and folder objects contained in a given directory.
 
@@ -159,8 +172,7 @@ Example Request:
 {
   "mode": "getfolder",
   "path": "/",
-  "type": "images",
-  "showThumbs": "true"
+  "type": "images"
 }
 ```
 
@@ -260,7 +272,7 @@ Example Request:
 ```
 
 Example Response:
-See [getfile](##getfile) method.
+See example for [getfile](#get-getfile) action.
 
 
 ## rename - GET
