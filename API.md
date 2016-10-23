@@ -102,7 +102,25 @@ The keys are as follows:
 **_Important_**: The "id" and "path" parameters of **FOLDER** object should end with trailing slash.
 
 
-## METHODS
+## Errors handling
+
+Response for errors should implement JSON API Errors http://jsonapi.org/format/#errors
+The following example would be an appropriate response for common server error:
+
+```json
+{
+    "errors": [
+        {
+            "id": "server",
+            "code": "500",
+            "title": "Server error."
+        }
+    ]
+}
+```
+
+
+# METHODS
 
 All requests from Rich Filemanager include a "mode" parameter that indicates which method should be invoked.
 Additional parameters will provide other information required to fulfill the request.
@@ -649,19 +667,3 @@ Intended to read file requested via connector path (not absolute path), for file
 ```
 
 Response is a body content of the requested file.
-
-
-# ERRORS
-
-Response for errors should implement base format of http://jsonapi.org/format/#errors
-The following example would be an appropriate response for common server error:
-
-```json
-{
-    "errors": {
-        "id" => "server",
-        "code" => "500",
-        "title" => "Server error."
-    }
-}
-```
