@@ -435,6 +435,7 @@ MOVE FILE:
 }
 ```
 
+------------
 
 MOVE FOLDER - no filename in "old" request parameter:
 
