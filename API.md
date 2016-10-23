@@ -100,7 +100,7 @@ All requests from Rich Filemanager include a parameter "mode" which indicates wh
 Additional parameters will provide other information required to fulfill the request, such as the current directory.
 
 
-## getfile - GET
+##getfile - GET
 
 The `getfile` method returns information about a single file.
 Requests with mode "getfile" include an additional parameter - "path", indicating which file to inspect.
