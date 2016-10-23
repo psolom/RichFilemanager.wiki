@@ -543,7 +543,7 @@ path | Relative path of the source file to replace.
 ##GET editfile
 
 Edit a specific file contents online (extensions are specified in configuration file).
-Note the "content" attribute in the response, which contains requested file contents.
+Note the "**content**" attribute in the response, which contains requested file contents.
 All special characters in the file contents should be converted to HTML entities.
 
 **Method** - GET
