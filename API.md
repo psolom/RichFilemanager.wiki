@@ -112,11 +112,11 @@ Parameter | Description
 mode | Contains "getfile" value.
 path | File relative path to retrieve data object for it.
 
-Endpoint example:
+**Endpoint** example:
 
     GET [path to connector]?mode=getfile&path=/images/logo.png
 
-Request example:
+**Request** example:
 
 ```json
 {
@@ -125,7 +125,7 @@ Request example:
 }
 ```
 
-Response example:
+**Response** example:
 
 ```json
 {
@@ -160,11 +160,11 @@ mode | Contains "getfolder" value.
 path | Folder relative path to read its contents.
 type | _(optional)_ Can be specified to restrict returned contents, for example to show only image files in a file system tree.
 
-Endpoint example:
+**Endpoint** example:
 
     GET [path to connector]?mode=getfolder&path=/&type=images
 
-Request example:
+**Request** example:
 
 ```json
 {
@@ -174,7 +174,7 @@ Request example:
 }
 ```
 
-Response example:
+**Response** example:
 
 ```json
 {
@@ -240,11 +240,11 @@ mode | Contains "addfolder" value.
 path | Folder relative path to create new folder inside.
 name | Name of a new folder.
 
-Endpoint example:
+**Endpoint** example:
 
     GET [path to connector]?mode=addfolder&path=/&name=new_folder
 
-Request example:
+**Request** example:
 
 ```json
 {
@@ -254,7 +254,7 @@ Request example:
 }
 ```
 
-Response example:
+**Response** example (created folder object):
 
 ```json
 {
@@ -302,7 +302,7 @@ The following example assumes that user uploads file named "logo.png"
 }
 ```
 
-**Response** example (uploaded object):
+**Response** example (uploaded file object):
 
 ```json
 {
@@ -326,30 +326,52 @@ The following example assumes that user uploads file named "logo.png"
 ```
 
 
-## rename - GET
+##GET rename
 
-The `rename` method renames the item at the path given in the "old" parameter with the name given in the "new" parameter and returns an object indicating the results of that action.
+Renames an existed file or folder.
+    
+**Method** - GET
 
-Request example:
+Parameter | Description
+------------ | -------------
+mode | Contains "rename" value.
+old | Relative path of the source file/folder to rename.
+new | New name for the file/folder after the renaming.
+
+**Endpoint** example:
+
+    GET [path to connector]?mode=rename&old=/images/logo.png&new=icon.png
+
+**Request** example:
 
 ```json
 {
   "mode": "rename",
   "old": "/images/logo.png",
-  "new": "newlogo.png"
+  "new": "icon.png"
 }
 ```
 
-Response example:
+**Response** example (renamed object):
 
 ```json
 {
-  "Old Path": "/images/logo.png",
-  "Old Name": "logo.png",
-  "New Path": "/images/newlogo.png",
-  "New Name": "newlogo.png",
-  "Error": "",
-  "Code": 0
+    "data": {
+        "id": "/images/icon.png",
+        "type": "file",
+        "attributes": {
+            "name": "icon.png",
+            "extension": "png",
+            "path": "/rfm/userfiles/images/icon.png",
+            "protected": 0,
+            "created": "23 Oct 2016 17:19",
+            "modified": "23 Oct 2016 17:19",
+            "timestamp": 1477235998,
+            "height": 407,
+            "width": 493,
+            "size": "670014"
+        }
+    }
 }
 ```
 
@@ -362,7 +384,7 @@ It is possible to specify absolute path from fileRoot dir or relative path from 
 
 MOVE FILE:
 
-Request example:
+**Request** example:
 
 ```json
 {
@@ -372,7 +394,7 @@ Request example:
 }
 ```
 
-Response example:
+**Response** example:
 
 ```json
 {
@@ -388,7 +410,7 @@ Response example:
 
 MOVE DIRECTORY - no filename in "old" request param:
 
-Request example:
+**Request** example:
 
 ```json
 {
@@ -398,7 +420,7 @@ Request example:
 }
 ```
 
-Response example:
+**Response** example:
 
 ```json
 {
@@ -418,7 +440,7 @@ The `replace` method allow the user to replace a specific file whatever the new 
 The old file is automatically overwritten. Unlike the other methods, this method must return its JSON response wrapped in an HTML `<textarea>`, so the MIME type of the response is text/html instead of text/plain.
 The *dynamic* upload form in the File Manager passes the current file path as a POST param along with the uploaded file. The response includes the path as well as the name used to store the file.
 
-Request example:
+**Request** example:
 
 ```json
 {
@@ -427,7 +449,7 @@ Request example:
 }
 ```
 
-Response example:
+**Response** example:
 See https://github.com/blueimp/jQuery-File-Upload/wiki/JSON-Response
 
 
@@ -435,7 +457,7 @@ See https://github.com/blueimp/jQuery-File-Upload/wiki/JSON-Response
 
 The `editfile` method returns the content of a given file (passed as parameter). It gives the user the ability to edit a file online (extensions are specified in configuration file). Handled as GET request.
 
-Request example:
+**Request** example:
 
 ```json
 {
@@ -444,7 +466,7 @@ Request example:
 }
 ```
 
-Response example:
+**Response** example:
 
 ```json
 {
@@ -461,7 +483,7 @@ Response example:
 The `savefile` method will overwrite the content of the current file.
 The edit form in the Rich Filemanager passes the mode parameter, path of the current file and the content to save to file.
 
-Request example:
+**Request** example:
 
 ```json
 {
@@ -471,7 +493,7 @@ Request example:
 }
 ```
 
-Response example:
+**Response** example:
 
 ```json
 {
@@ -486,7 +508,7 @@ Response example:
 
 The `delete` method deletes the item at the given path.
 
-Request example:
+**Request** example:
 
 ```json
 {
@@ -495,7 +517,7 @@ Request example:
 }
 ```
 
-Response example:
+**Response** example:
 
 ```json
 {
@@ -513,7 +535,7 @@ The `summarize` method serves to display storage (root path) summarize info:
 * Number of files
 * Number of folders (optional)
 
-Request example:
+**Request** example:
 
 ```json
 {
@@ -521,7 +543,7 @@ Request example:
 }
 ```
 	
-Response example:
+**Response** example:
 
 ```json
 {
@@ -539,7 +561,7 @@ Response example:
 The `getimage` method serves the requested image for displaying.
 The image path is passed through the `path` parameter. If the `thumbnail` parameter is passed, the method should return an image thumbnail, not the original image.
 
-Request example:
+**Request** example:
 
 ```json
 {
@@ -561,7 +583,7 @@ Implementation of this method should differentiate ajax requests
 
 The download will make two requests, the first one will need only a success response if the file exists, the second will contain the force=true query parameter, and this request is when you actually return the file.
 
-Request example:
+**Request** example:
 
 ```json
 {
@@ -578,7 +600,7 @@ Response is a body content of the requested file.
 The `readfile` method outputs the content of requested file to browser.
 Intended to read file requested via connector path (not absolute path), for files located outside [document root folder](https://ru.godaddy.com/help/what-is-my-websites-root-directory-9123) or hosted on remote server.
 
-Request example:
+**Request** example:
 
 ```json
 {
