@@ -289,11 +289,11 @@ Upload form in the Rich Filemanager passes an uploaded file.
 The name of the form element is defined by `upload`.`paramName` option in [[Filemanager configuration file]] ("files[]" by default).
 The following example assumes that user uploads file named "logo.png"
 
-Endpoint example:
+**Endpoint** example:
 
     POST [path to connector]
 
-Request example:
+**Request** example:
 
 ```json
 {
@@ -302,7 +302,7 @@ Request example:
 }
 ```
 
-Response example:
+**Response** example (uploaded object):
 
 ```json
 {
