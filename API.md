@@ -148,9 +148,9 @@ path | File relative path to retrieve data object for it.
             "created": "18 Aug 2016 17:09",
             "modified": "20 Aug 2016 19:21",
             "timestamp": 1471713699,
-            "height": 1024,
-            "width": 768,
-            "size": "162314"
+            "height": 128,
+            "width": 128,
+            "size": "15664"
         }
     }
 }
@@ -198,9 +198,9 @@ type | _(optional)_ Can be specified to restrict returned contents, for example 
                 "created": "18 Aug 2016 17:09",
                 "modified": "20 Aug 2016 19:21",
                 "timestamp": 1471713699,
-                "height": 1024,
-                "width": 768,
-                "size": "162314"
+                "height": 128,
+                "width": 128,
+                "size": "15664"
             }
         },
         {
@@ -210,7 +210,7 @@ type | _(optional)_ Can be specified to restrict returned contents, for example 
                 "name": "audio.mp3",
                 "extension": "mp3",
                 "path": "/rfm/userfiles/audio.mp3",
-                "protected": 0,
+                "protected": 1,
                 "created": "18 Aug 2016 17:09",
                 "modified": "20 Aug 2016 19:21",
                 "timestamp": 1462441126,
@@ -291,7 +291,7 @@ Uploads a new file to the given folder.
 Parameter | Description
 ------------ | -------------
 mode | Contains "upload" value.
-currentpath | Folder relative path to upload a new file.
+path | Folder relative path to upload a new file.
 
 Upload form in the Rich Filemanager passes an uploaded file.
 The name of the form element is defined by `upload`.`paramName` option in [[Filemanager configuration file]] ("files[]" by default).
@@ -306,7 +306,7 @@ The following example assumes that user uploads file named "logo.png"
 ```json
 {
   "mode": "upload",
-  "currentpath": "/images/"
+  "path": "/images/"
 }
 ```
 
@@ -325,9 +325,9 @@ The following example assumes that user uploads file named "logo.png"
             "created": "23 Oct 2016 17:19",
             "modified": "23 Oct 2016 17:19",
             "timestamp": 1477235998,
-            "height": 407,
-            "width": 493,
-            "size": "670014"
+            "height": 128,
+            "width": 128,
+            "size": "15664"
         }
     }
 }
@@ -375,48 +375,72 @@ new | New name for the file/folder after the renaming.
             "created": "23 Oct 2016 17:19",
             "modified": "23 Oct 2016 17:19",
             "timestamp": 1477235998,
-            "height": 407,
-            "width": 493,
-            "size": "670014"
+            "height": 128,
+            "width": 128,
+            "size": "15664"
         }
     }
 }
 ```
 
 
-## move - GET
+##GET move 
 
-The `move` method move "old" file or directory to specified "new" directory.
-It is possible to specify absolute path from fileRoot dir or relative path from "old" item.
-"root" value is mandatory to secure that relative paths don't get above fileRoot.
+Moves file or folder to specified directory.
+    
+**Method** - GET
+
+Parameter | Description
+------------ | -------------
+mode | Contains "move" value.
+old | Relative path of the source file/folder.
+new | Relative path of the target folder to move.
 
 MOVE FILE:
+
+**Endpoint** example:
+
+    [path to connector]?mode=move&old=/images/logo.png&new=/images/target/
 
 **Request** example:
 
 ```json
 {
   "mode": "move",
-  "old": "/images/original/logo.png",
-  "new": "/images/moved/"
+  "old": "/images/logo.png",
+  "new": "/images/target/"
 }
 ```
 
-**Response** example:
+**Response** example (moved object):
 
 ```json
 {
-  "Old Path": "/uploads/images/original/",
-  "Old Name": "logo.png",
-  "New Path": "/uploads/images/moved/",
-  "New Name": "logo.png",
-  "Error": "",
-  "Code": 0
+    "data": {
+        "id": "/images/target/logo.png",
+        "type": "file",
+        "attributes": {
+            "name": "logo.png",
+            "extension": "png",
+            "path": "/rfm/userfiles/images/target/logo.png",
+            "protected": 0,
+            "created": "29 Feb 2016 11:11",
+            "modified": "29 Feb 2016 11:11",
+            "timestamp": 1456740663,
+            "height": 128,
+            "width": 128,
+            "size": "15664"
+        }
+    }
 }
 ```
 
 
-MOVE DIRECTORY - no filename in "old" request param:
+MOVE FOLDER - no filename in "old" request parameter:
+
+**Endpoint** example:
+
+    [path to connector]?mode=move&old=/images/&new=/shared/
 
 **Request** example:
 
@@ -428,16 +452,22 @@ MOVE DIRECTORY - no filename in "old" request param:
 }
 ```
 
-**Response** example:
+**Response** example (moved object):
 
 ```json
 {
-  "Old Path": "/uploads/images/original/",
-  "Old Name": "Image",
-  "New Path": "/uploads/new_dir/",
-  "New Name": "Image",
-  "Error": "",
-  "Code": 0
+    "data": {
+        "id": "/shared/",
+        "type": "folder",
+        "attributes": {
+            "name": "shared",
+            "path": "/userfiles/shared/",
+            "protected": 0,
+            "created": "23 Oct 2016 18:46",
+            "modified": "23 Oct 2016 18:46",
+            "timestamp": 1477241218
+        }
+    }
 }
 ```
 
