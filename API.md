@@ -414,7 +414,7 @@ mode | Contains "move" value.
 old | Relative path of the source file/folder.
 new | Relative path of the target folder to move.
 
-MOVE FILE:
+**MOVE FILE**:
 
 **Endpoint** example:
 
@@ -455,7 +455,7 @@ MOVE FILE:
 
 ------------
 
-MOVE FOLDER - no filename in "old" request parameter:
+**MOVE FOLDER** - no filename in "old" request parameter:
 
 **Endpoint** example:
 
@@ -480,7 +480,7 @@ MOVE FOLDER - no filename in "old" request parameter:
         "type": "folder",
         "attributes": {
             "name": "shared",
-            "path": "/userfiles/shared/",
+            "path": "/rfm/userfiles/shared/",
             "protected": 0,
             "created": "23 Oct 2016 18:46",
             "modified": "23 Oct 2016 18:46",
@@ -491,23 +491,53 @@ MOVE FOLDER - no filename in "old" request parameter:
 ```
 
 
-## replace - POST
+##POST replace 
 
-The `replace` method allow the user to replace a specific file whatever the new filename - at least, the new file should have the same extension the original has.
-The old file is automatically overwritten. Unlike the other methods, this method must return its JSON response wrapped in an HTML `<textarea>`, so the MIME type of the response is text/html instead of text/plain.
-The *dynamic* upload form in the File Manager passes the current file path as a POST param along with the uploaded file. The response includes the path as well as the name used to store the file.
+Overwrites a specific file with a new uploaded one.
+The new file should have the same extension the original has.
+
+**Method** - POST
+
+Parameter | Description
+------------ | -------------
+mode | Contains "replace" value.
+path | Relative path of the source file to replace.
+
+**Endpoint** example:
+
+    POST [path to connector]
 
 **Request** example:
 
 ```json
 {
   "mode": "replace",
-  "newfilepath": "/file_to_replace.txt"
+  "path": "/file_to_replace.txt"
 }
 ```
 
-**Response** example:
-See https://github.com/blueimp/jQuery-File-Upload/wiki/JSON-Response
+**Response** example (replaced file):
+
+```json
+{
+    "data": {
+        "id": "/file_to_replace.txt",
+        "type": "file",
+        "attributes": {
+            "name": "file_to_replace.txt",
+            "extension": "txt",
+            "path": "/rfm/userfiles/file_to_replace.txt",
+            "protected": 0,
+            "created": "23 Oct 2016 21:27",
+            "modified": "23 Oct 2016 21:27",
+            "timestamp": 1477250830,
+            "height": 0,
+            "width": 0,
+            "size": "34363"
+        }
+    }
+}
+```
 
 
 ## editfile - GET
