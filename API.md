@@ -642,9 +642,20 @@ content | Text string initially obtained by [editfile](#get-editfile) method and
 ```
 
 
-## delete - GET
+##GET delete 
 
-The `delete` method deletes the item at the given path.
+Deletes an existed file or folder.
+
+**Method** - GET
+
+Parameter | Description
+------------ | -------------
+mode | Contains "savefile" value.
+path | Relative path to file or folder to delete.
+
+**Endpoint** example:
+
+    GET [path to connector]?mode=delete&path=/images/logo.png
 
 **Request** example:
 
@@ -659,9 +670,22 @@ The `delete` method deletes the item at the given path.
 
 ```json
 {
-  "Path": "/images/logo.png",
-  "Error": "",
-  "Code": 0  
+    "data": {
+        "id": "/images/logo.png",
+        "type": "file",
+        "attributes": {
+            "name": "logo.png",
+            "extension": "png",
+            "path": "/rfm/userfiles/images/logo.png",
+            "protected": 0,
+            "created": "29 Feb 2016 11:11",
+            "modified": "29 Feb 2016 11:11",
+            "timestamp": 1456740663,
+            "height": 128,
+            "width": 128,
+            "size": "15664"
+        }
+    }
 }
 ```
 
