@@ -78,6 +78,23 @@ Example of **FOLDER** resource data object:
 
 The keys are as follows:
 
+Parameter | Type | Description
+------------ | ------------- | -------------
+id | string | File/folder path relative to the user storage folder, which is "userfiles" by default.
+type | string | Type of the object to return. There are three types at the moment: ("file", "folder", "summary").
+attributes | object | Represents list of attributes specific to the particular response object "type".
+attributes.name | string | Object's name without path.
+attributes.extension | string | Object's extension (file specific).
+attributes.path | string | Object's path relative to the [document root folder](https://ru.godaddy.com/help/what-is-my-websites-root-directory-9123). Used for building absolute path to preview images and media files. Note that connector path will be used instead of absolute path if "path" is empty.
+attributes.protected | integer | Indicates if object has any read/write restrictions. If not, set to 0. Else set to 1.
+attributes.created | string | Object's creation date, if available. Else empty string.
+attributes.modified | string | Object's modification date, if available. Else empty string.
+attributes.timestamp | integer | Object's modification timestamp, if available. Else empty string.
+attributes.height | integer | If an image, the height in pixels. Else 0.
+attributes.width | integer | If an image, the width in pixels. Else 0.
+attributes.size | string | Object's size in bytes.
+attributes.capabilities | array | (optional) List of allowed actions for the particular object. See `capabilities` option in [[Filemanager configuration file]] for details.
+
 	(string) "id" - File/folder path relative to the user storage folder, which is "userfiles" by default.
 	(string) "type" - Type of the object to return. There are three types at the moment: ("file", "folder", "summary").
 	(object) "attributes" - Represents list of attributes specific to the particular response object "type".
