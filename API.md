@@ -690,12 +690,24 @@ path | Relative path to file or folder to delete.
 ```
 
 
-## summarize - GET
+##GET summarize
 
-The `summarize` method serves to display storage (root path) summarize info:
+Display user storage folder summarize info
+
+**Method** - GET
+
+Parameter | Description
+------------ | -------------
+mode | Contains "summarize" value.
+
+**Endpoint** example:
+
+    GET [path to connector]?mode=summarize
+
 * Total size used (in Bytes)
 * Number of files
-* Number of folders (optional)
+* Number of folders
+* User storage folder size limit (in Bytes)
 
 **Request** example:
 
@@ -704,16 +716,32 @@ The `summarize` method serves to display storage (root path) summarize info:
   "mode": "summarize"
 }
 ```
+
+Response object contains the following parameters.
+
+Parameter | Description
+------------ | -------------
+id | Contains "/" value.
+type | Contains "summary" value.
+attributes.size | Total storage size used (in Bytes).
+attributes.files | Total number of files.
+attributes.folders | Total number of folders.
+attributes.sizeLimit | User storage folder size limit (in Bytes).
 	
 **Response** example:
 
 ```json
 {
-  "Size": 25167913,
-  "Files": 25,
-  "Folders": 4,
-  "Error": "",
-  "Code": 0  
+    "data": {
+        "id": "/",
+        "type": "summary",
+        "attributes": {
+            "size": 1545463665,
+            "files": 56,
+            "folders": 14,
+            "sizeLimit": 2000000000
+        }
+    }
 }
 ```
 
