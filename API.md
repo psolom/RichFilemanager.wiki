@@ -651,7 +651,7 @@ Deletes an existed file or folder.
 Parameter | Description
 ------------ | -------------
 mode | Contains "savefile" value.
-path | Relative path to file or folder to delete.
+path | Relative path to the file or folder to delete.
 
 **Endpoint** example:
 
@@ -690,55 +690,61 @@ path | Relative path to file or folder to delete.
 ```
 
 
-##GET summarize
+##GET download 
 
-Display user storage folder summarize info.
+Downloads requested file or folder.
+
+The download process consists of 2 requests:
+
+1. Ajax GET request. Perform all checks and validation. Should return file/folder object in the response data to proceed. 
+2. Regular GET request with headers properly configured to output contents to the browser and start download.
+
+Thus the implementation of `download` method should differentiate requests by type (ajax/regular) and act accordingly.
 
 **Method** - GET
 
 Parameter | Description
 ------------ | -------------
-mode | Contains "summarize" value.
+mode | Contains "download" value.
+path | Relative path to the file or folder.
 
 **Endpoint** example:
 
-    GET [path to connector]?mode=summarize
+    GET [path to connector]?mode=download&path=/media/audio.mp3
 
 **Request** example:
 
 ```json
 {
-  "mode": "summarize"
+  "mode": "download",
+  "path": "/media/audio.mp3"
 }
 ```
 
-Response object contains the following parameters.
-
-Parameter | Description
------------- | -------------
-id | Contains "/" value.
-type | Contains "summary" value.
-attributes.size | Total storage size used (in Bytes).
-attributes.files | Total number of files.
-attributes.folders | Total number of folders.
-attributes.sizeLimit | User storage folder size limit (in Bytes).
-	
-**Response** example:
+**Response №1** example:
 
 ```json
 {
     "data": {
-        "id": "/",
-        "type": "summary",
+        "id": "/media/audio.mp3",
+        "type": "file",
         "attributes": {
-            "size": 1545463665,
-            "files": 56,
-            "folders": 14,
-            "sizeLimit": 2000000000
+            "name": "audio.mp3",
+            "extension": "mp3",
+            "path": "/rfm/userfiles/media/audio.mp3",
+            "protected": 0,
+            "created": "05 May 2016 11:16",
+            "modified": "05 May 2016 11:16",
+            "timestamp": 1462439783,
+            "height": 0,
+            "width": 0,
+            "size": "9385587"
         }
     }
 }
 ```
+
+**Response №2** is a body content of the requested file.
 
 
 ##GET getimage
@@ -798,22 +804,52 @@ path | Relative path to the file.
 **Response** is a body content of the requested file.
 
 
-## download - GET
+##GET summarize
 
-The `download` method serves the requested file to the user.
-Rich Filemanager performs two requests for the `download` method:
-1) Ajax GET request to perform all checks and validation. You have to
-Implementation of this method should differentiate ajax requests 
+Display user storage folder summarize info.
 
-The download will make two requests, the first one will need only a success response if the file exists, the second will contain the force=true query parameter, and this request is when you actually return the file.
+**Method** - GET
+
+Parameter | Description
+------------ | -------------
+mode | Contains "summarize" value.
+
+**Endpoint** example:
+
+    GET [path to connector]?mode=summarize
 
 **Request** example:
 
 ```json
 {
-  "mode": "download",
-  "path": "/images/logo.png"
+  "mode": "summarize"
 }
 ```
 
-Response is a body content of the requested file.
+Response object contains the following parameters.
+
+Parameter | Description
+------------ | -------------
+id | Contains "/" value.
+type | Contains "summary" value.
+attributes.size | Total storage size used (in Bytes).
+attributes.files | Total number of files.
+attributes.folders | Total number of folders.
+attributes.sizeLimit | User storage folder size limit (in Bytes).
+	
+**Response** example:
+
+```json
+{
+    "data": {
+        "id": "/",
+        "type": "summary",
+        "attributes": {
+            "size": 1545463665,
+            "files": 56,
+            "folders": 14,
+            "sizeLimit": 2000000000
+        }
+    }
+}
+```
