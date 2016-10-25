@@ -692,7 +692,7 @@ path | Relative path to file or folder to delete.
 
 ##GET summarize
 
-Display user storage folder summarize info
+Display user storage folder summarize info.
 
 **Method** - GET
 
@@ -741,10 +741,21 @@ attributes.sizeLimit | User storage folder size limit (in Bytes).
 ```
 
 
-## getimage - GET
+##GET getimage
 
-The `getimage` method serves the requested image for displaying.
-The image path is passed through the `path` parameter. If the `thumbnail` parameter is passed, the method should return an image thumbnail, not the original image.
+Outputs the content of image file to browser.
+
+**Method** - GET
+
+Parameter | Description
+------------ | -------------
+mode | Contains "getimage" value.
+path | Relative path to image file.
+thumbnail | _(optional)_ If specified then server should return contents of image thumbnail, not the original image.
+
+**Endpoint** example:
+
+    GET [path to connector]?mode=getimage&path=/images/logo.png&thumbnail=true
 
 **Request** example:
 
@@ -756,7 +767,7 @@ The image path is passed through the `path` parameter. If the `thumbnail` parame
 }
 ```
 
-Response is a body content of the requested image.
+**Response** is a body content of the requested image.
 
 
 ## download - GET
