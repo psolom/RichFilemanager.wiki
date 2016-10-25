@@ -704,11 +704,6 @@ mode | Contains "summarize" value.
 
     GET [path to connector]?mode=summarize
 
-* Total size used (in Bytes)
-* Number of files
-* Number of folders
-* User storage folder size limit (in Bytes)
-
 **Request** example:
 
 ```json
