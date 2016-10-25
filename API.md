@@ -697,7 +697,7 @@ Downloads requested file or folder.
 The download process consists of 2 requests:
 
 1. Ajax GET request. Perform all checks and validation. Should return file/folder object in the response data to proceed. 
-2. Regular GET request with headers properly configured to output contents to the browser and start download.
+2. Regular GET request. Response headers should be properly configured to output contents to the browser and start download.
 
 Thus the implementation of `download` method should differentiate requests by type (ajax/regular) and act accordingly.
 
