@@ -750,7 +750,7 @@ Outputs the content of image file to browser.
 Parameter | Description
 ------------ | -------------
 mode | Contains "getimage" value.
-path | Relative path to image file.
+path | Relative path to the image file.
 thumbnail | _(optional)_ If specified then server should return contents of image thumbnail, not the original image.
 
 **Endpoint** example:
@@ -770,11 +770,39 @@ thumbnail | _(optional)_ If specified then server should return contents of imag
 **Response** is a body content of the requested image.
 
 
+##GET readfile 
+
+Outputs the content of requested file to browser.
+Intended to read file requested via connector path (not absolute path), for files located outside [document root folder](https://ru.godaddy.com/help/what-is-my-websites-root-directory-9123) or hosted on remote server.
+
+**Method** - GET
+
+Parameter | Description
+------------ | -------------
+mode | Contains "readfile" value.
+path | Relative path to the file.
+
+**Endpoint** example:
+
+    GET [path to connector]?mode=readfile&path=/manual.pdf
+
+**Request** example:
+
+```json
+{
+  "mode": "readfile",
+  "path": "/manual.pdf"
+}
+```
+
+**Response** is a body content of the requested file.
+
+
 ## download - GET
 
 The `download` method serves the requested file to the user.
 Rich Filemanager performs two requests for the `download` method:
-1) Ajax GET request to perform all checks and validation. You have to  
+1) Ajax GET request to perform all checks and validation. You have to
 Implementation of this method should differentiate ajax requests 
 
 The download will make two requests, the first one will need only a success response if the file exists, the second will contain the force=true query parameter, and this request is when you actually return the file.
@@ -785,23 +813,6 @@ The download will make two requests, the first one will need only a success resp
 {
   "mode": "download",
   "path": "/images/logo.png"
-}
-```
-
-Response is a body content of the requested file.
-
-
-## readfile - GET
-
-The `readfile` method outputs the content of requested file to browser.
-Intended to read file requested via connector path (not absolute path), for files located outside [document root folder](https://ru.godaddy.com/help/what-is-my-websites-root-directory-9123) or hosted on remote server.
-
-**Request** example:
-
-```json
-{
-  "mode": "readfile",
-  "path": "/manual.pdf"
 }
 ```
 
