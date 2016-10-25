@@ -85,7 +85,7 @@ type | string | Type of the object to return. There are three types at the momen
 attributes | object | Represents list of attributes specific to the particular response object "type".
 attributes.name | string | Object's name without path.
 attributes.extension | string | Object's extension (file specific).
-attributes.path | string | Object's path relative to the [document root folder](https://ru.godaddy.com/help/what-is-my-websites-root-directory-9123). Used for building absolute path to preview images and media files. Note that connector path will be used instead of absolute path if "path" is empty.
+attributes.path | string | Object's path relative to the [document root folder](https://godaddy.com/help/what-is-my-websites-root-directory-9123). Used for building absolute path to preview images and media files. Note that connector path will be used instead of absolute path if "path" is empty.
 attributes.protected | integer | Indicates if object has any read/write restrictions. If not, set to 0. Else set to 1.
 attributes.created | string | Object's creation date, if available. Else empty string.
 attributes.modified | string | Object's modification date, if available. Else empty string.
@@ -95,28 +95,7 @@ attributes.width | integer | If an image, the width in pixels. Else 0.
 attributes.size | string | Object's size in bytes.
 attributes.capabilities | array | (optional) List of allowed actions for the particular object. See `capabilities` option in [[Filemanager configuration file]] for details.
 
-	(string) "id" - File/folder path relative to the user storage folder, which is "userfiles" by default.
-	(string) "type" - Type of the object to return. There are three types at the moment: ("file", "folder", "summary").
-	(object) "attributes" - Represents list of attributes specific to the particular response object "type".
-
-    Most common "attributes":
-    
-    (string)  "name" - Object's name without path.
-    (string)  "extension" - Object's extension (file specific).
-    (string)  "path" - Object's path relative to the [document root folder](https://ru.godaddy.com/help/what-is-my-websites-root-directory-9123). Used for building absolute path to preview images and media files. Note that connector path will be used instead of absolute path if "path" is empty.
-    (integer) "protected" - Indicates if object has any read/write restrictions. If not, set to 0. Else set to 1.
-    (string)  "created" - Object's creation date, if available. Else empty string.
-    (string)  "modified" - Object's modification date, if available. Else empty string.
-    (integer) "timestamp" - Object's modification timestamp, if available. Else empty string.
-    (integer) "height": If an image, the height in pixels. Else 0.
-    (integer) "width" - If an image, the width in pixels. Else 0.
-    (string)  "size" - Object's size in bytes.
-
-    Optional:
-    
-    (array)   "capabilities" - List of allowed actions for the particular object. See `capabilities` option in [[Filemanager configuration file]] for details.
-
-**_Important_**: The "id" and "path" parameters of **FOLDER** object should end with trailing slash.
+**_Important_**: The `id` and `attributes.path` parameters of **FOLDER** object should end with trailing slash.
 
 
 ## Errors handling
