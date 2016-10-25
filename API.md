@@ -824,14 +824,15 @@ mode | Contains "summarize" value.
 
 Response object contains the following parameters.
 
-Parameter | Description
------------- | -------------
-id | Contains "/" value.
-type | Contains "summary" value.
-attributes.size | Total storage size used (in Bytes).
-attributes.files | Total number of files.
-attributes.folders | Total number of folders.
-attributes.sizeLimit | User storage folder size limit (in Bytes).
+Parameter | Type | Description
+------------ | ------------- | -------------
+id | string | Contains "/" value.
+type | string | Contains "summary" value.
+attributes | object | Represents list of attributes specific to the particular response object "type".
+attributes.size | integer | Total storage size used (in Bytes).
+attributes.files | integer | Total number of files.
+attributes.folders | integer | Total number of folders.
+attributes.sizeLimit | integer | User storage folder size limit (in Bytes).
 	
 **Response** example:
 
