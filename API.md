@@ -163,7 +163,7 @@ attributes.config | object | Configuration options which are common for both the
 {
     "data": {
         "id": "/",
-        "type": "summary",
+        "type": "initiate",
         "attributes": {
             "config": {
                 "options": {
