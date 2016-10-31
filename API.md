@@ -155,7 +155,7 @@ Parameter | Type | Description
 id | string | Contains "/" value.
 type | string | Contains "initiate" value.
 attributes | object | Represents list of attributes specific to the particular response object "type".
-attributes.config | object | Configuration options which are common for both the application (client-side) and the connector (server-side) to override at the client-side. 
+attributes.config | object | Configuration options to override ones at the client-side. Only the options which are common for both the client-side and the server-side will be overridden.
 
 **Response** example:
 
