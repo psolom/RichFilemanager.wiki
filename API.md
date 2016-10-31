@@ -123,6 +123,68 @@ Additional parameters will provide other information required to fulfill the req
 Your script should include support for the following methods/functions.
 
 
+##GET initiate
+
+Initial request to connector.
+
+Intended to provide the application with safe server-side data, such as shared configuration etc.
+Due to security reasons never share any credentials and other secured data. Provide only safe / public data.
+
+**Method** - GET
+
+Parameter | Description
+------------ | -------------
+mode | Contains "initiate" value.
+
+**Endpoint** example:
+
+    GET [path to connector]?mode=initiate
+
+**Request** example:
+
+```json
+{
+  "mode": "initiate"
+}
+```
+
+Response object contains the following parameters.
+
+Parameter | Type | Description
+------------ | ------------- | -------------
+id | string | Contains "/" value.
+type | string | Contains "initiate" value.
+attributes | object | Represents list of attributes specific to the particular response object "type".
+attributes.config | object | Configuration options which are common for both the application (client-side) and the connector (server-side) to override at the client-side. 
+
+**Response** example:
+
+```json
+{
+    "data": {
+        "id": "/",
+        "type": "summary",
+        "attributes": {
+            "config": {
+                "options": {
+                    "culture": "ru",
+                    "...": "..."
+                },
+                "security": {
+                    "allowFolderDownload": true,
+                    "...": "..."
+                },
+                "upload": {
+                    "chunkSize": 10000000,
+                    "...": "..."
+                }
+            }
+        }
+    }
+}
+```
+
+
 ##GET getfile
 
 Provides data for a single file.
@@ -169,6 +231,7 @@ path | File relative path to retrieve data object for it.
     }
 }
 ```
+
 
 ##GET getfolder 
 
