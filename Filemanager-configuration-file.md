@@ -4,7 +4,7 @@ The Filemanager is highly customizable by changing vars values into config files
 
 The default configuration file is visible from code source repository : https://github.com/servocoder/RichFilemanager/blob/master/scripts/filemanager.config.default.json
 
-*For more information on Filemanager setup, see also [[Specify user folder, configuration cases]]*
+*For more information on RichFilemanager setup, see also [[Specify user folder, configuration cases]]*
 
 
 ## The _options_ section
@@ -43,7 +43,7 @@ The default configuration file is visible from code source repository : https://
  
 `baseUrl` - Default value _false_. The application will determine the path itself. Can be overwritten, to display a folder not located under Server root directory.
 
-`logger` - Default value _false_. If set to _true_ the filemanager will log some workflow actions to the browser debug console.
+`logger` - Default value _false_. If set to _true_ the application will log some workflow actions to the browser debug console.
 
 `capabilities` - Take an array as value. By default, all capabilities handled by the application are available : _["select", "upload", "download", "rename", "move", "replace", "delete"]_. You can restrict it by suppressing some of them.
 
@@ -69,103 +69,95 @@ The default configuration file is visible from code source repository : https://
 
 `normalizeFilename` - Default value is _true_. Sanitize file/folder name, replaces gaps and some other special chars. Implemented on both client-side (javascript) and server-side (PHP connector). **_Important_**: client-side implementation doesn't impact while file uploading, so consider it as an extra layer of protection, but rely on server-side implementation.
 
-`uploadPolicy` - Default value _"DISALLOW_ALL"_. Takes value "ALLOW_ALL" / "DISALLOW_ALL". If is set to "DISALLOW_ALL", only files with extensions contained in _uploadRestrictions_ array will be allowed. If is set to "ALLOW_ALL", all files will be accepted for upload except for files with extensions contained in `uploadRestrictions`.
-
-`uploadRestrictions` - Array of files extensions. Fix restrictions on upload checking extension files.
-
 
 
 ## The _upload_ section
 
 `multiple` - Default value _true_. Do enable multiple uploads, rely on [jQuery-File-Upload](https://github.com/blueimp/jQuery-File-Upload).
 
+`maxNumberOfFiles` - Default value _5_. Maximum number of files to be processed per each multiple upload process. Only used when `multiple` is set to __true__. See [details](https://github.com/blueimp/jQuery-File-Upload/wiki/Options#maxnumberoffiles).
+
 `paramName` - Default value _"files"_. The parameter name for the file form data (the request argument name). See [details](https://github.com/blueimp/jQuery-File-Upload/wiki/Options#paramname).
 
 `chunkSize` - Default value _false_. To upload large files in smaller chunks, set this option to a preferred chunk size (in Bytes). If set to _false_, files will be uploaded as a whole. See [details](https://github.com/blueimp/jQuery-File-Upload/wiki/Options#maxchunksize).
 
-`numberOfFiles` - Default value _5_. Maximum number of files to be processed per each multiple upload process. Only used when `multiple` is set to __true__. See [details](https://github.com/blueimp/jQuery-File-Upload/wiki/Options#maxnumberoffiles).
-
 `fileSizeLimit` - Default value _16000000_ (16 MB). The maximum allowed file size (in Bytes). If set to _false_, no size limitations applied. See [details](https://github.com/blueimp/jQuery-File-Upload/wiki/Options#maxfilesize).
 
-`overwrite` - Default value _false_. If set to _true_, files will be overwritten on uploads if they have same names, otherwise an index will be added.
+`policy` - Default value _"DISALLOW_ALL"_. Takes value "ALLOW_ALL" / "DISALLOW_ALL". If is set to "DISALLOW_ALL", only files with extensions contained in `restrictions` array will be allowed. If is set to "ALLOW_ALL", all files will be accepted for upload except for files with extensions contained in `restrictions`.
 
-`imagesOnly` - Default value _false_. If set to _true_, only images are accepted for upload.
+`restrictions` - Array of files extensions. Restrictions list to check on upload and rename actions.
 
 
 
-## The _preview_ section
+## The _viewer_ section
 
 `absolutePath` - Default value _true_. Absolute path is used to preview images and media files. If set to _false_ files will be previewed utilizing the connector path. Helpful when files aren't reachable by direct URL.
 
 `previewUrl` - Default value _false_. Used along with `absolutePath` set to _true_, in case your files supposed to be previewed with some custom URL which differs from the `baseUrl`.
 
 
+##### _viewer.image_ - options for "image" viewer.
 
-## The _images_ section
+`image`.`enabled` - Default value _true_. Enable viewer to preview full size image.
 
-`showThumbs` - Default value _true_. Show image previews in grid/list views.
+`image`.`showThumbs` - Default value _true_. Show image previews in grid/list views.
 
-`imagesExt` - Array of accepted images extensions.
-
-
-
-## The _videos_ section
-
-`showVideoPlayer` - Default value _true_. Show browser video player?
-
-`videosExt` - Array of videos extensions to embed in player.
-
-`videosPlayerWidth` - Default value _400_. Videos player width in pixels
-
-`videosPlayerHeight` - Default value _222_. Videos player height in pixels
+`image`.`extensions` - Array of accepted images extensions (default are *jpg*, *jpe*, *jpeg*, *gif*, *png*, *svg*).
 
 
+##### _viewer.video_ - options for "video" viewer.
 
-## The _audios_ section
+`video`.`enabled` - Default value _true_. Enable viewer to preview media files via video player.
 
-`showAudioPlayer` - Default value _true_. Show browser audio player?
+`video`.`extensions` - Array of accepted video files extensions (default are *ogv*, *mp4*, *webm*, *m4v*).
 
-`audiosExt` - Array of audios extensions to embed in player (default are *ogg*, *mp3*, *wav*).
+`video`.`playerWidth` - Default value _400_. Video player width in pixels.
 
-
-
-## The _pdfs_ section
-
-`showPdfReader` - Default value _true_. Show PDF preview.
-
-`pdfsExt` - Array of extensions to embed in viewer (default are *pdf*, *odt*, *odp*, *ods*).
-
-`pdfsReaderWidth` - Default value _640_. Viewer width in pixels.
-
-`pdfsReaderHeight` - Default value _480_. Viewer height in pixels.
+`video`.`playerHeight` - Default value _222_. Video player height in pixels.
 
 
+##### _viewer.audio_ - options for "audio" viewer.
 
-## The _docs_ section
+`audio`.`enabled` - Default value _true_. Enable viewer to preview media files via audio player.
 
-`showGoogleViewer` - Default value _true_. Enable Google Docs Viewer.
-
-`docsExt` - Array of extensions to embed in viewer (default are *doc*, *docx*, *xls*, *xlsx*, *ppt*, *pptx*).
-
-`docsReaderWidth` - Default value _640_. Viewer width in pixels.
-
-`docsReaderHeight` - Default value _480_. Viewer height in pixels.
+`audio`.`extensions` - Array of accepted audio files extensions (default are *ogg*, *mp3*, *wav*).
 
 
+##### _viewer.opendoc_ - options for "opendoc" viewer.
 
-## The _edit_ section
+`opendoc`.`enabled` - Default value _true_. Enable viewer to preview pdf and OpenOffice files.
 
-`enabled` - Default value _true_. Enable online edit
+`opendoc`.`extensions` - Array of accepted files extensions (default are *pdf*, *odt*, *odp*, *ods*).
 
-`lineNumbers` - Default value _true_. Display line numbers into the editor
+`opendoc`.`readerWidth` - Default value _640_. Viewer width in pixels.
 
-`lineWrapping` - Default value _true_. Enable wrapping into the editor
+`opendoc`.`readerHeight` - Default value _480_. Viewer height in pixels.
 
-`codeHighlight` - Default value _false_. Enable code highlighter. This feature may slow-down the filemanager.
 
-`theme` - Default value _elegant_. Set the editor theme. Available themes are listed [here](https://github.com/servocoder/RichFilemanager/tree/master/scripts/CodeMirror/theme/) (do not include css extension).
+##### _viewer.google_ - options for "google" viewer.
 
-`editExt` - Array of files extensions for online edition (default are *txt*, *csv*).
+`google`.`enabled` - Default value _true_. Enable viewer to preview files accepted by Google Docs Viewer.
+
+`google`.`extensions` - Array of accepted files extensions (default are *doc*, *docx*, *xls*, *xlsx*, *ppt*, *pptx*).
+
+`google`.`readerWidth` - Default value _640_. Viewer width in pixels.
+
+`google`.`readerHeight` - Default value _480_. Viewer height in pixels.
+
+
+##### _viewer.editable_ - options for "editable" viewer/editor.
+
+`editable`.`enabled` - Default value _true_. Enable to edit files accepted by [CodeMirror](https://codemirror.net/) text editor.
+
+`editable`.`theme` - Default value _elegant_. Set the editor theme. Available themes are listed [here](https://github.com/servocoder/RichFilemanager/tree/master/scripts/CodeMirror/theme/) (do not include css extension).
+
+`editable`.`lineNumbers` - Default value _true_. Display line numbers into the editor
+
+`editable`.`lineWrapping` - Default value _true_. Enable wrapping into the editor
+
+`editable`.`codeHighlight` - Default value _false_. Enable code highlighter. This feature may slow-down the application.
+
+`editable`.`extensions` - Array of files extensions for online edition (default are *txt*, *csv*).
 
 
 
@@ -186,15 +178,3 @@ You can enable the [jquery custom scrollbar plugin](https://github.com/malihu/ma
 `extra_js` - Default empty array. Array of javascript files to load. For example use this to load tiny_mce_popup.js
 
 `extra_js_async` - Default value _true_. Specify if request is asynchronous or not (takes value _true_ or _false_).
-
-
-
-## The _icons_ section
-
-`path` - Default value _"images/fileicons/"_. Path to icons folder.
-
-`folder` - Default value _"_Open.png"_. Default folder icon.
-
-`parent` - Default value _"_Parent.png"_. Parent folder icon.
-
-`default` - Default value _"default.png"_. Default file icon.
