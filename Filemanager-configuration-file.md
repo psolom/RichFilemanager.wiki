@@ -41,15 +41,13 @@ The default configuration file is visible from code source repository : https://
 
 `splitterMinWidth` - Default left column width in pixel. Default to _200_ (should be set as numeric value).
  
-`baseUrl` - Default value _false_. The application will determine the path itself. Can be overwritten, to display a folder not located under Server root directory.
-
 `logger` - Default value _false_. If set to _true_ the application will log some workflow actions to the browser debug console.
 
 `capabilities` - Take an array as value. By default, all capabilities handled by the application are available : _["select", "upload", "download", "rename", "move", "replace", "delete"]_. You can restrict it by suppressing some of them.
 
 
 
-## The _security_ section
+## The _api_ section
 
 `lang` - Default value _"php"_. Set this to the server side language you wish to use. Available values: php, jsp, lasso, asp, cfm, ashx, asp, pl.
 
