@@ -89,9 +89,9 @@ The default configuration file is visible from code source repository : https://
 
 ## The _viewer_ section
 
-`absolutePath` - Default value _true_. Absolute path is used to preview images and media files. If set to _false_ files will be previewed utilizing the connector path. Helpful when files aren't reachable by direct URL.
+`absolutePath` - Default value _true_. Use absolute path to preview images and media files. If set to _false_ files will be previewed utilizing the connector path. Helpful when files aren't reachable by direct URL.
 
-`previewUrl` - Default value _false_. Used along with `absolutePath` set to _true_, in case your files supposed to be previewed with some custom URL which differs from the `baseUrl`.
+`previewUrl` - Default value _false_. URL to access user storage folder. Used along with `absolutePath` set to _true_. Can be specified explicitly in case the application unable to determine the URL itself.
 
 
 ##### _viewer.image_ - options for "image" viewer.

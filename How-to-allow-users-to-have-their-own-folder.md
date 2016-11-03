@@ -33,7 +33,7 @@ Note that if `serverRoot` is set to true in _"filemanager.config.json"_. `$_SERV
 
 3. that's all!
 
-**Note that you may use `baseUrl` to retrieve the right path to files**, see also [issue #339](https://github.com/simogeo/Filemanager/issues/339).
+**Note that you may use `connectorUrl` to set direct URL to access connector script from the application**.
 
 
 ## With version <= 0.8
