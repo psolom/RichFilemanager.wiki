@@ -20,11 +20,15 @@ $fm = BaseHelper::getInstance();
 $fm->handleRequest();
 ```
 
+
 # Configuration - security options
 
-1) Refer to the [security section on the configuration page](https://github.com/servocoder/RichFilemanager/wiki/Configuration-options#the-security-section).
+1) Refer to the [security](https://github.com/servocoder/RichFilemanager/wiki/Configuration-options#the-security-section) and [upload](https://github.com/servocoder/RichFilemanager/wiki/Configuration-options#the-upload-section) sections of the client-side configuration file.
 
-2) Check "security" and "upload" configuration sections in the configuration file of your connector. The location of the configuration file is specified in [[Configuration options]] article.
+2) Refer to the same sections in the configuration file of your connector, the location is specified in [[Configuration options]] article.
+
+It's strongly recommended to use the default value of `upload`.`policy` configuration option ("**DISALLOW_ALL**") and specify the allowed files extension.
+
 
 # Server scripts execution disabled
 
