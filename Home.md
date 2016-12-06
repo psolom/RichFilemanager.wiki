@@ -2,12 +2,12 @@
 
 ## Configuration
 
-* [[Filemanager configuration file]]
+* [[API]]
+* [[Configuration options]]
 * [[Filemanager global configuration]]
 * [[Specify user folder, configuration cases]]
 * [[Passing parameters to the FM]]
 * [[Security concern]]
-* [[API]]
 
 ## HowTo
 

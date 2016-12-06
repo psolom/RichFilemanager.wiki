@@ -1,13 +1,29 @@
-The Filemanager uses now a JSON file for sharing configuration between the client-side (javascript part) and the server-side (connector part).
+Since v2.0.0 RichFilemanager configuration options divided into two files: client-side and server-side.
+The separation was done for the security reasons and also to provide an ability to setup client-side code as a standalone application, making it independent of the location of server-side connector scripts.
+According to this approach you could move connector scripts outside web folder or even keep the client-side application and connector scripts on different servers.
+To make it possible you have to setup the `api` section of the client-side configuration file, which is described in detail in this article.
 
-The Filemanager is highly customizable by changing vars values into config files. It is organized in sections.
+## Server-side configuration
 
-The default configuration file is visible from code source repository : https://github.com/servocoder/RichFilemanager/blob/master/scripts/filemanager.config.default.json
+SERVER-side configuration file is specific for each connector and expected to be located at:
+
+    [path to FileManager]/connectors/[language extension]/config.[language extension]
+    
+The [configuration file for PHP connector](https://github.com/servocoder/RichFilemanager/blob/master/connectors/php/config.php) is quite extensive, each option is well commented.
+You could find that some configuration options duplicate client-side ones, but affect only server-side scripts. To avoid confusion you have to keep such duplicated options consistent in both configuration files.
+To make it more flexible PHP connector provides a way to override client-side configuration options which have counterparts at the server-side.
+Set "**overrideClientConfig**" option to _true_ in order to server-side configuration options take precedence in the application. 
 
 *For more information on RichFilemanager setup, see also [[Specify user folder, configuration cases]]*
 
 
-## The _options_ section
+## Client-side configuration
+
+Client-side configuration file is a JSON file which is organized in sections. All options defined in the file described below and affect the client-side application solely.
+The [default configuration file](https://github.com/servocoder/RichFilemanager/blob/master/scripts/filemanager.config.default.json) sections and options detailed below.
+
+
+### The _options_ section
 
 `culture` - Default value _"en"_. Set culture to display localized messages. Available languages are listed in [languages folder](https://github.com/servocoder/RichFilemanager/tree/master/scripts/languages).
 
@@ -47,7 +63,7 @@ The default configuration file is visible from code source repository : https://
 
 
 
-## The _api_ section
+### The _api_ section
 
 `lang` - Default value _"php"_. Set this to the server side language you wish to use. Available values: php, jsp, lasso, asp, cfm, ashx, asp, pl.
 
@@ -57,7 +73,7 @@ The default configuration file is visible from code source repository : https://
 
 
 
-## The _security_ section
+### The _security_ section
 
 `allowFolderDownload` - Default value is _false_. Allow users to download a Zip archive of a specific folder and contents (including subfolders).
 
@@ -69,7 +85,7 @@ The default configuration file is visible from code source repository : https://
 
 
 
-## The _upload_ section
+### The _upload_ section
 
 `multiple` - Default value _true_. Do enable multiple uploads, rely on [jQuery-File-Upload](https://github.com/blueimp/jQuery-File-Upload).
 
@@ -87,7 +103,7 @@ The default configuration file is visible from code source repository : https://
 
 
 
-## The _viewer_ section
+### The _viewer_ section
 
 `absolutePath` - Default value _true_. Use absolute path to preview images and media files. If set to _false_ files will be previewed utilizing the connector path. Helpful when files aren't reachable by direct URL.
 
@@ -159,7 +175,7 @@ The default configuration file is visible from code source repository : https://
 
 
 
-## The _customScrollbar_ section
+### The _customScrollbar_ section
 
 You can enable the [jquery custom scrollbar plugin](https://github.com/malihu/malihu-custom-scrollbar-plugin) to enhance UI. Notice, that this will decrease FM loading speed.
 
@@ -171,7 +187,7 @@ You can enable the [jquery custom scrollbar plugin](https://github.com/malihu/ma
 
 
 
-## The _extras_ section
+### The _extras_ section
 
 `extra_js` - Default empty array. Array of javascript files to load. For example use this to load tiny_mce_popup.js
 

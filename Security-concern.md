@@ -22,9 +22,9 @@ $fm->handleRequest();
 
 # Configuration - security options
 
-Please refer to the [security section on the configuration page](https://github.com/servocoder/RichFilemanager/wiki/Filemanager-configuration-file#the-security-section).
+1) Refer to the [security section on the configuration page](https://github.com/servocoder/RichFilemanager/wiki/Configuration-options#the-security-section).
 
-We encourage you to use the default _uploadPolicy_ (`DISALLOW_ALL`) and specify the allowed files extension.
+2) Check "security" and "upload" configuration sections in the configuration file of your connector. The location of the configuration file is specified in [[Configuration options]] article.
 
 # Server scripts execution disabled
 

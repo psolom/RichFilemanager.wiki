@@ -1,4 +1,4 @@
-The `fileSorting` option into [[Filemanager configuration file]] allows user to specify output on ordering files/folders list.
+The `fileSorting` option into [[Configuration options]] allows user to specify output on ordering files/folders list.
 Note that folders are always positioned at the bottom of the list. Use `folderPosition` option to change this behavior.
 
 **_Important_** _: [TinySort](http://tinysort.sjeiti.com/) plugin does sorting, no need to worry about sorting while implementing server-side connectors.

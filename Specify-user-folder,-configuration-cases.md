@@ -1,4 +1,4 @@
-_All parameters contained in JS config file are detailed on [[Filemanager configuration file]] wiki page._
+_All parameters contained in JSON configuration file are detailed on [[Configuration options]] wiki page._
 
 ## Default case
 

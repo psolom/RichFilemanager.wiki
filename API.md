@@ -93,7 +93,7 @@ attributes.timestamp | integer | Object's modification timestamp, if available. 
 attributes.height | integer | If an image, the height in pixels. Else 0.
 attributes.width | integer | If an image, the width in pixels. Else 0.
 attributes.size | string | Object's size in bytes.
-attributes.capabilities | array | (optional) List of allowed actions for the particular object. See `capabilities` option in [[Filemanager configuration file]] for details.
+attributes.capabilities | array | (optional) List of allowed actions for the particular object. See `capabilities` option in [[Configuration options]] for details.
 
 **_Important_**: The `id` and `attributes.path` parameters of **FOLDER** object should end with trailing slash.
 
@@ -371,7 +371,7 @@ mode | Contains "upload" value.
 path | Folder relative path to upload a new file.
 
 Upload form in the Rich Filemanager passes an uploaded file.
-The name of the form element is defined by `upload`.`paramName` option in [[Filemanager configuration file]] ("files[]" by default).
+The name of the form element is defined by `upload`.`paramName` option in [[Configuration options]] ("files[]" by default).
 The following example assumes that user uploads file named "logo.png"
 
 **Endpoint** example:

@@ -1,4 +1,4 @@
-Default [[Filemanager configuration file]] describes all possible options, but some settings should be defined before configuration file is loaded.
+Default [[Configuration options]] describe all possible client-side options, but some settings should be defined before configuration file is loaded.
 
 For example, you can use server-side framework which performs "publishing" of Filemanager folder from secured location to some "dynamic" folder. In this case you should define `_FMConfig` global scope variable and set `pluginPath` option before you load plugin scripts.
 Check http://stackoverflow.com/questions/2188218/relative-paths-in-javascript-in-an-external-file to get detailed information.

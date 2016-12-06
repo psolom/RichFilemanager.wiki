@@ -2,7 +2,7 @@ There is 2 ways to restrict upload regarding file extension with a logic similar
 
 By default, [allowed extensions](https://github.com/servocoder/RichFilemanager/blob/master/scripts/filemanager.config.default.json#L38) are listed as an array into `uploadRestrictions` variable.
 
-In _"scripts/filemanager.config.json"_ find the [Security policy section](https://github.com/servocoder/RichFilemanager/wiki/Filemanager-configuration-file#the-security-section) and edit config variables :
+In _"scripts/filemanager.config.json"_ find the [Security policy section](https://github.com/servocoder/RichFilemanager/wiki/Configuration-options#the-security-section) and edit config variables :
 
 ```javascript
         "uploadPolicy": "DISALLOW_ALL",
