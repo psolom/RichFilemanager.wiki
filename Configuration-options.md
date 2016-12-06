@@ -1,7 +1,7 @@
 Since v2.0.0 RichFilemanager configuration options divided into two files: client-side and server-side.
 The separation was done for the security reasons and also to provide an ability to setup client-side code as a standalone application, making it independent of the location of server-side connector scripts.
 According to this approach you could move connector scripts outside web folder or even keep the client-side application and connector scripts on different servers.
-To make it possible you have to setup the `api` section of the client-side configuration file, which is described in detail in this article.
+To make it possible you have to setup the [api](#the-api-section) section of the client-side configuration file.
 
 
 # Server-side configuration
