@@ -1,4 +1,4 @@
-Rich Filemanager was designed to make possible a flexible integration with any of server-side programming language via [connectors](https://github.com/servocoder/RichFilemanager/tree/master/connectors).
+RichFilemanager was designed to make possible a flexible integration with any of server-side programming language via [connectors](https://github.com/servocoder/RichFilemanager/tree/master/connectors).
 Each connector should implement methods of this API, described below. You can find some connectors already implemented,
 but since many changes have been done recently, **PHP & ASHX connectors** are the only actual connectors currently.
 All API methods implement JSON API standards, follow http://jsonapi.org/ for details.
@@ -10,7 +10,7 @@ The entry point is a script at the following location which can respond to HTTP 
 
 	[path to FileManager]/connectors/[language extension]/filemanager.[language extension]
 
-Rich Filemanager currently includes connectors for PHP, MVC, JSP, lasso, ASP, ASHX, PL and CFM in the following locations:
+RichFilemanager currently includes connectors for PHP, MVC, JSP, lasso, ASP, ASHX, PL and CFM in the following locations:
 
 	PHP: .../connectors/php/filemanager.php
 	ASP.NET MVC Framework .../connectors/mvc/FilemanagerController.cs
@@ -118,7 +118,7 @@ The following example would be an appropriate response for common server error:
 
 # METHODS
 
-All requests from Rich Filemanager include a "mode" parameter that indicates which method should be invoked.
+All requests from RichFilemanager include a "mode" parameter that indicates which method should be invoked.
 Additional parameters will provide other information required to fulfill the request.
 Your script should include support for the following methods/functions.
 
@@ -370,7 +370,7 @@ Parameter | Description
 mode | Contains "upload" value.
 path | Folder relative path to upload a new file.
 
-Upload form in the Rich Filemanager passes an uploaded file.
+Upload form in the RichFilemanager passes an uploaded file.
 The name of the form element is defined by `upload`.`paramName` option in [[Configuration options]] ("files[]" by default).
 The following example assumes that user uploads file named "logo.png"
 

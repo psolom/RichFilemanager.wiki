@@ -3,6 +3,7 @@
 ## Configuration
 
 * [[API]]
+* [[Deploy and setup]]
 * [[Configuration options]]
 * [[Filemanager global configuration]]
 * [[Specify user folder, configuration cases]]

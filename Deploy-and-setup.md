@@ -1,0 +1,75 @@
+### Deploy
+
+Check out a copy of the RichFilemanager from the repository using Git:
+
+    git clone http://github.com/servocoder/RichFilemanager.git
+
+Or download the archive from Github:
+    
+https://github.com/servocoder/RichFilemanager/archive/master.zip
+
+You can place the RichFilemanager anywhere within your web serving root directory.
+
+
+### Configuration
+
+Make a copy of the [default configuration file](https://github.com/servocoder/RichFilemanager/blob/master/scripts/filemanager.config.default.json), removing the ".default" from the end of the filename.
+
+Explore and customize [configuration options](https://github.com/servocoder/RichFilemanager/wiki/Configuration-options) in the created configuration file.
+
+Having a look on [configuration cases](https://github.com/servocoder/RichFilemanager/wiki/Specify-user-folder%2C-configuration-cases) may also be helpful to you. 
+
+
+### Security
+
+The RichFilemanager is designed to work without any special configuration but **using it without any configuration is VERY unsafe**.
+
+Please, follow the guidelines of the [[Security concern]] article to make your application more secure.
+
+
+### Plugins
+
+[[Integration with AWS S3 storage]]
+
+
+### Integration
+
+##### FCKEditor
+
+Open your fckconfig.js file and find the lines which specify what file browser to use for images, links, etc.
+Look toward the bottom of the file. You will need to change lines such as this:
+
+```javascript
+FCKConfig.ImageBrowser = false;
+FCKConfig.ImageBrowserURL = FCKConfig.BasePath + "filemanager/browser/default/browser.html?Type=Image&Connector=../../connectors/" + _FileBrowserLanguage + "/connector." + _FileBrowserExtension;
+```
+
+...to this:
+
+```javascript
+FCKConfig.ImageBrowser = true;
+FCKConfig.ImageBrowserURL = "[Path to Filemanager]/index.html";
+```
+
+
+##### CKEditor 3.x or higher
+
+Set the URL when you configure your instance, like so:
+
+```javascript
+CKEDITOR.replace('instancename', {
+    filebrowserBrowseUrl: "[Path to Filemanager]/index.html"
+    // other configuration options
+});
+```
+
+If you want to use the **modal dialog mode** (instead of pop-up), please refer to [the dedicated wiki page](https://github.com/servocoder/RichFilemanager/wiki/How-to-open-the-Filemanager-from-CKEditor-in-a-modal-window).
+
+
+##### TinyMCE (>= 3.0)
+
+Create a Javascript callback function that will open the index.html base page (see URL below for examples)
+Add a line like: "file_browser_callback : 'name_of_callback_function'" in the tinyMCE.init command
+See http://www.tinymce.com/wiki.php/TinyMCE3x:How-to_implement_a_custom_file_browser for more details.
+
+See also the dedicated wiki page, with TinyMCE 4 sample : https://github.com/servocoder/RichFilemanager/wiki/How-to-use-the-Filemanager-with-tinyMCE-3-or-4

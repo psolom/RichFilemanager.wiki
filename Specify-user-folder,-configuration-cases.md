@@ -1,8 +1,12 @@
-_All parameters contained in JSON configuration file are detailed on [[Configuration options]] wiki page._
+_All information about configuration files are detailed on [[Configuration options]] wiki page._
+
+_Path setup is specific for each connector. This article provides expamles for PHP connector._
 
 ## Default case
 
-Just copy the content of _"/scripts/filemanager.config.default.json"_ into _"/scripts/filemanager.config.json"_ and load the filemanager into your web browser, it should work.
+Refer to the same sections in the configuration file of your connector, the location is specified in [[Configuration options]] article.
+
+After filemanager into your web browser, it should work.
 
 The server root directory is automatically detected by the application and the default files repository is located into "userfiles/".
 
