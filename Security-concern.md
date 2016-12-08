@@ -10,7 +10,8 @@ After deploying the Filemanager in a production environment you should declare t
 Here comes an example of _filemanager.php_ file where session variables are used for authentication:
 
 ```php
-require_once('BaseHelper.php');
+require_once('application/Fm.php');
+require_once('application/FmHelper.php');
 
 function auth() {
     session_start();

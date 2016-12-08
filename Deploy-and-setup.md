@@ -1,4 +1,4 @@
-### Deploy
+## Deploy
 
 Check out a copy of the RichFilemanager from the repository using Git:
 
@@ -11,7 +11,7 @@ https://github.com/servocoder/RichFilemanager/archive/master.zip
 You can place the RichFilemanager anywhere within your web serving root directory.
 
 
-### Configuration
+## Configuration
 
 Make a copy of the [default configuration file](https://github.com/servocoder/RichFilemanager/blob/master/scripts/filemanager.config.default.json), removing the ".default" from the end of the filename.
 
@@ -20,19 +20,19 @@ Explore and customize [configuration options](https://github.com/servocoder/Rich
 Having a look on [configuration cases](https://github.com/servocoder/RichFilemanager/wiki/Specify-user-folder%2C-configuration-cases) may also be helpful to you. 
 
 
-### Security
+## Security
 
 The RichFilemanager is designed to work without any special configuration but **using it without any configuration is VERY unsafe**.
 
 Please, follow the guidelines of the [[Security concern]] article to make your application more secure.
 
 
-### Plugins
+## Plugins
 
 [[Integration with AWS S3 storage]]
 
 
-### Integration
+## Integration
 
 ##### FCKEditor
 
