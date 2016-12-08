@@ -9,7 +9,7 @@ http://docs.aws.amazon.com/aws-sdk-php/v3/download/aws.zip
 
 2) Unzip archive to [/connectors/php/plugins/s3/vendor](https://github.com/servocoder/RichFilemanager/blob/master/connectors/php/plugins/s3/vendor) folder.
 
-3) Setup S3 storage settings in [/connectors/php/plugins/s3/config.php](https://github.com/servocoder/RichFilemanager/blob/master/connectors/php/plugins/s3/config.php). Alternatively could also do it during application initialization (see the code snippet below).  
+3) Setup S3 storage settings in [/connectors/php/plugins/s3/config.php](https://github.com/servocoder/RichFilemanager/blob/master/connectors/php/plugins/s3/config.php). Alternatively you could do it during application initialization (see the code snippet below).  
  
 4) Create folder in your S3 bucket to store user files. S3 plugin defines "**userfiles**" as default user folder name, you can change it with `setFileRoot` method (see the code snippet below).
 
