@@ -67,6 +67,7 @@ $fm->handleRequest();
 ```
 
 Parameters of the `setFileRoot` method are as follows:
+
 1. folder name or full path path (see examples below)
 2. whether to create folder if it does not exist 
 3. same as "serverRoot" configuration option
