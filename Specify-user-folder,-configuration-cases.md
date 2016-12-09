@@ -3,9 +3,9 @@ _Path setup is specific for each connector. This article provides examples for *
 _All information about configuration files are detailed on [[Configuration options]] wiki page._
 
 
-## Introduction
+# Introduction
 
-There are 2 options which affects user files storage folder in the connector's [configuration file](https://github.com/servocoder/RichFilemanager/blob/master/connectors/php/plugins/s3/config.php):
+There are 2 options which affects user files storage folder in the connector's [configuration file](https://github.com/servocoder/RichFilemanager/blob/master/connectors/php/config.php):
 
     serverRoot (bool)
     fileRoot (bool|string)
@@ -23,7 +23,7 @@ You can set specific path to user storage folder instead of "false" value with t
 
 You could change the options values in the configuration file, but it's not the only place to do this.
 
-###### Option 1
+#### 1. Configuration file
 
 Change values directly in the configuration file:
 
@@ -40,7 +40,7 @@ $config = [
 ];
 ```
 
-###### Option 2
+#### 2. Upon configuring application
 
 Change values upon configuring application in [/connectors/php/filemanager.php](https://github.com/servocoder/RichFilemanager/blob/master/connectors/php/filemanager.php):
 
@@ -56,9 +56,9 @@ $fm = Fm::app()->getInstance($config);
 $fm->handleRequest();
 ```
 
-###### Option 3
+#### 3. Using "setFileRoot" method
 
-Change values after configuring application with `setFileRoot` method [/connectors/php/filemanager.php](https://github.com/servocoder/RichFilemanager/blob/master/connectors/php/filemanager.php):
+Change values after configuring application with `setFileRoot` method in [/connectors/php/filemanager.php](https://github.com/servocoder/RichFilemanager/blob/master/connectors/php/filemanager.php):
 
 ```php
 $fm = Fm::app()->getInstance();
@@ -73,7 +73,7 @@ Parameters of the `setFileRoot` method are as follows:
 
 
 
-## Configuration examples
+# Configuration examples
 
 
 #### Default case - "userfiles" folder located under server root folder
@@ -132,7 +132,8 @@ Instead of absolute direct URL:
 This may cause problems in case integration RichFilemanager with WYSIWYG editors.
 
 
-## Setting dynamic user folder based on session
+
+# Setting dynamic user folder based on session
  
 This example shows how to set user folder path dynamically based on session variable.
 

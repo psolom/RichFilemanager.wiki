@@ -43,4 +43,4 @@ Can be combined with `expandedFolder` parameter.
 **_IMPORTANT_**: `exclusiveFolder` parameter restricts the view, but it can be changed easily by user just by changing parameter value in URL.
 In other words this method is not safe to prevent users for browsing the default root folder. This is not a permission mechanism. It just applies on displaying files.
 
-Please, do use the connector technique on [how to setup dynamic user folder](https://github.com/servocoder/RichFilemanager/wiki/Specify-user-folder%2C-configuration-cases) to prevent users to access unwanted/forbidden folders.
+Please, do use the connector technique on [how to setup dynamic user folder](https://github.com/servocoder/RichFilemanager/wiki/Specify-user-folder%2C-configuration-cases#setting-dynamic-user-folder-based-on-session) to prevent users to access unwanted/forbidden folders.

@@ -19,7 +19,7 @@ In other words this method is not safe to prevent users for browsing the default
 Please, do use the connector technique on [how to setup dynamic user folder](https://github.com/servocoder/RichFilemanager/wiki/Specify-user-folder%2C-configuration-cases) to prevent users to access unwanted/forbidden folders.
 
 
-## Combined use with _expandedFolder_ option
+## Combined usage
 
-The use of `exclusiveFolder` parameter can be combined with `expandedFolder` option. 
-[Read about expandedFolder option](https://github.com/servocoder/RichFilemanager/wiki/How-to-open-a-given-folder-different-from-root-folder-when-opening-the-filemanager)
+The use of `exclusiveFolder` parameter can be combined with `expandedFolder` option.
+Read about [expandedFolder parameter](https://github.com/servocoder/RichFilemanager/wiki/How-to-open-a-given-folder-different-from-root-folder-when-opening-the-filemanager)
