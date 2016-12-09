@@ -12,11 +12,11 @@ There are 2 options which affects user files storage folder in the connector's [
 
 By combining values of these options you can change target location of user folder.
 
-**serverRoot** - "true" by default, means that user folder location is defined relative to the server root folder.
+_**serverRoot**_ - "true" by default, means that user folder location is defined relative to the server root folder.
 Set value to "false" in case the user folder is located outside server root folder.
 If `fileRoot` options is set to "false", `serverRoot` value is ignored - always "true".
 
-**fileRoot** - "false" by default, means that user folder is located under server root folder and named "userfiles".
+_**fileRoot**_ - "false" by default, means that user folder is located under server root folder and named "userfiles".
 You can set specific path to user storage folder instead of "false" value with the following rules:
 - absolute path in case `serverRoot` set to "false", e.g. "/var/www/html/filemanager/userfiles/"
 - relative path in case `serverRoot` set to "true", e.g. "/filemanager/userfiles/"
