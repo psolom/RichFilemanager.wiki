@@ -77,7 +77,7 @@ Parameters of the `setFileRoot` method are as follows:
 # Configuration examples
 
 
-### Default case - "userfiles" folder located under server root folder
+### Default case - folder located under server root folder
 
 The default user folder is named "**userfiles**" and located inside the RichFilemanager root folder.
 After the application is deployed it should automatically detect the "userfiles" folder location, so you don't need to make any changes in configuration options, which looks as follows by default:
