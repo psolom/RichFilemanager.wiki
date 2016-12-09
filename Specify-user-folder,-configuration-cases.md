@@ -67,9 +67,9 @@ $fm->handleRequest();
 ```
 
 Parameters of the `setFileRoot` method are as follows:
-1 - folder name or full path path (see examples below)
-2 - whether to create folder if it does not exist 
-3 - same as "serverRoot" configuration option
+1. folder name or full path path (see examples below)
+2. whether to create folder if it does not exist 
+3. same as "serverRoot" configuration option
 
 
 
@@ -78,7 +78,7 @@ Parameters of the `setFileRoot` method are as follows:
 
 #### Default case - "userfiles" folder located under server root folder
 
-The default user folder is named "userfiles" and located inside the RichFilemanager root folder.
+The default user folder is named "**userfiles**" and located inside the RichFilemanager root folder.
 After the application is deployed it should automatically detect the "userfiles" folder location, so you don't need to make any changes in configuration options, which looks as follows by default:
 
 ```php
@@ -123,11 +123,11 @@ RichFilemanager still able to show preview of the files but by reading them via 
 
 That means your files URL looks similar to: 
 
-    http://mydomain.com/my_project/plugins/filemanager/connectors/php/filemanager.php?mode=readfile&path=/image.jpg
+    http://mydomain.com/my_project/filemanager/connectors/php/filemanager.php?mode=readfile&path=/image.jpg
     
 Instead of absolute direct URL:
     
-    http://mydomain.com/my_project/plugins/filemanager/files/image.jpg
+    http://mydomain.com/my_project/filemanager/files/image.jpg
     
 This may cause problems in case integration RichFilemanager with WYSIWYG editors.
 
@@ -136,6 +136,8 @@ This may cause problems in case integration RichFilemanager with WYSIWYG editors
 # Setting dynamic user folder based on session
  
 This example shows how to set user folder path dynamically based on session variable.
+
+Apply the code inside the [/connectors/php/filemanager.php](https://github.com/servocoder/RichFilemanager/blob/master/connectors/php/filemanager.php) file to restrict user file storage folder. 
 
 ```php
 session_start();
