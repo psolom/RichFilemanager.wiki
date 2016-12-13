@@ -20,6 +20,41 @@ Set "**overrideClientConfig**" option to _true_ in order to server-side configur
 
 # Client-side configuration
 
+RichFilemanager is a jQuery plugin.
+Some configuration options and callbacks should be passed as plugin parameters in the [index file](https://github.com/servocoder/RichFilemanager/blob/master/index.html). See example:
+
+```javascript
+$(function() {
+    $('.fm-container').richFilemanager({
+        baseUrl: '.',
+        callbacks: {
+            beforeCreateImageUrl: function (resourceObject, url) {
+                return url += 'modified=ImageUrl';
+            },
+            beforeCreatePreviewUrl: function (resourceObject, url) {
+                return url += '&modified=previewUrl';
+            },
+            beforeSelectItem: function (resourceObject, url) {
+                return url += '&modified=selectItem';
+            }
+        }
+    });
+});
+```
+
+## Plugin parameters
+
+`baseUrl` - Default value _"."_. Base URL (relative or absolute) to access the plugin folder. You may have to change default value if you use server-side framework which performs "publishing" of the plugin folder from secured location to some "dynamic" folder.
+
+`callbacks`.`beforeCreateImageUrl` - Callback function. Provides an ability to modify URL of each image file previewed in the application.
+
+`callbacks`.`beforeCreatePreviewUrl` - Callback function. Provides an ability to modify URL of each non-image file previewed in the application. It also will be called together with `beforeSelectItem` callback.
+
+`callbacks`.`beforeSelectItem` - Callback function. Provides an ability to modify URL of file upon selecting it for WYSIWYG editor.
+
+
+## CONFIGURATION FILE
+
 Client-side configuration file is a JSON file which is organized in sections.
 All options defined in the [default configuration file](https://github.com/servocoder/RichFilemanager/blob/master/scripts/filemanager.config.default.json) affect the client-side application solely and detailed below.
 
