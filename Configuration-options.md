@@ -37,7 +37,7 @@ $(function() {
             beforeSelectItem: function (resourceObject, url) {
                 return url += '&modified=selectItem';
             },
-            afterSelectItem: function (url) {
+            afterSelectItem: function (resourceObject, url) {
                 // example on how to set url into target input and close bootstrap modal window
                 // assumes that filemanager is opened via iframe, which is at the same domain as parent
                 // https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy
