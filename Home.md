@@ -5,7 +5,6 @@
 * [[API]]
 * [[Deploy and setup]]
 * [[Configuration options]]
-* [[Filemanager global configuration]]
 * [[Specify user folder, configuration cases]]
 * [[Passing parameters to the FM]]
 * [[Security concern]]
