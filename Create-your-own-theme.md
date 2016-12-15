@@ -16,6 +16,6 @@ Here is an example of `flat-grey` theme :
 
 ## Want to share your theme or propose a new theme into the trunk version ?
 
-Please send me an email simon [__at__] linea21.com or add the reference below.
+Please send me an email servocoder [__at__] gmail.com or add the reference below.
 
 * your theme ...
