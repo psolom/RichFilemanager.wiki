@@ -59,6 +59,8 @@ $(function() {
 
 `callbacks`.`beforeSelectItem` - Callback function. Provides an ability to modify URL of file upon selecting it for WYSIWYG editor.
 
+`callbacks`.`afterSelectItem` - Callback function. Provides an ability to perform actions after URL was passed to WYSIWYG editor.
+
 
 ## CONFIGURATION FILE
 
