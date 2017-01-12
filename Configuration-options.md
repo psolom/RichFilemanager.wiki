@@ -65,7 +65,7 @@ $(function() {
 ## CONFIGURATION FILE
 
 Client-side configuration file is a JSON file which is organized in sections.
-All options defined in the [default configuration file](https://github.com/servocoder/RichFilemanager/blob/master/scripts/filemanager.config.default.json) affect the client-side application solely and detailed below.
+All options defined in the [default configuration file](https://github.com/servocoder/RichFilemanager/blob/master/config/filemanager.config.default.json) affect the client-side application solely and detailed below.
 
 
 ## The _options_ section

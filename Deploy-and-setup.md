@@ -13,7 +13,7 @@ You can place the RichFilemanager anywhere within your web serving root director
 
 ## Configuration
 
-Make a copy of the [default configuration file](https://github.com/servocoder/RichFilemanager/blob/master/scripts/filemanager.config.default.json), removing the ".default" from the end of the filename.
+Make a copy of the [default configuration file](https://github.com/servocoder/RichFilemanager/blob/master/config/filemanager.config.default.json), removing the ".default" from the end of the filename.
 
 Explore and customize [configuration options](https://github.com/servocoder/RichFilemanager/wiki/Configuration-options) in the created configuration file.
 
