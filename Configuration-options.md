@@ -82,9 +82,11 @@ All options defined in the [default configuration file](https://github.com/servo
 
 `showTitleAttr` - Default value _false_. Display title attributes on mouse hover (main panel only).
 
+`showConfirmation` - Default value _true_. Do show a confirmation message after running actions.
+
 `browseOnly` - Default value _false_. Allow users to browse only. Prevent upload/dowload and others interactions.
 
-`showConfirmation` - Default value _true_. Do show a confirmation message after running actions.
+`clipboard` - Default value _true_. Enable clipboard feature. Displayed at the header and inside context menu. Visibility is based on "copy" and "move" `capabilities`. 
 
 `searchBox` - Default value _true_. Display search box on the bottom (left) to let user filter results on special files.
 
@@ -104,7 +106,17 @@ All options defined in the [default configuration file](https://github.com/servo
  
 `logger` - Default value _false_. If set to _true_ the application will log some workflow actions to the browser debug console.
 
-`capabilities` - Take an array as value. By default, all capabilities handled by the application are available : _["select", "upload", "download", "rename", "move", "replace", "delete"]_. You can restrict it by suppressing some of them.
+`capabilities` - Take an array as value. By default, all capabilities handled by the application are available : _["select", "upload", "download", "rename", "copy", "move", "replace", "delete"]_. You can restrict it by suppressing some of them.
+
+
+
+## The _manager_ section
+
+`dblClickOpen` - Default value _false_. Takes double mouse click event to open files and folders. By default single click is used. 
+
+`selection`.`enabled` - Default value _true_. Enable files selection with mouse click and dragging.
+
+`selection`.`useCtrlKey` - Default value _true_. Enable selection with holding down Ctrl key and mouse clicking in addition to mouse dragging.
 
 
 
@@ -120,7 +132,7 @@ All options defined in the [default configuration file](https://github.com/servo
 
 ## The _security_ section
 
-`allowFolderDownload` - Default value is _false_. Allow users to download a Zip archive of a specific folder and contents (including subfolders).
+`allowFolderDownload` - Default value is _true_. Allow users to download a Zip archive of a specific folder and contents (including subfolders).
 
 `allowChangeExtensions` - Default value is _false_. Allow users to change extension when renaming files.
 
@@ -208,15 +220,15 @@ All options defined in the [default configuration file](https://github.com/servo
 
 `editable`.`enabled` - Default value _true_. Enable to edit files accepted by [CodeMirror](https://codemirror.net/) text editor.
 
-`editable`.`theme` - Default value _elegant_. Set the editor theme. Available themes are listed [here](https://github.com/servocoder/RichFilemanager/tree/master/scripts/CodeMirror/theme/) (do not include css extension).
+`editable`.`theme` - Default value _"default"_. Set the editor theme. Available themes are listed [here](https://github.com/servocoder/RichFilemanager/tree/master/scripts/CodeMirror/theme/) (do not include css extension).
 
 `editable`.`lineNumbers` - Default value _true_. Display line numbers into the editor
 
 `editable`.`lineWrapping` - Default value _true_. Enable wrapping into the editor
 
-`editable`.`codeHighlight` - Default value _false_. Enable code highlighter. This feature may slow-down the application.
+`editable`.`codeHighlight` - Default value _true_. Enable code highlighter. This feature may slow-down the application.
 
-`editable`.`extensions` - Array of files extensions for online edition (default are *txt*, *csv*).
+`editable`.`extensions` - Array of files extensions for online edition (default are *txt*, *csv*, *md*).
 
 
 
@@ -226,7 +238,7 @@ You can enable the [jquery custom scrollbar plugin](https://github.com/malihu/ma
 
 `enabled` - Default value _false_. Enable it by passing the value _true_.
 
-`theme` - Default value _true_. Specify the scrollbar theme you want to use. See [available options](http://manos.malihu.gr/repository/custom-scrollbar/demo/examples/scrollbar_themes_demo.html).
+`theme` - Default value _"inset-2-dark"_. Specify the scrollbar theme you want to use. See [available options](http://manos.malihu.gr/repository/custom-scrollbar/demo/examples/scrollbar_themes_demo.html).
 
 `button` - Default value _true_. Add buttons to scrollbars (takes value _true_ or _false_).
 
