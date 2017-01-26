@@ -48,7 +48,8 @@ Example of **FILE** resource data object:
         "name": "logo.png",
         "extension": "png",
         "path": "/rfm/userfiles/images/logo.png",
-        "protected": 0,
+        "readable": 1,
+        "writable": 1,
         "created": "18 Aug 2016 17:09",
         "modified": "20 Aug 2016 19:21",
         "timestamp": 1471713699,
@@ -68,7 +69,8 @@ Example of **FOLDER** resource data object:
     "attributes": {
         "name": "images",
         "path": "/rfm/userfiles/images/",
-        "protected": 0,
+        "readable": 1,
+        "writable": 1,
         "created": "02 Sep 2016 10:42",
         "modified": "19 Oct 2016 00:24",
         "timestamp": 1476829464
@@ -86,7 +88,8 @@ attributes | object | Represents list of attributes specific to the particular r
 attributes.name | string | Object's name without path.
 attributes.extension | string | Object's extension (file specific).
 attributes.path | string | Object's path relative to the [document root folder](https://godaddy.com/help/what-is-my-websites-root-directory-9123). Used for building absolute path to preview images and media files. Note that connector path will be used instead of absolute path if "path" is empty.
-attributes.protected | integer | Indicates if object has any read/write restrictions. If not, set to 0. Else set to 1.
+attributes.readable | integer | Indicates if object has read permissions. If not, set to 0. Else set to 1.
+attributes.writable | integer | Indicates if object has write permissions. If not, set to 0. Else set to 1.
 attributes.created | string | Object's creation date, if available. Else empty string.
 attributes.modified | string | Object's modification date, if available. Else empty string.
 attributes.timestamp | integer | Object's modification timestamp, if available. Else empty string.
@@ -220,7 +223,8 @@ path | File relative path to retrieve data object for it.
             "name": "logo.png",
             "extension": "png",
             "path": "/rfm/userfiles/images/logo.png",
-            "protected": 0,
+            "readable": 1,
+            "writable": 1,
             "created": "18 Aug 2016 17:09",
             "modified": "20 Aug 2016 19:21",
             "timestamp": 1471713699,
@@ -271,7 +275,8 @@ type | _(optional)_ Can be specified to restrict returned contents, for example 
                 "name": "logo.png",
                 "extension": "png",
                 "path": "/rfm/userfiles/logo.png",
-                "protected": 0,
+                "readable": 1,
+                "writable": 1,
                 "created": "18 Aug 2016 17:09",
                 "modified": "20 Aug 2016 19:21",
                 "timestamp": 1471713699,
@@ -287,7 +292,8 @@ type | _(optional)_ Can be specified to restrict returned contents, for example 
                 "name": "audio.mp3",
                 "extension": "mp3",
                 "path": "/rfm/userfiles/audio.mp3",
-                "protected": 1,
+                "readable": 0,
+                "writable": 0,
                 "created": "18 Aug 2016 17:09",
                 "modified": "20 Aug 2016 19:21",
                 "timestamp": 1462441126,
@@ -302,7 +308,8 @@ type | _(optional)_ Can be specified to restrict returned contents, for example 
             "attributes": {
                 "name": "images",
                 "path": "/rfm/userfiles/images/",
-                "protected": 0,
+                "readable": 1,
+                "writable": 1,
                 "created": "02 Sep 2016 10:42",
                 "modified": "19 Oct 2016 00:24",
                 "timestamp": 1476829464
@@ -349,7 +356,8 @@ name | Name of a new folder.
         "attributes": {
             "name": "new_folder",
             "path": "/rfm/userfiles/new_folder/",
-            "protected": 0,
+            "readable": 1,
+            "writable": 1,
             "created": "23 Oct 2016 17:11",
             "modified": "23 Oct 2016 17:11",
             "timestamp": 1477235480
@@ -398,7 +406,8 @@ The following example assumes that user uploads file named "logo.png"
             "name": "logo.png",
             "extension": "png",
             "path": "/rfm/userfiles/images/logo.png",
-            "protected": 0,
+            "readable": 1,
+            "writable": 1,
             "created": "23 Oct 2016 17:19",
             "modified": "23 Oct 2016 17:19",
             "timestamp": 1477235998,
@@ -448,7 +457,8 @@ new | New name for the file/folder after the renaming.
             "name": "icon.png",
             "extension": "png",
             "path": "/rfm/userfiles/images/icon.png",
-            "protected": 0,
+            "readable": 1,
+            "writable": 1,
             "created": "23 Oct 2016 17:19",
             "modified": "23 Oct 2016 17:19",
             "timestamp": 1477235998,
@@ -500,7 +510,8 @@ new | Relative path of the target folder to move.
             "name": "logo.png",
             "extension": "png",
             "path": "/rfm/userfiles/images/target/logo.png",
-            "protected": 0,
+            "readable": 1,
+            "writable": 1,
             "created": "29 Feb 2016 11:11",
             "modified": "29 Feb 2016 11:11",
             "timestamp": 1456740663,
@@ -540,7 +551,8 @@ new | Relative path of the target folder to move.
         "attributes": {
             "name": "shared",
             "path": "/rfm/userfiles/shared/",
-            "protected": 0,
+            "readable": 1,
+            "writable": 1,
             "created": "23 Oct 2016 18:46",
             "modified": "23 Oct 2016 18:46",
             "timestamp": 1477241218
@@ -586,7 +598,8 @@ path | Relative path of the source file to replace.
             "name": "file_to_replace.txt",
             "extension": "txt",
             "path": "/rfm/userfiles/file_to_replace.txt",
-            "protected": 0,
+            "readable": 1,
+            "writable": 1,
             "created": "23 Oct 2016 21:27",
             "modified": "23 Oct 2016 21:27",
             "timestamp": 1477250830,
@@ -637,7 +650,8 @@ path | Relative path to the editable file.
             "name": "/editable.txt",
             "extension": "txt",
             "path": "/rfm/userfiles/editable.txt",
-            "protected": 0,
+            "readable": 1,
+            "writable": 1,
             "created": "23 Oct 2016 21:37",
             "modified": "23 Oct 2016 21:52",
             "timestamp": 1477252324,
@@ -688,7 +702,8 @@ content | Text string initially obtained by [editfile](#get-editfile) method and
             "name": "/editable.txt",
             "extension": "txt",
             "path": "/rfm/userfiles/editable.txt",
-            "protected": 0,
+            "readable": 1,
+            "writable": 1,
             "created": "23 Oct 2016 21:37",
             "modified": "23 Oct 2016 22:10",
             "timestamp": 1477253443,
@@ -736,7 +751,8 @@ path | Relative path to the file or folder to delete.
             "name": "logo.png",
             "extension": "png",
             "path": "/rfm/userfiles/images/logo.png",
-            "protected": 0,
+            "readable": 1,
+            "writable": 1,
             "created": "29 Feb 2016 11:11",
             "modified": "29 Feb 2016 11:11",
             "timestamp": 1456740663,
@@ -791,7 +807,8 @@ path | Relative path to the file or folder.
             "name": "audio.mp3",
             "extension": "mp3",
             "path": "/rfm/userfiles/media/audio.mp3",
-            "protected": 0,
+            "readable": 1,
+            "writable": 1,
             "created": "05 May 2016 11:16",
             "modified": "05 May 2016 11:16",
             "timestamp": 1462439783,
