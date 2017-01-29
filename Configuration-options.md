@@ -164,7 +164,7 @@ All options defined in the [default configuration file](https://github.com/servo
 
 `absolutePath` - Default value _true_. Use absolute path to preview images and media files. If set to _false_ files will be previewed utilizing the connector path. Helpful when files aren't reachable by direct URL.
 
-`previewUrl` - Default value _false_. URL to access user storage folder. Used along with `absolutePath` set to _true_. Can be specified explicitly in case the application unable to determine the URL itself.
+`previewUrl` - Default value _false_. URL to access storage folder of user files. Used along with `absolutePath` set to _true_. Can be specified explicitly in case the application unable to determine the URL itself.
 
 
 ##### _viewer.image_ - options for "image" viewer.

@@ -5,19 +5,20 @@ _All information about configuration files are detailed on [[Configuration optio
 
 # Introduction
 
-There are 2 options which affects user files storage folder in the connector's [configuration file](https://github.com/servocoder/RichFilemanager/blob/master/connectors/php/config.php):
+There are 2 options in the connector's [configuration file](https://github.com/servocoder/RichFilemanager/blob/master/connectors/php/config.php)
+which affects the location of a storage folder of user files:
 
     serverRoot (bool)
     fileRoot (bool|string)
 
-By combining values of these options you can change target location of user folder.
+By combining values of these options you can change target location of storage folder.
 
-_**serverRoot**_ - "true" by default, means that user folder location is defined relative to the server root folder.
-Set value to "false" in case the user folder is located outside server root folder.
+_**serverRoot**_ - "true" by default, means that storage folder location is defined relative to the server root folder.
+Set value to "false" in case the storage folder of user files is located outside server root folder.
 If `fileRoot` options is set to "false", `serverRoot` value is ignored - always "true".
 
-_**fileRoot**_ - "false" by default, means that user folder is located under server root folder and named "userfiles".
-You can set specific path to user storage folder instead of "false" value with the following rules:
+_**fileRoot**_ - "false" by default, means that storage folder is located under server root folder and named "userfiles".
+You can set specific path to the storage folder of user files instead of "false" value with the following rules:
 - absolute path in case `serverRoot` set to "false", e.g. "/var/www/html/filemanager/userfiles/"
 - relative path in case `serverRoot` set to "true", e.g. "/filemanager/userfiles/"
 
@@ -77,7 +78,7 @@ Parameters of the `setFileRoot` method are as follows:
 # Configuration examples
 
 
-### Default case - folder located under server root folder
+### Default case - user folder located inside the RichFilemanager root folder
 
 The default user folder is named "**userfiles**" and located inside the RichFilemanager root folder.
 After the application is deployed it should automatically detect the "userfiles" folder location, so you don't need to make any changes in configuration options, which looks as follows by default:
@@ -88,23 +89,23 @@ After the application is deployed it should automatically detect the "userfiles"
 ```
 
 
-### Specify user folder located UNDER server root folder
+### Specify user folder located UNDER server document root folder
 
 * Setup configuration options
 
 ```php
     "serverRoot" => true,
-    "fileRoot" => "/filemanager/files/", // relative path to server root folder
+    "fileRoot" => "/filemanager/files/", // relative path to a storage folder of user files
 ```
 
-* Utilize `setFileRoot` method
+* Utilize `setFileRoot` method (alternative way)
 
 ```php
     $fm->setFileRoot("/filemanager/files/", true, true);
 ```
 
 
-### Specify user folder located OUTSIDE server root folder
+### Specify user folder located OUTSIDE server document root folder
 
 * Setup configuration options
 
@@ -113,16 +114,16 @@ After the application is deployed it should automatically detect the "userfiles"
     "fileRoot" => "/var/www/html/filemanager/files/", // absolute server path
 ```
 
-* Utilize `setFileRoot` method
+* Utilize `setFileRoot` method (alternative way)
 
 ```php
     $fm->setFileRoot("/var/www/html/filemanager/files/", true, false);
 ```
 
-**_IMPORTANT_**: If you store files outside server root folder the application is unable to define preview URL of the files.
-RichFilemanager still able to show preview of the files but by reading them via connector URL instead of using absolute URL.
+**_IMPORTANT_**: If a storage folder of user files is located outside server document root folder, then the application is unable to define absolute URL to user files.
+RichFilemanager still able to preview the files, but by reading them via connector URL instead of using absolute URL.
 
-That means your files URL looks similar to: 
+That means the preview URL will look similar to: 
 
     http://mydomain.com/my_project/filemanager/connectors/php/filemanager.php?mode=readfile&path=/image.jpg
     
@@ -132,13 +133,16 @@ Instead of absolute direct URL:
     
 This may cause problems in case integration RichFilemanager with WYSIWYG editors.
 
+Luckily in most cases it's possible to specify URL to access storage folder explicitly.
+See [[Handle preview URL]] article for the details.
+
 
 
 # Setting dynamic user folder based on session
  
-This example shows how to set user folder path dynamically based on session variable.
+This example shows how to set storage folder path dynamically based on session variable.
 
-Apply the code inside the [/connectors/php/filemanager.php](https://github.com/servocoder/RichFilemanager/blob/master/connectors/php/filemanager.php) file to restrict user file storage folder. 
+Apply the code inside the [/connectors/php/filemanager.php](https://github.com/servocoder/RichFilemanager/blob/master/connectors/php/filemanager.php) file to restrict user storage folder. 
 
 ```php
 session_start();

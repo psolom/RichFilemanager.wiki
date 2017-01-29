@@ -11,6 +11,7 @@
 
 ## HowTo
 
+* [[Handle preview URL]]
 * [[Create your own theme]]
 * [[How to open a given folder different from root folder when opening the filemanager]]
 * [[How to open (exclusively) a given subfolder]]
