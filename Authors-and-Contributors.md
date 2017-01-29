@@ -1,8 +1,8 @@
 #Authors
+* [Pavel Solomienko](https://github.com/servocoder) (main maintainer)
+* [Simon Georget](https://github.com/simogeo) (maintainer)
 * Jason Huck (started the project - Lasso)
 * Riaan Los (PHP connector first release)
-* Simon Georget (main maintainer - PHP connector)
-* [Pavel Solomienko](https://github.com/servocoder) (maintainer - PHP connector)
 * [Fro99666](https://github.com/Fro99666) for ViewerJS integration
 * Dick Toussaint (JSP connector maintainer)
 * James Gibson (Coldfusion connector maintainer)
@@ -27,7 +27,7 @@
 * Finnish : Teemu Rasi
 * French  : Simon Georget
 * German : ?
-* Greek : George [[info@wst.gr]]
+* Greek (el): [[https://github.com/arius28]]
 * Hungarian : Gergely Zayzon
 * Italian : Giuseppe Masi
 * Japanese : Andrea Belvedere [[https://github.com/hayate]]
@@ -36,6 +36,7 @@
 * Russian : Constantine Zykov 
 * Spanish : [[https://github.com/dobleD]]
 * Swedish : Göran Ehrsson, [[https://github.com/goeh]]
+* Thai (th): [[https://github.com/liverbool]]
 
 #Miscellaneous
 * TinyMCE integration : [[https://github.com/claudep]]
