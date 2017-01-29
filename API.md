@@ -126,6 +126,7 @@ Additional parameters will provide other information required to fulfill the req
 Your script should include support for the following methods/functions.
 
 
+
 ##GET initiate
 
 Initial request to connector.
@@ -188,6 +189,7 @@ attributes.config | object | Configuration options to override ones at the clien
 ```
 
 
+
 ##GET getfile
 
 Provides data for a single file.
@@ -235,6 +237,7 @@ path | File relative path to retrieve data object for it.
     }
 }
 ```
+
 
 
 ##GET getfolder 
@@ -320,6 +323,7 @@ type | _(optional)_ Can be specified to restrict returned contents, for example 
 ```
 
 
+
 ##GET addfolder
 
 Creates a new directory on the server within the given path.
@@ -365,6 +369,7 @@ name | Name of a new folder.
     }
 }
 ```
+
 
 
 ##POST upload 
@@ -420,6 +425,7 @@ The following example assumes that user uploads file named "logo.png"
 ```
 
 
+
 ##GET rename
 
 Renames an existed file or folder.
@@ -469,6 +475,7 @@ new | New name for the file/folder after the renaming.
     }
 }
 ```
+
 
 
 ##GET move 
@@ -546,11 +553,11 @@ new | Relative path of the target folder to move.
 ```json
 {
     "data": {
-        "id": "/shared/",
+        "id": "/shared/images/",
         "type": "folder",
         "attributes": {
-            "name": "shared",
-            "path": "/rfm/userfiles/shared/",
+            "name": "images",
+            "path": "/rfm/userfiles/shared/images/",
             "readable": 1,
             "writable": 1,
             "created": "23 Oct 2016 18:46",
@@ -560,6 +567,63 @@ new | Relative path of the target folder to move.
     }
 }
 ```
+
+
+
+##GET copy 
+
+Copies file or folder to specified directory.
+    
+**Method** - GET
+
+Parameter | Description
+------------ | -------------
+mode | Contains "copy" value.
+source | Relative path of the source file/folder.
+target | Relative path of the target folder to copy.
+
+**COPY FILE**:
+
+**Endpoint** example:
+
+    [path to connector]?mode=copy&source=/images/logo.png&target=/images/target/
+
+**Request** example:
+
+```json
+{
+  "mode": "copy",
+  "source": "/images/logo.png",
+  "target": "/images/target/"
+}
+```
+
+**Response** example (copied object):
+
+@see Response example of **MOVE FILE** above.
+
+------------
+
+**COPY FOLDER** - no filename in "target" request parameter:
+
+**Endpoint** example:
+
+    [path to connector]?mode=copy&old=/images/&new=/shared/
+
+**Request** example:
+
+```json
+{
+  "mode": "copy",
+  "source": "/images/",
+  "target": "/shared/"
+}
+```
+
+**Response** example (copied object):
+
+@see Response example of **MOVE FOLDER** above.
+
 
 
 ##POST replace 
@@ -610,6 +674,7 @@ path | Relative path of the source file to replace.
     }
 }
 ```
+
 
 
 ##GET editfile
@@ -665,6 +730,7 @@ path | Relative path to the editable file.
 ```
 
 
+
 ##POST savefile
 
 Overwrites the content of the specific file to the "content" request parameter value.
@@ -716,6 +782,7 @@ content | Text string initially obtained by [editfile](#get-editfile) method and
 ```
 
 
+
 ##GET delete 
 
 Deletes an existed file or folder.
@@ -763,6 +830,7 @@ path | Relative path to the file or folder to delete.
     }
 }
 ```
+
 
 
 ##GET download 
@@ -823,6 +891,7 @@ path | Relative path to the file or folder.
 **Response №2** is a body content of the requested file.
 
 
+
 ##GET getimage
 
 Outputs the content of image file to browser.
@@ -852,6 +921,7 @@ thumbnail | _(optional)_ If specified then server should return contents of imag
 **Response** is a body content of the requested image.
 
 
+
 ##GET readfile 
 
 Outputs the content of requested file to browser.
@@ -878,6 +948,7 @@ path | Relative path to the file.
 ```
 
 **Response** is a body content of the requested file.
+
 
 
 ##GET summarize
