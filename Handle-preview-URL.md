@@ -13,9 +13,8 @@ The only thing you have to do is specify correct path to the storage folder as i
 
 #### 2. Storage folder is located outside document root folder of the application (another document root, another server, etc.), but accessible via HTTP
 
-For obvious reasons the application knows nothing about setup of web server which serves your files.
-In such case the application is unable to define absolute URL to user files automatically,
-owever it still able to preview the files by reading them via connector URL instead of using absolute URL.
+For obvious reasons the application knows nothing about setup of web server which serves your files, so it can't define absolute URL to user files automatically.
+However RichFilemanager still able to preview the files by reading them via connector URL instead of using absolute URL.
     
 That means the preview URL will look similar to: 
 
