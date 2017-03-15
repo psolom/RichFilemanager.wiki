@@ -1,23 +1,18 @@
-If you have any problem using filemanager you may want to see what's happening on the server-side.
+If you have any problem using RichFilemanager you may want to see what's happening on the server-side.
 
-It's now possible to log actions. To do so, there is two ways.
 
-## The JSON config file way
+## PHP connector
 
-Edit your _"filemanager.config.json"_, set `logger` value to _true_ and, if you want to change the default file path ('/tmp/filemanager.log'), **add the key `logfile`** with the desired value - see example below:
+Open the [config.php](https://github.com/servocoder/RichFilemanager/blob/master/connectors/php/config.php) file and edit the "logger" section.
 
-```javascript
-   "logger": true,
-   "logfile": "C:/filemanager_log.txt"
-```
+To enable logger set `logger`.`enabled` option to _true_, also you can specify full path to logfile with `logger`.`file` option. 
 
-## The connector way
+Notice that, by default, logs are disabled and logfile location is defined by `sys_get_temp_dir()` PHP function:
+- Linux: _/tmp/filemanager.log_
+- Windows 7: _C:\Users\%username%\AppData\Local\Temp\filemanager.log_
 
-Edit the [filemanager.php](https://github.com/servocoder/RichFilemanager/blob/master/connectors/php/filemanager.php) file and add the following instructions just after creating the Filemanager instance:
 
-```php
-$fm = BaseHelper::getInstance(); // instance creation
-$fm->enableLog('/path/to/the/desired/file');
-```
+## The JSON configuration file
 
-Notice that, by default, logs are located into `/tmp/filemanager.log` file.
+You can note that [JSON configuration file](https://github.com/servocoder/RichFilemanager/blob/master/config/filemanager.config.default.json) provides `options`.`logger` option to enable logger as well.
+However it affect client-side notifications solely, which are logged to the **browser console**.
