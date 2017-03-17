@@ -1,6 +1,8 @@
 #Authors
 * [Pavel Solomienko](https://github.com/servocoder) (main maintainer)
 * [Simon Georget](https://github.com/simogeo) (maintainer)
+* [Fabrice](https://github.com/fabriceci) (Java Spring MVC connector maintainer)
+* [Richeflits](https://github.com/richeflits) (ASHX connector maintainer)
 * Jason Huck (started the project - Lasso)
 * Riaan Los (PHP connector first release)
 * [Fro99666](https://github.com/Fro99666) for ViewerJS integration

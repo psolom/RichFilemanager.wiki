@@ -90,8 +90,6 @@ All options defined in the [default configuration file](https://github.com/servo
 
 `searchBox` - Default value _true_. Display search box on the bottom (left) to let user filter results on special files.
 
-`listFiles` - Default value _true_. Display files in left column (filetree). If set to _false_, will display only folders.
-
 `fileSorting` - Default value _"NAME_ASC"_. Sorting files criteria. See [specific page](https://github.com/servocoder/RichFilemanager/wiki/How-to-change-files-and-folders-order-in-list) for available values.
 
 `folderPosition` - Default value _"bottom"_. Position of folders in files/folders list. Takes value "bottom" or "top".
@@ -100,13 +98,27 @@ All options defined in the [default configuration file](https://github.com/servo
 
 `charsLatinOnly` - Default value _false_. Deny non-latin characters in file/folder names.
 
-`splitterWidth` - Default left column width in pixel. Default to _200_ (should be set as numeric value).
-
-`splitterMinWidth` - Default left column width in pixel. Default to _200_ (should be set as numeric value).
- 
 `logger` - Default value _false_. If set to _true_ the application will log some workflow actions to the browser debug console.
 
 `capabilities` - Take an array as value. By default, all capabilities handled by the application are available : _["select", "upload", "download", "rename", "copy", "move", "replace", "delete"]_. You can restrict it by suppressing some of them.
+
+
+
+## The _filetree_ section
+
+`enabled` - Default value _true_. Enable filetree (left-sided) panel.
+
+`foldersOnly` - Default value _false_. Display files along with folders in the filetree panel. If set to _true_, only folders will be displayed.
+
+`reloadOnClick` - Default value _true_. Reload folder content from server in the right panel when filetree item is clicked. If set to _false_, the click action just expanding/collapsing folder without reloading folder content from server.
+
+`expandSpeed` - Default value _200_. Duration in milliseconds, determining how long the expand/collapse animation will run.
+
+`showLine` - Default value _true_. Display line that adjoins to the filetree items.
+
+`width` - Default value _200_. Default filetree panel width in pixels.
+
+`minWidth` - Default value _200_. Minimum filetree panel width in pixels.
 
 
 
@@ -118,6 +130,9 @@ All options defined in the [default configuration file](https://github.com/servo
 
 `selection`.`useCtrlKey` - Default value _true_. Enable selection with holding down Ctrl key and mouse clicking in addition to mouse dragging.
 
+`renderer`.`position` - Default value _false_. The position of panel which display an index file content for the loaded folder (similar to how GitHub display the content of readme.md file). Possible positions: "bottom" and "top". The _false_ value means the panel is disabled.
+ 
+`renderer`.`indexFile` - Default value _"readme.md"_. The name of file whose content is supposed to be rendered into renderer panel.
 
 
 ## The _api_ section
@@ -216,7 +231,21 @@ All options defined in the [default configuration file](https://github.com/servo
 `google`.`readerHeight` - Default value _480_. Viewer height in pixels.
 
 
-##### _viewer.editable_ - options for "editable" viewer/editor.
+##### _viewer.codeMirrorRenderer_ - options for CodeMirror renderer.
+
+`codeMirrorRenderer`.`enabled` - Default value _true_. Enable renderer to display content of files accepted by [CodeMirror](https://codemirror.net/) text editor.
+
+`codeMirrorRenderer`.`extensions` - Array of accepted files extensions (default are *txt*, *csv*).
+
+
+##### _viewer.markdownRenderer_ - options for Markdown renderer.
+
+`markdownRenderer`.`enabled` - Default value _true_. Enable renderer to display content of files accepted by [Markdown-it](https://github.com/markdown-it/markdown-it) parser.
+
+`markdownRenderer`.`extensions` - Array of accepted files extensions (default are *md*).
+
+
+##### _viewer.editable_ - options for CodeMirror editor.
 
 `editable`.`enabled` - Default value _true_. Enable to edit files accepted by [CodeMirror](https://codemirror.net/) text editor.
 
@@ -227,6 +256,8 @@ All options defined in the [default configuration file](https://github.com/servo
 `editable`.`lineWrapping` - Default value _true_. Enable wrapping into the editor
 
 `editable`.`codeHighlight` - Default value _true_. Enable code highlighter. This feature may slow-down the application.
+
+`editable`.`matchBrackets` - Default value _true_. Causes matching brackets to be highlighted whenever the cursor is next to them.
 
 `editable`.`extensions` - Array of files extensions for online edition (default are *txt*, *csv*, *md*).
 
