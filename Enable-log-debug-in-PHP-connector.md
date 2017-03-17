@@ -9,7 +9,7 @@ To enable logger set `logger`.`enabled` option to _true_, also you can specify f
 
 Notice that, by default, logs are disabled and logfile location is defined by `sys_get_temp_dir()` PHP function:
 - Linux: _/tmp/filemanager.log_
-- Windows 7: _C:\Users\%username%\AppData\Local\Temp\filemanager.log_
+- Windows 7: _C:\Users\\%username%\AppData\Local\Temp\filemanager.log_
 
 
 ## The JSON configuration file
