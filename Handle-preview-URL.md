@@ -1,8 +1,8 @@
 By default RichFilemanager utilizes the "**userfiles**" folder to store and manage of user files, which is located inside the root folder.
 The application determine it automatically and able to build absolute URLs to preview, as it shares the same document root path with the application. 
 
-However there are cases when the application is unable to resolve user storage folder location and build absolute preview URLs,
-a few of them described in the [[Specify user folder, configuration cases]] article.
+However there are cases when the application is unable to resolve user storage folder location and build absolute preview URLs.
+You can get acquainted with some of such cases at the base of [PHP connector examples](https://github.com/servocoder/RichFilemanager-PHP#local-storage-folder-setup-examples).
 
 Let's list possible cases:
 

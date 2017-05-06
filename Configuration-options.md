@@ -6,17 +6,22 @@ To make it possible you have to setup the [api section](#the-api-section) of the
 
 # Server-side configuration
 
-SERVER-side configuration file is specific for each connector and expected to be located at:
+SERVER-side configuration file is specific for each connector.
+Moreover some connectors, like PHP, have multiple config files - for each storage.
 
-    [path to FileManager]/connectors/[language extension]/config.[language extension]
+For connectors which are designed as standalone packages and located at separate repositories you have to check repository 
+ReadMe.md file or wiki section to get detailed information about configuration file(s) location and extensive description:
+
+* [PHP connector repository](https://github.com/servocoder/RichFilemanager-PHP)
     
-The [configuration file for PHP connector](https://github.com/servocoder/RichFilemanager/blob/master/connectors/php/config.php) is quite extensive, each option is well commented.
-You could find that some configuration options duplicate client-side ones, but affect only server-side scripts. To avoid confusion you have to keep such duplicated options consistent in both configuration files.
-To make it more flexible PHP connector provides a way to override client-side configuration options which have counterparts at the server-side.
-Set "**overrideClientConfig**" option to _true_ in order to server-side configuration options take precedence in the application. 
+For connectors which are part of RichFilemanager package:
 
-*For more information on RichFilemanager setup, see also [[Specify user folder, configuration cases]]*
-
+    PHP: [.../connectors/php/config.php](https://github.com/servocoder/RichFilemanager/blob/master/connectors/php/config.php)
+    JSP: [.../connectors/jsp/config.properties](https://github.com/servocoder/RichFilemanager/blob/master/connectors/jsp/config.properties)
+    CFM: [.../connectors/cfm/filemanager.config.cfm](https://github.com/servocoder/RichFilemanager/blob/master/connectors/cfm/filemanager.config.cfm)
+    ASP.NET MVC Framework: [.../connectors/asp/filemanager.config.asp](https://github.com/servocoder/RichFilemanager/blob/master/connectors/asp/filemanager.config.asp)
+    Java: [.../connectors/java/src/main/resources/filemanager.config.default.properties](https://github.com/servocoder/RichFilemanager/blob/master/connectors/java/src/main/resources/filemanager.config.default.properties)
+    
 
 # Client-side configuration
 
@@ -51,7 +56,7 @@ $(function() {
 
 ## Plugin parameters
 
-`baseUrl` - Default value _"."_. Base URL (relative or absolute) to access the plugin folder. You may have to change default value if you use server-side framework which performs "publishing" of the plugin folder from secured location to some "dynamic" folder.
+`baseUrl` - Default value _"."_. Base URL (relative or absolute) to access the RichFilemanager package folder. You may have to change default value if you use server-side framework which performs "publishing" of the package folder from secured location to some "dynamic" folder.
 
 `callbacks`.`beforeCreateImageUrl` - Callback function. Provides an ability to modify URL of each image file previewed in the application.
 
@@ -70,11 +75,11 @@ All options defined in the [default configuration file](https://github.com/servo
 
 ## The _options_ section
 
-`culture` - Default value _"en"_. Set culture to display localized messages. Available languages are listed in [languages folder](https://github.com/servocoder/RichFilemanager/tree/master/scripts/languages).
+`culture` - Default value _"en"_. Set culture to display localized messages. Available languages are listed in [languages folder](https://github.com/servocoder/RichFilemanager/tree/master/languages).
 
 `theme` - Default value _"flat-dark"_. 4 themes are available in the package: `default`, `flat-dark`, `flat-turquoise` and `flat-oil`. You can create your own theme, simply by [following instructions](https://github.com/servocoder/RichFilemanager/wiki/Create-your-own-theme).
 
-`defaultViewMode` - Default value _"grid"_. Set default view mode : 'grid' or 'list'
+`defaultViewMode` - Default value _"grid"_. Set default view mode: "grid" or "list"
 
 `localizeGUI` - Default value _true_. Append localized text in GUI. Set to `false` if you want to set values manually into the HTML file.
 
@@ -96,11 +101,13 @@ All options defined in the [default configuration file](https://github.com/servo
 
 `quickSelect` - Default value _false_. Select file on main listing - avoid an extra click.
 
-`charsLatinOnly` - Default value _false_. Deny non-latin characters in file/folder names.
-
 `logger` - Default value _false_. If set to _true_ the application will log some workflow actions to the browser debug console.
 
-`capabilities` - Take an array as value. By default, all capabilities handled by the application are available : _["select", "upload", "download", "rename", "copy", "move", "replace", "delete"]_. You can restrict it by suppressing some of them.
+`allowFolderDownload` - Default value is _true_. Allow users to download a Zip archive of a specific folder and contents (including subfolders).
+
+`allowChangeExtensions` - Default value is _false_. Allow users to change extension when renaming files.
+
+`capabilities` - Take an array as value. By default, all capabilities handled by the application are available : _["select", "upload", "download", "rename", "copy", "move", "replace", "delete", "extract"]_. You can restrict it by suppressing some of them.
 
 
 
@@ -135,6 +142,7 @@ All options defined in the [default configuration file](https://github.com/servo
 `renderer`.`indexFile` - Default value _"readme.md"_. The name of file whose content is supposed to be rendered into renderer panel.
 
 
+
 ## The _api_ section
 
 `lang` - Default value _"php"_. Set this to the server side language you wish to use. Available values: php, jsp, lasso, asp, cfm, ashx, asp, pl.
@@ -147,13 +155,15 @@ All options defined in the [default configuration file](https://github.com/servo
 
 ## The _security_ section
 
-`allowFolderDownload` - Default value is _true_. Allow users to download a Zip archive of a specific folder and contents (including subfolders).
+NOTE: The whole section is [implicit](#implicit-configuration-options). All options are come from the server-side and should not be defined explicitly.
 
-`allowChangeExtensions` - Default value is _false_. Allow users to change extension when renaming files.
+`readOnly` - ([IMPLICIT](#implicit-configuration-options)) Allow write operations when set to _false_. Otherwise disable all modifications to the filesystem, including thumbnail generation.
 
-`allowNoExtension` - Default value is _false_. If set to _true_, allow users to upload file with no extension.
+`extensions`.`policy` - ([IMPLICIT](#implicit-configuration-options)) Takes value "ALLOW_LIST" / "DISALLOW_LIST". If is set to "ALLOW_LIST", only files with extensions that match `extensions`.`restrictions` list will be allowed, all other files are forbidden. If is set to "DISALLOW_LIST", all files are allowed except of files with extensions that match `extensions`.`restrictions` list.
 
-`normalizeFilename` - Default value is _true_. Sanitize file/folder name, replaces gaps and some other special chars. Implemented on both client-side (javascript) and server-side (PHP connector). **_Important_**: client-side implementation doesn't impact while file uploading, so consider it as an extra layer of protection, but rely on server-side implementation.
+`extensions`.`ignoreCase` - ([IMPLICIT](#implicit-configuration-options)) Whether extension comparison should be case sensitive.
+
+`extensions`.`restrictions` - ([IMPLICIT](#implicit-configuration-options)) List of allowed / disallowed extensions, depending on the policy. The presence of an empty string ("") in list affects availability of files without extension.
 
 
 
@@ -163,15 +173,9 @@ All options defined in the [default configuration file](https://github.com/servo
 
 `maxNumberOfFiles` - Default value _5_. Maximum number of files to be processed per each multiple upload process. Only used when `multiple` is set to __true__. See [details](https://github.com/blueimp/jQuery-File-Upload/wiki/Options#maxnumberoffiles).
 
-`paramName` - Default value _"files"_. The parameter name for the file form data (the request argument name). See [details](https://github.com/blueimp/jQuery-File-Upload/wiki/Options#paramname).
-
 `chunkSize` - Default value _false_. To upload large files in smaller chunks, set this option to a preferred chunk size (in Bytes). If set to _false_, files will be uploaded as a whole. See [details](https://github.com/blueimp/jQuery-File-Upload/wiki/Options#maxchunksize).
 
-`fileSizeLimit` - Default value _16000000_ (16 MB). The maximum allowed file size (in Bytes). If set to _false_, no size limitations applied. See [details](https://github.com/blueimp/jQuery-File-Upload/wiki/Options#maxfilesize).
-
-`policy` - Default value _"DISALLOW_ALL"_. Takes value "ALLOW_ALL" / "DISALLOW_ALL". If is set to "DISALLOW_ALL", only files with extensions contained in `restrictions` array will be allowed. If is set to "ALLOW_ALL", all files will be accepted for upload except for files with extensions contained in `restrictions`.
-
-`restrictions` - Array of files extensions. Restrictions list to check on upload and rename actions.
+`fileSizeLimit` - ([IMPLICIT](#implicit-configuration-options)) The maximum allowed file size (in Bytes). See [details](https://github.com/blueimp/jQuery-File-Upload/wiki/Options#maxfilesize).
 
 
 
@@ -207,6 +211,17 @@ All options defined in the [default configuration file](https://github.com/servo
 `audio`.`enabled` - Default value _true_. Enable viewer to preview media files via audio player.
 
 `audio`.`extensions` - Array of accepted audio files extensions (default are *ogg*, *mp3*, *wav*).
+
+
+##### _viewer.iframe_ - options for "iframe" viewer
+
+`iframe`.`enabled` - Default value _true_. Enable viewer to preview html and other appropriate files via iFrame.
+
+`iframe`.`extensions` - Array of accepted files extensions (default are *htm*, *html*).
+
+`iframe`.`readerWidth` - Default value _95%_. Viewer width in pixels.
+
+`iframe`.`readerHeight` - Default value _600_. Viewer height in pixels.
 
 
 ##### _viewer.opendoc_ - options for "opendoc" viewer.
@@ -245,7 +260,15 @@ All options defined in the [default configuration file](https://github.com/servo
 `markdownRenderer`.`extensions` - Array of accepted files extensions (default are *md*).
 
 
-##### _viewer.editable_ - options for CodeMirror editor.
+
+## The _editor_ section
+
+Options for CodeMirror editor. Specify extensions for files that you would like to be editable at the preview page.
+Note that extensions should come from supported viewers (see above). At the moment editor is compatible with the following viewers:
+
+- [iframe](#vieweriframe---options-for-iframe-viewer)
+- [codeMirrorRenderer](#viewercodemirrorrenderer---options-for-codemirror-renderer)
+- [markdownRenderer](#viewermarkdownrenderer---options-for-markdown-renderer)
 
 `editable`.`enabled` - Default value _true_. Enable to edit files accepted by [CodeMirror](https://codemirror.net/) text editor.
 
@@ -280,3 +303,16 @@ You can enable the [jquery custom scrollbar plugin](https://github.com/malihu/ma
 `extra_js` - Default empty array. Array of javascript files to load. For example use this to load tiny_mce_popup.js
 
 `extra_js_async` - Default value _true_. Specify if request is asynchronous or not (takes value _true_ or _false_).
+
+
+
+# Implicit configuration options
+
+It's an important section that you should learn.
+Some options can't be defined in the JSON configuration file explicitly due to security or other reasons.
+However client-side code expects this parameters, so they should be defined in the server-side connectors and returned
+upon "initiate" API request (see [API wiki article](https://github.com/servocoder/RichFilemanager/wiki/API#get-initiate)).
+These can be options which extends existing sections, like `upload`.`fileSizeLimit`, and the complete new sections, like `security`.
+
+Such options are marked as **(IMPLICIT)** in the list above, but not defined in the default configuration file,
+because they will be overwritten by API call and won't take effect. Their presence may only confuse.

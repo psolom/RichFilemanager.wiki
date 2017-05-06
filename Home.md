@@ -5,9 +5,12 @@
 * [[API]]
 * [[Deploy and setup]]
 * [[Configuration options]]
-* [[Specify user folder, configuration cases]]
 * [[Passing parameters to the FM]]
-* [[Security concern]]
+
+## Connectors
+
+* [[PHP connector]]
+* [[Java Spring MVC connector]]
 
 ## HowTo
 
@@ -23,12 +26,9 @@
 * [[How to only display the main window]]
 * [[Set up upload restriction on file type]]
 * [[How to use the Filemanager with tinyMCE 3 or 4]]
-* [[I get 'language file not found' error. How to fix it]]
-* [[Enable log debug in PHP connector]]
-* [[Integrate the Filemanager with Laravel]]
-* [[Integration with AWS S3 storage]]
 
-## [[FAQ and common issues]]
+## FAQ
+* [[Common issues]]
 
 ## About
 * [[Authors and Contributors]]

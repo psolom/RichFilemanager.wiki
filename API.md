@@ -1,25 +1,27 @@
 RichFilemanager was designed to make possible a flexible integration with any of server-side programming language via [connectors](https://github.com/servocoder/RichFilemanager/tree/master/connectors).
 Each connector should implement methods of this API, described below. You can find some connectors already implemented,
-but since many changes have been done recently, **PHP & ASHX connectors** are the only actual connectors currently.
+but since many changes have been done recently, **PHP, Java & ASHX connectors** are the only actual connectors currently.
 All API methods implement JSON API standards, follow http://jsonapi.org/ for details.
 
 
 ## Connector Location
 
-The entry point is a script at the following location which can respond to HTTP GET requests by returning an appropriate [JSON response object](#response-structure):
+The entry point is a script at the following location which can respond to HTTP GET and POST requests by returning an appropriate [JSON response object](#response-structure):
 
 	[path to FileManager]/connectors/[language extension]/filemanager.[language extension]
 
-RichFilemanager currently includes connectors for PHP, MVC, JSP, lasso, ASP, ASHX, PL and CFM in the following locations:
+RichFilemanager currently includes entry scripts for PHP, MVC, JSP, lasso, ASP, ASHX, PL and CFM connectors in the following locations:
 
 	PHP: .../connectors/php/filemanager.php
-	ASP.NET MVC Framework .../connectors/mvc/FilemanagerController.cs
 	JSP: .../connectors/jsp/filemanager.jsp
 	lasso: .../connectors/lasso/filemanager.lasso
 	ASP: .../connectors/asp/filemanager.asp
 	ASHX: .../connectors/ashx/filemanager.asp
 	PL: .../connectors/pl/filemanager.pl
 	CFM: .../connectors/cfm/filemanager.cfm
+	Node.js: .../connectors/nodejs/filemanager.js
+	ASP.NET MVC Framework: .../connectors/mvc/FilemanagerController.cs
+	Java: .../connectors/java/src/main/java/com/fabriceci/fmc/impl/LocalFileManager.java
 
 As long as a script exists at this location to respond to requests, you may split up the code (external libraries, configuration files, etc.) however you see fit.
 
@@ -127,7 +129,7 @@ Your script should include support for the following methods/functions.
 
 
 
-##GET initiate
+## GET initiate
 
 Initial request to connector.
 
@@ -159,7 +161,7 @@ Parameter | Type | Description
 id | string | Contains "/" value.
 type | string | Contains "initiate" value.
 attributes | object | Represents list of attributes specific to the particular response object "type".
-attributes.config | object | Configuration options to override ones at the client-side. Only the options which are common for both the client-side and the server-side will be overridden.
+attributes.config | object | Configuration options to affect the client-side.
 
 **Response** example:
 
@@ -171,16 +173,17 @@ attributes.config | object | Configuration options to override ones at the clien
         "attributes": {
             "config": {
                 "options": {
-                    "culture": "ru",
-                    "...": "..."
+                    "capabilities": ["upload", "copy", "move"],
+                    "allowFolderDownload": true
                 },
                 "security": {
-                    "allowFolderDownload": true,
-                    "...": "..."
+                    "allowNoExtension": true,
+                    "editRestrictions": ["txt", "csv"]
                 },
                 "upload": {
-                    "chunkSize": 10000000,
-                    "...": "..."
+                    "fileSizeLimit": 10000000,
+                    "policy": "DISALLOW_ALL",
+                    "restrictions": ["jpg", "jpeg", "gif", "png", "svg"]
                 }
             }
         }
@@ -190,7 +193,7 @@ attributes.config | object | Configuration options to override ones at the clien
 
 
 
-##GET getfile
+## GET getfile
 
 Provides data for a single file.
 
@@ -240,7 +243,7 @@ path | File relative path to retrieve data object for it.
 
 
 
-##GET getfolder 
+## GET getfolder 
 
 Provides list of file and folder objects contained in a given directory.
 
@@ -250,19 +253,17 @@ Parameter | Description
 ------------ | -------------
 mode | Contains "getfolder" value.
 path | Folder relative path to read its contents.
-type | _(optional)_ Can be specified to restrict returned contents, for example to show only image files in a file system tree.
 
 **Endpoint** example:
 
-    GET [path to connector]?mode=getfolder&path=/&type=images
+    GET [path to connector]?mode=getfolder&path=/
 
 **Request** example:
 
 ```json
 {
   "mode": "getfolder",
-  "path": "/",
-  "type": "images"
+  "path": "/"
 }
 ```
 
@@ -324,7 +325,7 @@ type | _(optional)_ Can be specified to restrict returned contents, for example 
 
 
 
-##GET addfolder
+## GET addfolder
 
 Creates a new directory on the server within the given path.
 
@@ -372,7 +373,7 @@ name | Name of a new folder.
 
 
 
-##POST upload 
+## POST upload 
 
 Uploads a new file to the given folder.
 
@@ -384,7 +385,7 @@ mode | Contains "upload" value.
 path | Folder relative path to upload a new file.
 
 Upload form in the RichFilemanager passes an uploaded file.
-The name of the form element is defined by `upload`.`paramName` option in [[Configuration options]] ("files[]" by default).
+The name of the form element is "files[]".
 The following example assumes that user uploads file named "logo.png"
 
 **Endpoint** example:
@@ -426,7 +427,7 @@ The following example assumes that user uploads file named "logo.png"
 
 
 
-##GET rename
+## GET rename
 
 Renames an existed file or folder.
     
@@ -478,7 +479,7 @@ new | New name for the file/folder after the renaming.
 
 
 
-##GET move 
+## GET move 
 
 Moves file or folder to specified directory.
     
@@ -570,7 +571,7 @@ new | Relative path of the target folder to move.
 
 
 
-##GET copy 
+## GET copy 
 
 Copies file or folder to specified directory.
     
@@ -626,58 +627,8 @@ target | Relative path of the target folder to copy.
 
 
 
-##POST replace 
 
-Overwrites a specific file with a new uploaded one.
-The new file should have the same extension the original has.
-
-**Method** - POST
-
-Parameter | Description
------------- | -------------
-mode | Contains "replace" value.
-path | Relative path of the source file to replace.
-
-**Endpoint** example:
-
-    POST [path to connector]
-
-**Request** example:
-
-```json
-{
-  "mode": "replace",
-  "path": "/file_to_replace.txt"
-}
-```
-
-**Response** example (replaced file):
-
-```json
-{
-    "data": {
-        "id": "/file_to_replace.txt",
-        "type": "file",
-        "attributes": {
-            "name": "file_to_replace.txt",
-            "extension": "txt",
-            "path": "/rfm/userfiles/file_to_replace.txt",
-            "readable": 1,
-            "writable": 1,
-            "created": "23 Oct 2016 21:27",
-            "modified": "23 Oct 2016 21:27",
-            "timestamp": 1477250830,
-            "height": 0,
-            "width": 0,
-            "size": "34363"
-        }
-    }
-}
-```
-
-
-
-##GET editfile
+## GET editfile
 
 Edit a specific file contents online (extensions are specified in configuration file).
 
@@ -731,7 +682,7 @@ path | Relative path to the editable file.
 
 
 
-##POST savefile
+## POST savefile
 
 Overwrites the content of the specific file to the "content" request parameter value.
 
@@ -783,7 +734,7 @@ content | Text string initially obtained by [editfile](#get-editfile) method and
 
 
 
-##GET delete 
+## GET delete 
 
 Deletes an existed file or folder.
 
@@ -833,7 +784,7 @@ path | Relative path to the file or folder to delete.
 
 
 
-##GET download 
+## GET download 
 
 Downloads requested file or folder.
 
@@ -892,7 +843,7 @@ path | Relative path to the file or folder.
 
 
 
-##GET getimage
+## GET getimage
 
 Outputs the content of image file to browser.
 
@@ -922,7 +873,7 @@ thumbnail | _(optional)_ If specified then server should return contents of imag
 
 
 
-##GET readfile 
+## GET readfile 
 
 Outputs the content of requested file to browser.
 Intended to read file requested via connector path (not absolute path), for files located outside [document root folder](https://ru.godaddy.com/help/what-is-my-websites-root-directory-9123) or hosted on remote server.
@@ -951,7 +902,7 @@ path | Relative path to the file.
 
 
 
-##GET summarize
+## GET summarize
 
 Display user storage folder summarize info.
 

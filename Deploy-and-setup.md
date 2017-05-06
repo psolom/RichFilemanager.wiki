@@ -10,6 +10,22 @@ https://github.com/servocoder/RichFilemanager/archive/master.zip
 
 You can place the RichFilemanager anywhere within your web serving root directory.
 
+**Important note**: You have to install server-side connector of your favorite language additionally, see below.
+
+
+
+## Server-side connector installation
+
+Before v2.4.0 RichFilemanager was configured to provide PHP connector deployed out of the box.
+ 
+Since v2.4.0 PHP connector was moved to [separate repository](https://github.com/servocoder/RichFilemanager-PHP) and have to be installed via composer.
+
+Checkout installation and setup guides for server-side connectors which are going to be installed as additional packages:
+ 
+* [[PHP connector]]
+* [[Java Spring MVC connector]]
+
+
 
 ## Configuration
 
@@ -19,19 +35,19 @@ You can place the RichFilemanager anywhere within your web serving root director
 
 3. Explore and customize [configuration options](https://github.com/servocoder/RichFilemanager/wiki/Configuration-options) in the created configuration and loader files.
 
-4. Having a look on [configuration cases](https://github.com/servocoder/RichFilemanager/wiki/Specify-user-folder%2C-configuration-cases) may also be helpful to you. 
+4. Having a look on FAQ - [[Common issues]]
+
 
 
 ## Security
 
 The RichFilemanager is designed to work without any special configuration but **using it without any configuration is VERY unsafe**.
 
-Please, follow the guidelines of the [[Security concern]] article to make your application more secure.
+Check out the description of connector that you use for details:
+ 
+* [[PHP connector]]
+* [[Java Spring MVC connector]]
 
-
-## Plugins
-
-[[Integration with AWS S3 storage]]
 
 
 ## Integration
