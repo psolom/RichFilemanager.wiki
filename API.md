@@ -489,7 +489,7 @@ new | Relative path of the target folder to move.
 
 **Endpoint** example:
 
-    [path to connector]?mode=move&old=/images/logo.png&new=/images/target/
+    GET [path to connector]?mode=move&old=/images/logo.png&new=/images/target/
 
 **Request** example:
 
@@ -530,7 +530,7 @@ new | Relative path of the target folder to move.
 
 **Endpoint** example:
 
-    [path to connector]?mode=move&old=/images/&new=/shared/
+    GET [path to connector]?mode=move&old=/images/&new=/shared/
 
 **Request** example:
 
@@ -580,7 +580,7 @@ target | Relative path of the target folder to copy.
 
 **Endpoint** example:
 
-    [path to connector]?mode=copy&source=/images/logo.png&target=/images/target/
+    GET [path to connector]?mode=copy&source=/images/logo.png&target=/images/target/
 
 **Request** example:
 
@@ -602,7 +602,7 @@ target | Relative path of the target folder to copy.
 
 **Endpoint** example:
 
-    [path to connector]?mode=copy&old=/images/&new=/shared/
+    GET [path to connector]?mode=copy&old=/images/&new=/shared/
 
 **Request** example:
 
@@ -939,5 +939,74 @@ attributes.sizeLimit | integer | User storage folder size limit (in Bytes).
             "sizeLimit": 2000000000
         }
     }
+}
+```
+
+
+
+## POST extract
+
+Extract files and folders from zip archive.
+
+Note that only the **first-level** of extracted files and folders are returned in the response.
+All nested files and folders should be omitted for correct displaying at the client-side.  
+    
+**Method** - POST
+
+Parameter | Description
+------------ | -------------
+mode | Contains "extract" value.
+source | Relative path of the source archive file.
+target | Relative path to the target folder to extract into.
+
+**Endpoint** example:
+
+    POST [path to connector]
+
+**Request** example:
+
+```json
+{
+  "mode": "extract",
+  "source": "/archive.zip",
+  "target": "/extracted/"
+}
+```
+
+**Response** example:
+
+```json
+{
+    "data": [
+        {
+            "id": "/extracted/empty/",
+            "type": "folder",
+            "attributes": {
+                "name": "empty",
+                "path": "/rfm/userfiles/extracted/empty/",
+                "readable": 1,
+                "writable": 1,
+                "created": "",
+                "modified": "20 Aug 2016 19:21",
+                "timestamp": 1494151071
+            }
+        },
+        {
+            "id": "/extracted/audio.mp3",
+            "type": "file",
+            "attributes": {
+                "name": "audio.mp3",
+                "path": "/rfm/userfiles/extracted/audio.mp3",
+                "readable": 1,
+                "writable": 1,
+                "created": "",
+                "modified": "07 May 2017 11:57",
+                "timestamp": 1494151071,
+                "height": 0,
+                "width": 0,
+                "size": "9385587"
+            }
+        }
+    ]
 }
 ```
