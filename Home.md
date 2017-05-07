@@ -24,7 +24,6 @@
 * [[How to use the Filemanager from a simple textfield]]
 * [[How to change files and folders order in list]]
 * [[How to only display the main window]]
-* [[Set up upload restriction on file type]]
 * [[How to use the Filemanager with tinyMCE 3 or 4]]
 
 ## FAQ
