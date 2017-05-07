@@ -88,7 +88,6 @@ id | string | File/folder path relative to the user storage folder, which is "us
 type | string | Type of the object to return. There are three types at the moment: ("file", "folder", "summary").
 attributes | object | Represents list of attributes specific to the particular response object "type".
 attributes.name | string | Object's name without path.
-attributes.extension | string | Object's extension (file specific).
 attributes.path | string | Object's path relative to the [document root folder](https://godaddy.com/help/what-is-my-websites-root-directory-9123). Used for building absolute path to preview images and media files. Note that connector path will be used instead of absolute path if "path" is empty.
 attributes.readable | integer | Indicates if object has read permissions. If not, set to 0. Else set to 1.
 attributes.writable | integer | Indicates if object has write permissions. If not, set to 0. Else set to 1.
@@ -172,18 +171,18 @@ attributes.config | object | Configuration options to affect the client-side.
         "type": "initiate",
         "attributes": {
             "config": {
-                "options": {
-                    "capabilities": ["upload", "copy", "move"],
-                    "allowFolderDownload": true
-                },
                 "security": {
-                    "allowNoExtension": true,
-                    "editRestrictions": ["txt", "csv"]
-                },
-                "upload": {
-                    "fileSizeLimit": 10000000,
-                    "policy": "DISALLOW_ALL",
-                    "restrictions": ["jpg", "jpeg", "gif", "png", "svg"]
+                    "readOnly": true,
+                    "extensions": {
+                        "policy": "ALLOW_LIST",
+                        "capabilities": [
+                          "jpg",
+                          "jpe",
+                          "jpeg",
+                          "gif",
+                          "png"
+                        ]
+                    }
                 }
             }
         }
@@ -226,7 +225,6 @@ path | File relative path to retrieve data object for it.
         "type": "file",
         "attributes": {
             "name": "logo.png",
-            "extension": "png",
             "path": "/rfm/userfiles/images/logo.png",
             "readable": 1,
             "writable": 1,
@@ -277,7 +275,6 @@ path | Folder relative path to read its contents.
             "type": "file",
             "attributes": {
                 "name": "logo.png",
-                "extension": "png",
                 "path": "/rfm/userfiles/logo.png",
                 "readable": 1,
                 "writable": 1,
@@ -294,7 +291,6 @@ path | Folder relative path to read its contents.
             "type": "file",
             "attributes": {
                 "name": "audio.mp3",
-                "extension": "mp3",
                 "path": "/rfm/userfiles/audio.mp3",
                 "readable": 0,
                 "writable": 0,
@@ -410,7 +406,6 @@ The following example assumes that user uploads file named "logo.png"
         "type": "file",
         "attributes": {
             "name": "logo.png",
-            "extension": "png",
             "path": "/rfm/userfiles/images/logo.png",
             "readable": 1,
             "writable": 1,
@@ -462,7 +457,6 @@ new | New name for the file/folder after the renaming.
         "type": "file",
         "attributes": {
             "name": "icon.png",
-            "extension": "png",
             "path": "/rfm/userfiles/images/icon.png",
             "readable": 1,
             "writable": 1,
@@ -516,7 +510,6 @@ new | Relative path of the target folder to move.
         "type": "file",
         "attributes": {
             "name": "logo.png",
-            "extension": "png",
             "path": "/rfm/userfiles/images/target/logo.png",
             "readable": 1,
             "writable": 1,
@@ -664,7 +657,6 @@ path | Relative path to the editable file.
         "type": "file",
         "attributes": {
             "name": "/editable.txt",
-            "extension": "txt",
             "path": "/rfm/userfiles/editable.txt",
             "readable": 1,
             "writable": 1,
@@ -717,7 +709,6 @@ content | Text string initially obtained by [editfile](#get-editfile) method and
         "type": "file",
         "attributes": {
             "name": "/editable.txt",
-            "extension": "txt",
             "path": "/rfm/userfiles/editable.txt",
             "readable": 1,
             "writable": 1,
@@ -767,7 +758,6 @@ path | Relative path to the file or folder to delete.
         "type": "file",
         "attributes": {
             "name": "logo.png",
-            "extension": "png",
             "path": "/rfm/userfiles/images/logo.png",
             "readable": 1,
             "writable": 1,
@@ -824,7 +814,6 @@ path | Relative path to the file or folder.
         "type": "file",
         "attributes": {
             "name": "audio.mp3",
-            "extension": "mp3",
             "path": "/rfm/userfiles/media/audio.mp3",
             "readable": 1,
             "writable": 1,
