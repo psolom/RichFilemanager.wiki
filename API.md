@@ -10,18 +10,16 @@ The entry point is a script at the following location which can respond to HTTP 
 
 	[path to FileManager]/connectors/[language extension]/filemanager.[language extension]
 
-RichFilemanager currently includes entry scripts for PHP, MVC, JSP, lasso, ASP, ASHX, PL and CFM connectors in the following locations:
+RichFilemanager currently includes entry scripts for PHP, MVC, JSP, ASP, ASHX and Node.js connectors in the following locations:
 
 	PHP: .../connectors/php/filemanager.php
 	JSP: .../connectors/jsp/filemanager.jsp
-	lasso: .../connectors/lasso/filemanager.lasso
-	ASP: .../connectors/asp/filemanager.asp
-	ASHX: .../connectors/ashx/filemanager.asp
-	PL: .../connectors/pl/filemanager.pl
-	CFM: .../connectors/cfm/filemanager.cfm
+	ASHX: .../connectors/ashx/filemanager.ashx
 	Node.js: .../connectors/nodejs/filemanager.js
-	ASP.NET MVC Framework: .../connectors/mvc/FilemanagerController.cs
+	ASP.NET MVC: .../connectors/asp/FileManagerController.cs
 	Java: .../connectors/java/src/main/java/com/fabriceci/fmc/impl/LocalFileManager.java
+	
+Python 3 Flask connector has no entry script, see [details](https://github.com/servocoder/RichFilemanager/issues/164#issuecomment-303532091).
 
 As long as a script exists at this location to respond to requests, you may split up the code (external libraries, configuration files, etc.) however you see fit.
 
@@ -175,14 +173,18 @@ attributes.config | object | Configuration options to affect the client-side.
                     "readOnly": true,
                     "extensions": {
                         "policy": "ALLOW_LIST",
-                        "capabilities": [
-                          "jpg",
-                          "jpe",
-                          "jpeg",
-                          "gif",
-                          "png"
+                        "ignoreCase": true,
+                        "restrictions": [
+                            "jpg",
+                            "jpe",
+                            "jpeg",
+                            "gif",
+                            "png"
                         ]
                     }
+                },
+                "upload": {
+                    "fileSizeLimit": 16000000
                 }
             }
         }

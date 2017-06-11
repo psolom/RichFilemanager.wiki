@@ -14,9 +14,14 @@ See also: [[Passing parameters to the FM]]
 ## Permissions on folder
 
 **_IMPORTANT_**: `exclusiveFolder` parameter restricts the view, but it can be changed easily by user just by changing parameter value in URL.
-In other words this method is not safe to prevent users for browsing the default root folder. This is not a permission mechanism. It just applies on displaying files.
+In other words this method is not safe to prevent users for browsing the default root folder. This is not a permission mechanism.
+It just applies on displaying files.
 
-Please, do use the connector technique on [how to setup dynamic user folder](https://github.com/servocoder/RichFilemanager/wiki/Specify-user-folder%2C-configuration-cases) to prevent users to access unwanted/forbidden folders.
+If you interested more secure solution you have to use server-side restriction, that is completely connector-specific.
+Check out solutions for some connectors:
+
+- [PHP connector](https://github.com/servocoder/RichFilemanager-PHP#specify-user-storage-folder)
+- [Java connector](https://github.com/servocoder/RichFilemanager/wiki/Java-Spring-MVC-connector#configuration) 
 
 
 ## Combined usage

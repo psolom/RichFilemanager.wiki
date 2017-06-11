@@ -13,14 +13,15 @@ For connectors which are designed as standalone packages and located at separate
 ReadMe.md file or wiki section to get detailed information about configuration file(s) location and extensive description:
 
 * [PHP connector repository](https://github.com/servocoder/RichFilemanager-PHP)
+* [Python 3 Flask connector repository](https://github.com/jsooter/RichFilemanager-Python3Flask)
     
 For connectors which are part of RichFilemanager package:
 
-    PHP: [.../connectors/php/config.php](https://github.com/servocoder/RichFilemanager/blob/master/connectors/php/config.php)
     JSP: [.../connectors/jsp/config.properties](https://github.com/servocoder/RichFilemanager/blob/master/connectors/jsp/config.properties)
-    CFM: [.../connectors/cfm/filemanager.config.cfm](https://github.com/servocoder/RichFilemanager/blob/master/connectors/cfm/filemanager.config.cfm)
-    ASP.NET MVC Framework: [.../connectors/asp/filemanager.config.asp](https://github.com/servocoder/RichFilemanager/blob/master/connectors/asp/filemanager.config.asp)
     Java: [.../connectors/java/src/main/resources/filemanager.config.default.properties](https://github.com/servocoder/RichFilemanager/blob/master/connectors/java/src/main/resources/filemanager.config.default.properties)
+    
+Note that not all connectors provide configuration file.
+If you haven't find a link to configuration file for your connector that means configuration options are hardcoded in the connector's code.
     
 
 # Client-side configuration
@@ -91,8 +92,6 @@ All options defined in the [default configuration file](https://github.com/servo
 
 `browseOnly` - Default value _false_. Allow users to browse only. Prevent upload/dowload and others interactions.
 
-`clipboard` - Default value _true_. Enable clipboard feature. Displayed at the header and inside context menu. Visibility is based on "copy" and "move" `capabilities`. 
-
 `searchBox` - Default value _true_. Display search box on the bottom (left) to let user filter results on special files.
 
 `fileSorting` - Default value _"NAME_ASC"_. Sorting files criteria. See [specific page](https://github.com/servocoder/RichFilemanager/wiki/How-to-change-files-and-folders-order-in-list) for available values.
@@ -145,7 +144,7 @@ All options defined in the [default configuration file](https://github.com/servo
 
 ## The _api_ section
 
-`lang` - Default value _"php"_. Set this to the server side language you wish to use. Available values: php, jsp, lasso, asp, cfm, ashx, asp, pl.
+`lang` - Default value _"php"_. Set this to the server side language you wish to use. Available values: php, jsp, ashx, asp.
 
 `connectorUrl` - Default value _false_. Url to server-side connector script. By default the application will determine it based on `lang` option. For PHP language it would be: _"{FM_base_url}/connectors/php/filemanager.php"_. Can be overwritten with an absolute url.
 
@@ -176,6 +175,14 @@ NOTE: The whole section is [implicit](#implicit-configuration-options). All opti
 `chunkSize` - Default value _false_. To upload large files in smaller chunks, set this option to a preferred chunk size (in Bytes). If set to _false_, files will be uploaded as a whole. See [details](https://github.com/blueimp/jQuery-File-Upload/wiki/Options#maxchunksize).
 
 `fileSizeLimit` - ([IMPLICIT](#implicit-configuration-options)) The maximum allowed file size (in Bytes). See [details](https://github.com/blueimp/jQuery-File-Upload/wiki/Options#maxfilesize).
+
+
+
+## The _clipboard_ section
+
+`enabled` - Default value _true_. Enable clipboard feature. Displayed at the header and inside context menu. Visibility is based on "copy" and "move" `capabilities`.
+
+`encodeCopyUrl` - Default value _true_. Affect the "copy URL to clipboard" feature. Encode copied URL so it's safe to open in browser. Set to `false` if you want to copy URL as is.   
 
 
 

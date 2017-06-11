@@ -11,6 +11,7 @@
 
 * [[PHP connector]]
 * [[Java Spring MVC connector]]
+* [[Python 3 Flask connector]]
 
 ## HowTo
 

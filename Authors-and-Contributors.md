@@ -3,16 +3,10 @@
 * [Simon Georget](https://github.com/simogeo) (maintainer)
 * [Fabrice](https://github.com/fabriceci) (Java Spring MVC connector maintainer)
 * [Richeflits](https://github.com/richeflits) (ASHX connector maintainer)
-* Jason Huck (started the project - Lasso)
-* Riaan Los (PHP connector first release)
+* [Josh](https://github.com/jsooter) (Python 3 Flask connector maintainer)
+* [Sinan](https://github.com/sinanbozkus) (ASP connector maintainer)
 * [Fro99666](https://github.com/Fro99666) for ViewerJS integration
-* Dick Toussaint (JSP connector maintainer)
-* James Gibson (Coldfusion connector maintainer)
-* Claude Paroz (maintainer)
-* Matheus Fraguas (ASP connector)
-* Stefano Gualdi (jQuery 1.5 core update)
 * [Zapik](https://github.com/zapik) (move method first implementation - PHP connector)
-* [Hammond13](https://github.com/hammond13) (MVC connector maintainer)
 * [Zsombor Franczia](https://github.com/frzsombor) Great thoughts & improvements
 
 
