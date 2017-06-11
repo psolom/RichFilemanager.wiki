@@ -1,6 +1,5 @@
 RichFilemanager was designed to make possible a flexible integration with any of server-side programming language via [connectors](https://github.com/servocoder/RichFilemanager/tree/master/connectors).
-Each connector should implement methods of this API, described below. You can find some connectors already implemented,
-but since many changes have been done recently, **PHP, Java & ASHX connectors** are the only actual connectors currently.
+Each connector should implement methods of this API, described below. The actual connectors are: **PHP, Java, ASHX, ASP & Python 3 Flask**.
 All API methods implement JSON API standards, follow http://jsonapi.org/ for details.
 
 
