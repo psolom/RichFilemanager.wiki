@@ -148,7 +148,22 @@ All options defined in the [default configuration file](https://github.com/servo
 
 `connectorUrl` - Default value _false_. Url to server-side connector script. By default the application will determine it based on `lang` option. For PHP language it would be: _"{FM_base_url}/connectors/php/filemanager.php"_. Can be overwritten with an absolute url.
 
-`requestParams` - Default value _[]_. Parameters which will be passed with each request to the connector.
+`requestParams` - Default value _{}_. Parameters which will be passed with each request to the connector. Parameters specified in "GET" object will affect only GET requests. The same is true for "POST". "MIXED" parameters will affect both request types: GET & POST.
+
+```json
+{
+    "GET": {
+        "name": "value"
+    },
+    "POST": {
+        "name1": "value1",
+        "name2": "value2"
+    },
+    "MIXED": {
+        "name": "value"
+    }
+}
+```
 
 
 
