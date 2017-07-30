@@ -54,7 +54,7 @@ Example of **FILE** resource data object:
         "timestamp": 1471713699,
         "height": 1024,
         "width": 768,
-        "size": "162314"
+        "size": 162314
     }
 }
 ```
@@ -93,7 +93,7 @@ attributes.modified | string | Object's modification date, if available. Else em
 attributes.timestamp | integer | Object's modification timestamp, if available. Else empty string.
 attributes.height | integer | If an image, the height in pixels. Else 0.
 attributes.width | integer | If an image, the width in pixels. Else 0.
-attributes.size | string | Object's size in bytes.
+attributes.size | integer | Object's size in bytes.
 attributes.capabilities | array | (optional) List of allowed actions for the particular object. See `capabilities` option in [[Configuration options]] for details.
 
 **_Important_**: The `id` and `attributes.path` parameters of **FOLDER** object should end with trailing slash.
@@ -234,7 +234,7 @@ path | File relative path to retrieve data object for it.
             "timestamp": 1471713699,
             "height": 128,
             "width": 128,
-            "size": "15664"
+            "size": 15664
         }
     }
 }
@@ -284,7 +284,7 @@ path | Folder relative path to read its contents.
                 "timestamp": 1471713699,
                 "height": 128,
                 "width": 128,
-                "size": "15664"
+                "size": 15664
             }
         },
         {
@@ -300,7 +300,7 @@ path | Folder relative path to read its contents.
                 "timestamp": 1462441126,
                 "height": 0,
                 "width": 0,
-                "size": "4387104"
+                "size": 4387104
             }
         },
         {
@@ -415,7 +415,7 @@ The following example assumes that user uploads file named "logo.png"
             "timestamp": 1477235998,
             "height": 128,
             "width": 128,
-            "size": "15664"
+            "size": 15664
         }
     }
 }
@@ -466,7 +466,7 @@ new | New name for the file/folder after the renaming.
             "timestamp": 1477235998,
             "height": 128,
             "width": 128,
-            "size": "15664"
+            "size": 15664
         }
     }
 }
@@ -519,7 +519,7 @@ new | Relative path of the target folder to move.
             "timestamp": 1456740663,
             "height": 128,
             "width": 128,
-            "size": "15664"
+            "size": 15664
         }
     }
 }
@@ -666,7 +666,7 @@ path | Relative path to the editable file.
             "timestamp": 1477252324,
             "height": 0,
             "width": 0,
-            "size": "56",
+            "size": 56,
             "content": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
         }
     }
@@ -718,7 +718,7 @@ content | Text string initially obtained by [editfile](#get-editfile) method and
             "timestamp": 1477253443,
             "height": 0,
             "width": 0,
-            "size": "64"
+            "size": 64
         }
     }
 }
@@ -767,7 +767,7 @@ path | Relative path to the file or folder to delete.
             "timestamp": 1456740663,
             "height": 128,
             "width": 128,
-            "size": "15664"
+            "size": 15664
         }
     }
 }
@@ -823,7 +823,7 @@ path | Relative path to the file or folder.
             "timestamp": 1462439783,
             "height": 0,
             "width": 0,
-            "size": "9385587"
+            "size": 9385587
         }
     }
 }
@@ -1005,7 +1005,7 @@ target | Relative path to the target folder to extract into.
                 "timestamp": 1494151071,
                 "height": 0,
                 "width": 0,
-                "size": "9385587"
+                "size": 9385587
             }
         }
     ]
