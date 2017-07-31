@@ -45,7 +45,6 @@ Example of **FILE** resource data object:
     "type": "file",
     "attributes": {
         "name": "logo.png",
-        "extension": "png",
         "path": "/rfm/userfiles/images/logo.png",
         "readable": 1,
         "writable": 1,
