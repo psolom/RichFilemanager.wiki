@@ -82,10 +82,6 @@ All options defined in the [default configuration file](https://github.com/servo
 
 `defaultViewMode` - Default value _"grid"_. Set default view mode: "grid" or "list"
 
-`localizeGUI` - Default value _true_. Append localized text in GUI. Set to `false` if you want to set values manually into the HTML file.
-
-`showFullPath` - Default value _false_. Display full path or not.
-
 `showTitleAttr` - Default value _false_. Display title attributes on mouse hover (main panel only).
 
 `showConfirmation` - Default value _true_. Do show a confirmation message after running actions.
