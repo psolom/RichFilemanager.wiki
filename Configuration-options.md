@@ -41,7 +41,7 @@ Some configuration options and callbacks should be passed as plugin parameters i
 
 `callbacks`.`afterSelectItem` - Callback function. Provides an ability to perform actions after URL was passed to WYSIWYG editor.
 
-_Example:_
+**Example:**
 
 ```javascript
 $(function() {
