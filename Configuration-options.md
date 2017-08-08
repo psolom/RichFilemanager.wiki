@@ -26,8 +26,23 @@ If you haven't find a link to configuration file for your connector that means c
 
 # Client-side configuration
 
-RichFilemanager is a jQuery plugin.
-Some configuration options and callbacks should be passed as plugin parameters in the [index file](https://github.com/servocoder/RichFilemanager/blob/master/index.html).
+RichFilemanager is a jQuery plugin, which means it accepts some options on plugin initialization step.
+The rest and the most of configuration options are defined in a separate JSON file.
+
+You can see 2 files in the [config folder](https://github.com/servocoder/RichFilemanager/tree/master/config).
+Both should be copied and renamed as the following:
+
+1. `filemanager.config.default.json` -> `filemanager.config.json`
+
+Main configuration file. All scalar configuration options should be defined here.
+[Reference](https://github.com/servocoder/RichFilemanager/wiki/Configuration-options#configuration-file).
+
+2. `filemanager.init.js.example` -> `filemanager.init.js`
+
+Contains options for the plugin initialization step.
+Callback functions are also here because JSON file format doesn't support a complex structures, like functions.
+[Reference](https://github.com/servocoder/RichFilemanager/wiki/Configuration-options#plugin-parameters).
+
 
 ## Plugin parameters
 
