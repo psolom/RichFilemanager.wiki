@@ -27,7 +27,21 @@ If you haven't find a link to configuration file for your connector that means c
 # Client-side configuration
 
 RichFilemanager is a jQuery plugin.
-Some configuration options and callbacks should be passed as plugin parameters in the [index file](https://github.com/servocoder/RichFilemanager/blob/master/index.html). See example:
+Some configuration options and callbacks should be passed as plugin parameters in the [index file](https://github.com/servocoder/RichFilemanager/blob/master/index.html).
+
+## Plugin parameters
+
+`baseUrl` - Default value _"."_. Base URL (relative or absolute) to access the RichFilemanager package folder. You may have to change default value if you use server-side framework which performs "publishing" of the package folder from secured location to some "dynamic" folder.
+
+`callbacks`.`beforeCreateImageUrl` - Callback function. Provides an ability to modify URL of each image file previewed in the application.
+
+`callbacks`.`beforeCreatePreviewUrl` - Callback function. Provides an ability to modify URL of each non-image file previewed in the application. It also will be called together with `beforeSelectItem` callback.
+
+`callbacks`.`beforeSelectItem` - Callback function. Provides an ability to modify URL of file upon selecting it for WYSIWYG editor.
+
+`callbacks`.`afterSelectItem` - Callback function. Provides an ability to perform actions after URL was passed to WYSIWYG editor.
+
+_Example:_
 
 ```javascript
 $(function() {
@@ -54,18 +68,6 @@ $(function() {
     });
 });
 ```
-
-## Plugin parameters
-
-`baseUrl` - Default value _"."_. Base URL (relative or absolute) to access the RichFilemanager package folder. You may have to change default value if you use server-side framework which performs "publishing" of the package folder from secured location to some "dynamic" folder.
-
-`callbacks`.`beforeCreateImageUrl` - Callback function. Provides an ability to modify URL of each image file previewed in the application.
-
-`callbacks`.`beforeCreatePreviewUrl` - Callback function. Provides an ability to modify URL of each non-image file previewed in the application. It also will be called together with `beforeSelectItem` callback.
-
-`callbacks`.`beforeSelectItem` - Callback function. Provides an ability to modify URL of file upon selecting it for WYSIWYG editor.
-
-`callbacks`.`afterSelectItem` - Callback function. Provides an ability to perform actions after URL was passed to WYSIWYG editor.
 
 
 ## CONFIGURATION FILE
