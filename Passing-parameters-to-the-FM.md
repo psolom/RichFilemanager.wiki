@@ -16,11 +16,15 @@ You can specify the language by using `langCode`.
 http://fm.devale.pro/index.html?langCode=zh-cn
 
 
-## Restrict the view to images
+## Restrict the output with filters
 
-You can show only images by passing `type=images` into the URL with.
+You can show only some type of files by passing the type into the URL with `filter` parameter.
 
-http://fm.devale.pro/index.html?type=images
+Available filters are listed in the `filter` section of your _"filemanager.config.json"_ file.
+
+Feel free to customize the filters list and create your own filters in the configuration files.
+
+http://fm.devale.pro/index.html?filter=image
 
 
 ## Opening a given folder

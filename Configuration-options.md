@@ -93,11 +93,7 @@ All options defined in the [default configuration file](https://github.com/servo
 
 ## The _options_ section
 
-`culture` - Default value _"en"_. Set culture to display localized messages. Available languages are listed in [languages folder](https://github.com/servocoder/RichFilemanager/tree/master/languages).
-
-`theme` - Default value _"flat-dark"_. 4 themes are available in the package: `default`, `flat-dark`, `flat-turquoise` and `flat-oil`. You can create your own theme, simply by [following instructions](https://github.com/servocoder/RichFilemanager/wiki/Create-your-own-theme).
-
-`defaultViewMode` - Default value _"grid"_. Set default view mode: "grid" or "list"
+`theme` - Default value _"flat-dark"_. 2 themes are available in the package: `default` and `flat-dark`. You can create your own theme, simply by [following instructions](https://github.com/servocoder/RichFilemanager/wiki/Create-your-own-theme).
 
 `showTitleAttr` - Default value _false_. Display title attributes on mouse hover (main panel only).
 
@@ -123,6 +119,14 @@ All options defined in the [default configuration file](https://github.com/servo
 
 
 
+## The _language_ section
+
+`default` - Default value _"en"_. Language code to display localized messages. Available languages are listed in [languages folder](https://github.com/servocoder/RichFilemanager/tree/master/languages).
+
+`available` - Array of language codes to display in the language switcher. Listed values should correspond names of JSON translation files in the languages folder.
+
+
+
 ## The _filetree_ section
 
 `enabled` - Default value _true_. Enable filetree (left-sided) panel.
@@ -142,6 +146,8 @@ All options defined in the [default configuration file](https://github.com/servo
 
 
 ## The _manager_ section
+
+`defaultViewMode` - Default value _"grid"_. Set default view mode: "grid" or "list"
 
 `dblClickOpen` - Default value _false_. Takes double mouse click event to open files and folders. By default single click is used. 
 

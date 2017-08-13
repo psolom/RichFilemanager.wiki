@@ -17,7 +17,7 @@ Few changes are required for TinyMCE 4, please see the code below :
 		    var cmsURL = 'index.html?&field_name='+field_name+'&langCode='+tinymce.settings.language;
 		    
 		    if(type == 'image') {		    
-		    	cmsURL = cmsURL + "&type=images";
+		    	cmsURL = cmsURL + "&filter=image";
 		    }
 		
 		    tinyMCE.activeEditor.windowManager.open({

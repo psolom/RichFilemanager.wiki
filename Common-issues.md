@@ -11,7 +11,7 @@ If you use PHP connector don't forget to update package via composer:
 ## I get "Language file not found" error
 
 By default, the RichFilemanager is set to use English language file.
-Language can be set by user, setting the `options`.`culture` option value into your copy of the [JSON configuration file](https://github.com/servocoder/RichFilemanager/blob/master/config/filemanager.config.default.json).
+Language can be set by user, setting the `language`.`default` option value into your copy of the [JSON configuration file](https://github.com/servocoder/RichFilemanager/blob/master/config/filemanager.config.default.json).
 
 Opening the RichFilemanager from CKeditor will pass the *langCode* variable to the application through URL. *langCode* overwrite all other settings. 
 
