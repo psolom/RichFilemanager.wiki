@@ -24,6 +24,7 @@ Checkout installation and setup guides for server-side connectors which are goin
  
 * [[PHP connector]]
 * [[Java Spring MVC connector]]
+* [[Python 3 Flask connector]]
 
 
 
