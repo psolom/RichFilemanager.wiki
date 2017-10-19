@@ -8,7 +8,7 @@ If your would like to get the latest RFM version you will have to copy a codebas
 
 Python 3 Flask connectors created by maintainers:
 
-* [RichFilemanager-Python3Flask](https://github.com/jsooter/RichFilemanager-Python3Flask) @jsooter
+* [RichFilemanager-Python3Flask](https://github.com/jsooter/RichFilemanager-Python3Flask)
 * [FlaskFilemanager](https://github.com/stevelittlefish/flaskfilemanager)
 
 Follow repository you prefer to find a comprehensive installation and configuration guides.
