@@ -56,6 +56,10 @@ Callback functions are also here because JSON file format doesn't support a comp
 
 `callbacks`.`afterSelectItem` - Callback function. Provides an ability to perform actions after URL was passed to WYSIWYG editor.
 
+`callbacks`.`beforeSetRequestParams` - Callback function. Provides an ability to modify request parameters before they have been sent to server. Expects object with request parameters to return.
+
+`callbacks`.`beforeSendRequest` - Callback function. Provides an ability to prevent the sending of a request to the server. Expects boolean to return. Return _false_ to prevent a request. 
+
 **Example:**
 
 ```javascript
@@ -78,6 +82,20 @@ $(function() {
                 // https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy
                 $('#target-input', parent.document).val(url);
                 $('#modal', parent.document).find('.close').click();
+            },
+            beforeSetRequestParams: function (requestMethod, requestParams) {
+                // add "jwt" parameter with "your_token" value to all POST requests
+                if (requestMethod === 'POST') {
+                    requestParams.jwt = 'your_token';
+                 }
+                return requestParams;
+            },
+            beforeSendRequest: function (requestMethod, requestParams) {
+                // prevent all POST requests that lack "jwt" request parameter
+                if (requestMethod === 'POST' && requestParams.jwt === undefined) {
+                    return false;
+                }
+                return true;
             }
         }
     });
