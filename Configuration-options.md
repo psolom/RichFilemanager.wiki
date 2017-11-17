@@ -4,6 +4,7 @@ According to this approach you could move connector scripts outside web folder o
 To make it possible you have to setup the [api section](#the-api-section) of the client-side configuration file.
 
 
+
 # Server-side configuration
 
 SERVER-side configuration file is specific for each connector.
@@ -24,6 +25,7 @@ Note that not all connectors provide configuration file.
 If you haven't find a link to configuration file for your connector that means configuration options are hardcoded in the connector's code.
     
 
+
 # Client-side configuration
 
 RichFilemanager is a jQuery plugin, which means it accepts some options on plugin initialization step.
@@ -42,6 +44,15 @@ Main configuration file. All scalar configuration options should be defined here
 Contains options for the plugin initialization step.
 Callback functions are also here because JSON file format doesn't support a complex structures, like functions.
 [Reference](https://github.com/servocoder/RichFilemanager/wiki/Configuration-options#plugin-parameters).
+
+**IMPORTANT NOTE**:
+
+Define [plugin parameters](#plugin-parameters) in your `config/filemanager.init.js` file.
+You can notice that `index.html` file contains the `$('.fm-container').richFilemanager()` line as well,
+but it mostly serves just as fallback option for the case if the init file does not exists (backward compatibility, e.g.).
+
+As long as `config/filemanager.init.js` file exists the initialization in the `index.html` will be ignored.
+
 
 
 ## Plugin parameters
@@ -63,50 +74,50 @@ Callback functions are also here because JSON file format doesn't support a comp
 **Example:**
 
 ```javascript
-$(function() {
-    $('.fm-container').richFilemanager({
-        baseUrl: '.',
-        callbacks: {
-            beforeCreateImageUrl: function (resourceObject, url) {
-                return url += 'modified=ImageUrl';
-            },
-            beforeCreatePreviewUrl: function (resourceObject, url) {
-                return url += '&modified=previewUrl';
-            },
-            beforeSelectItem: function (resourceObject, url) {
-                return url += '&modified=selectItem';
-            },
-            afterSelectItem: function (resourceObject, url) {
-                // example on how to set url into target input and close bootstrap modal window
-                // assumes that filemanager is opened via iframe, which is at the same domain as parent
-                // https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy
-                $('#target-input', parent.document).val(url);
-                $('#modal', parent.document).find('.close').click();
-            },
-            beforeSetRequestParams: function (requestMethod, requestParams) {
-                // add "jwt" parameter with "your_token" value to all POST requests
-                if (requestMethod === 'POST') {
-                    requestParams.jwt = 'your_token';
-                 }
-                return requestParams;
-            },
-            beforeSendRequest: function (requestMethod, requestParams) {
-                // prevent all POST requests that lack "jwt" request parameter
-                if (requestMethod === 'POST' && requestParams.jwt === undefined) {
-                    return false;
-                }
-                return true;
+$('.fm-container').richFilemanager({
+    baseUrl: '.',
+    callbacks: {
+        beforeCreateImageUrl: function (resourceObject, url) {
+            return url += 'modified=ImageUrl';
+        },
+        beforeCreatePreviewUrl: function (resourceObject, url) {
+            return url += '&modified=previewUrl';
+        },
+        beforeSelectItem: function (resourceObject, url) {
+            return url += '&modified=selectItem';
+        },
+        afterSelectItem: function (resourceObject, url) {
+            // example on how to set url into target input and close bootstrap modal window
+            // assumes that filemanager is opened via iframe, which is at the same domain as parent
+            // https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy
+            $('#target-input', parent.document).val(url);
+            $('#modal', parent.document).find('.close').click();
+        },
+        beforeSetRequestParams: function (requestMethod, requestParams) {
+            // add "jwt" parameter with "your_token" value to all POST requests
+            if (requestMethod === 'POST') {
+                requestParams.jwt = 'your_token';
+             }
+            return requestParams;
+        },
+        beforeSendRequest: function (requestMethod, requestParams) {
+            // prevent all POST requests that lack "jwt" request parameter
+            if (requestMethod === 'POST' && requestParams.jwt === undefined) {
+                return false;
             }
+            return true;
         }
-    });
+    }
 });
 ```
+
 
 
 ## CONFIGURATION FILE
 
 Client-side configuration file is a JSON file which is organized in sections.
 All options defined in the [default configuration file](https://github.com/servocoder/RichFilemanager/blob/master/config/filemanager.config.default.json) affect the client-side application solely and detailed below.
+
 
 
 ## The _options_ section
