@@ -49,10 +49,9 @@ Callback functions are also here because JSON file format doesn't support a comp
 
 ## PLUGIN INITIALIZATION FILE
 
-Define RichFilemanager plugin parameters here.
+Define RichFilemanager [plugin parameters](#plugin-parameters) here.
 You can notice that `index.html` file contains the `$('.fm-container').richFilemanager()` line as well,
 but it mostly serves just as fallback option (backward compatibility, e.g.).
-
 As long as `config/filemanager.init.js` file exists the initialization in the `index.html` will be ignored.
 
 
