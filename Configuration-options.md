@@ -45,17 +45,14 @@ Contains options for the plugin initialization step.
 Callback functions are also here because JSON file format doesn't support a complex structures, like functions.
 [Reference](https://github.com/servocoder/RichFilemanager/wiki/Configuration-options#plugin-parameters).
 
-**IMPORTANT NOTE**:
-
-Define [plugin parameters](#plugin-parameters) in your `config/filemanager.init.js` file.
-You can notice that `index.html` file contains the `$('.fm-container').richFilemanager()` line as well,
-but it mostly serves just as fallback option for the case if the init file does not exists (backward compatibility, e.g.).
-
-As long as `config/filemanager.init.js` file exists the initialization in the `index.html` will be ignored.
-
 
 
 ## Plugin parameters
+
+**Define plugin parameters in your `config/filemanager.init.js` file**.
+You can notice that `index.html` file contains the `$('.fm-container').richFilemanager()` line as well,
+but it mostly serves just as fallback option (backward compatibility, e.g.).
+As long as `config/filemanager.init.js` file exists the initialization in the `index.html` will be ignored.
 
 `baseUrl` - Default value _"."_. Base URL (relative or absolute) to access the RichFilemanager package folder. You may have to change default value if you use server-side framework which performs "publishing" of the package folder from secured location to some "dynamic" folder.
 
