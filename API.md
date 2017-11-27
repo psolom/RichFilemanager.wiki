@@ -109,10 +109,35 @@ The following example would be an appropriate response for common server error:
         {
             "id": "server",
             "code": "500",
-            "title": "Server error."
+            "title": "DIRECTORY_ALREADY_EXISTS",
+            "meta": {
+                "arguments": [
+                    "/path/to/directory"
+                ]
+            }
         }
     ]
 }
+```
+
+When fire an error you have to add the following HTTP headers to the response (PHP example):
+
+```php
+    header('Content-Type: application/json');
+    header('HTTP/1.1 500 Internal Server Error');
+```
+
+This will handle all ajax-request-related errors correct.
+However this approach will fail if an error happens while "download" API method runs.
+To handle this case you have to modify the code as the following:
+
+```php
+    $contentType = ($request_param_mode  === 'download')
+        ? 'text/html; charset=UTF-8'
+        : 'application/json';
+        
+    header('Content-Type: ' . $contentType);
+    header('HTTP/1.1 500 Internal Server Error');
 ```
 
 
@@ -192,26 +217,26 @@ attributes.config | object | Configuration options to affect the client-side.
 
 
 
-## GET getfile
+## GET getinfo
 
-Provides data for a single file.
+Provides data for a single file or folder.
 
 **Method** - GET
 
 Parameter | Description
 ------------ | -------------
-mode | Contains "getfile" value.
-path | File relative path to retrieve data object for it.
+mode | Contains "getinfo" value.
+path | File or folder relative path to retrieve data object for it.
 
 **Endpoint** example:
 
-    GET [path to connector]?mode=getfile&path=/images/logo.png
+    GET [path to connector]?mode=getinfo&path=/images/logo.png
 
 **Request** example:
 
 ```json
 {
-  "mode": "getfile",
+  "mode": "getinfo",
   "path": "/images/logo.png"
 }
 ```
@@ -241,7 +266,7 @@ path | File relative path to retrieve data object for it.
 
 
 
-## GET getfolder 
+## GET readfolder 
 
 Provides list of file and folder objects contained in a given directory.
 
@@ -249,18 +274,18 @@ Provides list of file and folder objects contained in a given directory.
 
 Parameter | Description
 ------------ | -------------
-mode | Contains "getfolder" value.
+mode | Contains "readfolder" value.
 path | Folder relative path to read its contents.
 
 **Endpoint** example:
 
-    GET [path to connector]?mode=getfolder&path=/
+    GET [path to connector]?mode=readfolder&path=/
 
 **Request** example:
 
 ```json
 {
-  "mode": "getfolder",
+  "mode": "readfolder",
   "path": "/"
 }
 ```
@@ -620,60 +645,6 @@ target | Relative path of the target folder to copy.
 
 
 
-
-## GET editfile
-
-Edit a specific file contents online (extensions are specified in configuration file).
-
-Note the "**content**" attribute in the response, which contains requested file contents.
-All special characters in the file contents should be converted to HTML entities.
-
-**Method** - GET
-
-Parameter | Description
------------- | -------------
-mode | Contains "editfile" value.
-path | Relative path to the editable file.
-
-**Endpoint** example:
-
-    GET [path to connector]?mode=editfile&path=/editable.txt
-
-**Request** example:
-
-```json
-{
-  "mode": "editfile",
-  "path": "/editable.txt"
-}
-```
-
-**Response** example (file to edit):
-
-```json
-{
-    "data": {
-        "id": "/editable.txt",
-        "type": "file",
-        "attributes": {
-            "name": "/editable.txt",
-            "path": "/rfm/userfiles/editable.txt",
-            "readable": 1,
-            "writable": 1,
-            "created": "23 Oct 2016 21:37",
-            "modified": "23 Oct 2016 21:52",
-            "timestamp": 1477252324,
-            "height": 0,
-            "width": 0,
-            "size": 56,
-            "content": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-        }
-    }
-}
-```
-
-
-
 ## POST savefile
 
 Overwrites the content of the specific file to the "content" request parameter value.
@@ -684,7 +655,7 @@ Parameter | Description
 ------------ | -------------
 mode | Contains "savefile" value.
 path | Relative path to the editable file to overwrite its contents.
-content | Text string initially obtained by [editfile](#get-editfile) method and then edited via editor.
+content | File content (text string) obtained by [readfile](#get-readfile) method and then edited via editor.
 
 **Endpoint** example:
 
@@ -865,7 +836,9 @@ thumbnail | _(optional)_ If specified then server should return contents of imag
 ## GET readfile 
 
 Outputs the content of requested file to browser.
-Intended to read file requested via connector path (not absolute path), for files located outside [document root folder](https://ru.godaddy.com/help/what-is-my-websites-root-directory-9123) or hosted on remote server.
+Intended to:
+- display file content in preview mode (if file extension is supported by viewers/editors)
+- read file requested via connector path (not absolute path), for files located outside [document root folder](https://ru.godaddy.com/help/what-is-my-websites-root-directory-9123) or hosted on remote server.
 
 **Method** - GET
 
