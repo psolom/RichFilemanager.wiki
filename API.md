@@ -346,6 +346,111 @@ path | Folder relative path to read its contents.
 
 
 
+## GET seekfolder 
+
+Looking for files and folders recursively inside the given path.
+The comparison should be case insensitive and check if file/folder names start with a given search string.
+
+**Method** - GET
+
+Parameter | Description
+------------ | -------------
+mode | Contains "seekfolder" value.
+path | Folder relative path to look for files and folders inside.
+string | Search string.
+
+**Endpoint** example:
+
+    GET [path to connector]?mode=seekfolder&path=/&string=
+
+**Request** example:
+
+```json
+{
+  "mode": "seekfolder",
+  "path": "/",
+  "string": "im"
+}
+```
+
+According to the example the matching results may be as the following:
+- /image.png
+- /IMPROVE.doc
+- /folder/Impact.txt
+- /folder/imprint/
+
+**Response** example:
+
+```json
+{
+    "data": [
+        {
+            "id": "/image.png",
+            "type": "file",
+            "attributes": {
+                "name": "image.png",
+                "path": "/rfm/userfiles/image.png",
+                "readable": 1,
+                "writable": 1,
+                "created": "18 Aug 2016 17:09",
+                "modified": "20 Aug 2016 19:21",
+                "timestamp": 1471713699,
+                "height": 128,
+                "width": 128,
+                "size": 15664
+            }
+        },
+        {
+            "id": "/IMPROVE.doc",
+            "type": "file",
+            "attributes": {
+                "name": "IMPROVE.doc",
+                "path": "/rfm/userfiles/IMPROVE.doc",
+                "readable": 1,
+                "writable": 1,
+                "created": "18 Aug 2016 17:09",
+                "modified": "20 Aug 2016 19:21",
+                "timestamp": 1462441126,
+                "height": 0,
+                "width": 0,
+                "size": 157032
+            }
+        },
+        {
+            "id": "/folder/Impact.txt",
+            "type": "file",
+            "attributes": {
+                "name": "Impact.txt",
+                "path": "/rfm/userfiles/folder/Impact.txt",
+                "readable": 1,
+                "writable": 1,
+                "created": "18 Aug 2016 17:09",
+                "modified": "20 Aug 2016 19:21",
+                "timestamp": 1481320912,
+                "height": 0,
+                "width": 0,
+                "size": 6810
+            }
+        },
+        {
+            "id": "/folder/imprint/",
+            "type": "folder",
+            "attributes": {
+                "name": "imprint",
+                "path": "/rfm/userfiles/folder/imprint/",
+                "readable": 1,
+                "writable": 1,
+                "created": "02 Sep 2016 10:42",
+                "modified": "19 Oct 2016 00:24",
+                "timestamp": 1476829464
+            }
+        }
+    ]
+}
+```
+
+
+
 ## GET addfolder
 
 Creates a new directory on the server within the given path.
