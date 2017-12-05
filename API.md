@@ -527,26 +527,28 @@ The following example assumes that user uploads file named "logo.png"
 }
 ```
 
-**Response** example (uploaded file object):
+**Response** example (list of uploaded file objects):
 
 ```json
 {
-    "data": {
-        "id": "/logo.png",
-        "type": "file",
-        "attributes": {
-            "name": "logo.png",
-            "path": "/rfm/userfiles/images/logo.png",
-            "readable": 1,
-            "writable": 1,
-            "created": "23 Oct 2016 17:19",
-            "modified": "23 Oct 2016 17:19",
-            "timestamp": 1477235998,
-            "height": 128,
-            "width": 128,
-            "size": 15664
+    "data": [
+        {
+            "id": "/logo.png",
+            "type": "file",
+            "attributes": {
+                "name": "logo.png",
+                "path": "/rfm/userfiles/images/logo.png",
+                "readable": 1,
+                "writable": 1,
+                "created": "23 Oct 2016 17:19",
+                "modified": "23 Oct 2016 17:19",
+                "timestamp": 1477235998,
+                "height": 128,
+                "width": 128,
+                "size": 15664
+            }
         }
-    }
+    ]
 }
 ```
 
