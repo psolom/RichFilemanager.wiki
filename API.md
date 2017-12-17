@@ -48,9 +48,8 @@ Example of **FILE** resource data object:
         "path": "/rfm/userfiles/images/logo.png",
         "readable": 1,
         "writable": 1,
-        "created": "18 Aug 2016 17:09",
-        "modified": "20 Aug 2016 19:21",
-        "timestamp": 1471713699,
+        "created": 1471713699,
+        "modified": 1471713699,
         "height": 1024,
         "width": 768,
         "size": 162314
@@ -69,9 +68,8 @@ Example of **FOLDER** resource data object:
         "path": "/rfm/userfiles/images/",
         "readable": 1,
         "writable": 1,
-        "created": "02 Sep 2016 10:42",
-        "modified": "19 Oct 2016 00:24",
-        "timestamp": 1476829464
+        "created": 1476829464,
+        "modified": 1476829464
     }
 }
 ```
@@ -87,9 +85,8 @@ attributes.name | string | Object's name without path.
 attributes.path | string | Object's path relative to the [document root folder](https://godaddy.com/help/what-is-my-websites-root-directory-9123). Used for building absolute path to preview images and media files. Note that connector path will be used instead of absolute path if "path" is empty.
 attributes.readable | integer | Indicates if object has read permissions. If not, set to 0. Else set to 1.
 attributes.writable | integer | Indicates if object has write permissions. If not, set to 0. Else set to 1.
-attributes.created | string | Object's creation date, if available. Else empty string.
-attributes.modified | string | Object's modification date, if available. Else empty string.
-attributes.timestamp | integer | Object's modification timestamp, if available. Else empty string.
+attributes.created | integer | Object's creation timestamp, if available. Else empty string.
+attributes.modified | integer | Object's modification timestamp, if available. Else empty string.
 attributes.height | integer | If an image, the height in pixels. Else 0.
 attributes.width | integer | If an image, the width in pixels. Else 0.
 attributes.size | integer | Object's size in bytes.
@@ -253,9 +250,8 @@ path | File or folder relative path to retrieve data object for it.
             "path": "/rfm/userfiles/images/logo.png",
             "readable": 1,
             "writable": 1,
-            "created": "18 Aug 2016 17:09",
-            "modified": "20 Aug 2016 19:21",
-            "timestamp": 1471713699,
+            "created": 1471713699,
+            "modified": 1471713699,
             "height": 128,
             "width": 128,
             "size": 15664
@@ -303,9 +299,8 @@ path | Folder relative path to read its contents.
                 "path": "/rfm/userfiles/logo.png",
                 "readable": 1,
                 "writable": 1,
-                "created": "18 Aug 2016 17:09",
-                "modified": "20 Aug 2016 19:21",
-                "timestamp": 1471713699,
+                "created": 1471713699,
+                "modified": 1471713699,
                 "height": 128,
                 "width": 128,
                 "size": 15664
@@ -319,9 +314,8 @@ path | Folder relative path to read its contents.
                 "path": "/rfm/userfiles/audio.mp3",
                 "readable": 0,
                 "writable": 0,
-                "created": "18 Aug 2016 17:09",
-                "modified": "20 Aug 2016 19:21",
-                "timestamp": 1462441126,
+                "created": 1462441126,
+                "modified": 1462441126,
                 "height": 0,
                 "width": 0,
                 "size": 4387104
@@ -335,9 +329,8 @@ path | Folder relative path to read its contents.
                 "path": "/rfm/userfiles/images/",
                 "readable": 1,
                 "writable": 1,
-                "created": "02 Sep 2016 10:42",
-                "modified": "19 Oct 2016 00:24",
-                "timestamp": 1476829464
+                "created": 1476829464,
+                "modified": 1476829464
             }
         }
     ]
@@ -392,9 +385,8 @@ According to the example the matching results may be as the following:
                 "path": "/rfm/userfiles/image.png",
                 "readable": 1,
                 "writable": 1,
-                "created": "18 Aug 2016 17:09",
-                "modified": "20 Aug 2016 19:21",
-                "timestamp": 1471713699,
+                "created": 1471713699,
+                "modified": 1471713699,
                 "height": 128,
                 "width": 128,
                 "size": 15664
@@ -408,9 +400,8 @@ According to the example the matching results may be as the following:
                 "path": "/rfm/userfiles/IMPROVE.doc",
                 "readable": 1,
                 "writable": 1,
-                "created": "18 Aug 2016 17:09",
-                "modified": "20 Aug 2016 19:21",
-                "timestamp": 1462441126,
+                "created": 1462441126,
+                "modified": 1462441126,
                 "height": 0,
                 "width": 0,
                 "size": 157032
@@ -424,9 +415,8 @@ According to the example the matching results may be as the following:
                 "path": "/rfm/userfiles/folder/Impact.txt",
                 "readable": 1,
                 "writable": 1,
-                "created": "18 Aug 2016 17:09",
-                "modified": "20 Aug 2016 19:21",
-                "timestamp": 1481320912,
+                "created": 1481320912,
+                "modified": 1481320912,
                 "height": 0,
                 "width": 0,
                 "size": 6810
@@ -440,9 +430,8 @@ According to the example the matching results may be as the following:
                 "path": "/rfm/userfiles/folder/imprint/",
                 "readable": 1,
                 "writable": 1,
-                "created": "02 Sep 2016 10:42",
-                "modified": "19 Oct 2016 00:24",
-                "timestamp": 1476829464
+                "created": 1476829464,
+                "modified": 1476829464
             }
         }
     ]
@@ -489,9 +478,8 @@ name | Name of a new folder.
             "path": "/rfm/userfiles/new_folder/",
             "readable": 1,
             "writable": 1,
-            "created": "23 Oct 2016 17:11",
-            "modified": "23 Oct 2016 17:11",
-            "timestamp": 1477235480
+            "created": 1477235480,
+            "modified": 1477235480
         }
     }
 }
@@ -540,9 +528,8 @@ The following example assumes that user uploads file named "logo.png"
                 "path": "/rfm/userfiles/images/logo.png",
                 "readable": 1,
                 "writable": 1,
-                "created": "23 Oct 2016 17:19",
-                "modified": "23 Oct 2016 17:19",
-                "timestamp": 1477235998,
+                "created": 1477235998,
+                "modified": 1477235998,
                 "height": 128,
                 "width": 128,
                 "size": 15664
@@ -592,9 +579,8 @@ new | New name for the file/folder after the renaming.
             "path": "/rfm/userfiles/images/icon.png",
             "readable": 1,
             "writable": 1,
-            "created": "23 Oct 2016 17:19",
-            "modified": "23 Oct 2016 17:19",
-            "timestamp": 1477235998,
+            "created": 1477235998,
+            "modified": 1477235998,
             "height": 128,
             "width": 128,
             "size": 15664
@@ -645,9 +631,8 @@ new | Relative path of the target folder to move.
             "path": "/rfm/userfiles/images/target/logo.png",
             "readable": 1,
             "writable": 1,
-            "created": "29 Feb 2016 11:11",
-            "modified": "29 Feb 2016 11:11",
-            "timestamp": 1456740663,
+            "created": 1456740663,
+            "modified": 1456740663,
             "height": 128,
             "width": 128,
             "size": 15664
@@ -686,9 +671,8 @@ new | Relative path of the target folder to move.
             "path": "/rfm/userfiles/shared/images/",
             "readable": 1,
             "writable": 1,
-            "created": "23 Oct 2016 18:46",
-            "modified": "23 Oct 2016 18:46",
-            "timestamp": 1477241218
+            "created": 1477241218,
+            "modified": 1477241218
         }
     }
 }
@@ -790,9 +774,8 @@ content | File content (text string) obtained by [readfile](#get-readfile) metho
             "path": "/rfm/userfiles/editable.txt",
             "readable": 1,
             "writable": 1,
-            "created": "23 Oct 2016 21:37",
-            "modified": "23 Oct 2016 22:10",
-            "timestamp": 1477253443,
+            "created": 1477253443,
+            "modified": 1477253443,
             "height": 0,
             "width": 0,
             "size": 64
@@ -839,9 +822,8 @@ path | Relative path to the file or folder to delete.
             "path": "/rfm/userfiles/images/logo.png",
             "readable": 1,
             "writable": 1,
-            "created": "29 Feb 2016 11:11",
-            "modified": "29 Feb 2016 11:11",
-            "timestamp": 1456740663,
+            "created": 1456740663,
+            "modified": 1456740663,
             "height": 128,
             "width": 128,
             "size": 15664
@@ -895,9 +877,8 @@ path | Relative path to the file or folder.
             "path": "/rfm/userfiles/media/audio.mp3",
             "readable": 1,
             "writable": 1,
-            "created": "05 May 2016 11:16",
-            "modified": "05 May 2016 11:16",
-            "timestamp": 1462439783,
+            "created": 1462439783,
+            "modified": 1462439783,
             "height": 0,
             "width": 0,
             "size": 9385587
@@ -1066,9 +1047,8 @@ target | Relative path to the target folder to extract into.
                 "path": "/rfm/userfiles/extracted/empty/",
                 "readable": 1,
                 "writable": 1,
-                "created": "",
-                "modified": "20 Aug 2016 19:21",
-                "timestamp": 1494151071
+                "created": 1494151071,
+                "modified": 1494151071
             }
         },
         {
@@ -1079,9 +1059,8 @@ target | Relative path to the target folder to extract into.
                 "path": "/rfm/userfiles/extracted/audio.mp3",
                 "readable": 1,
                 "writable": 1,
-                "created": "",
-                "modified": "07 May 2017 11:57",
-                "timestamp": 1494151071,
+                "created": 1494151071,
+                "modified": 1494151071,
                 "height": 0,
                 "width": 0,
                 "size": 9385587
