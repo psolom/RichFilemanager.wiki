@@ -131,8 +131,6 @@ All options defined in the [default configuration file](https://github.com/servo
 
 `browseOnly` - Default value _false_. Allow users to browse only. Prevent upload/dowload and others interactions.
 
-`searchBox` - Default value _true_. Display search box on the bottom (left) to let user filter results on special files.
-
 `fileSorting` - Default value _"NAME_ASC"_. Sorting files criteria. See [specific page](https://github.com/servocoder/RichFilemanager/wiki/How-to-change-files-and-folders-order-in-list) for available values.
 
 `folderPosition` - Default value _"bottom"_. Position of folders in files/folders list. Takes value "bottom" or "top".
@@ -154,6 +152,12 @@ All options defined in the [default configuration file](https://github.com/servo
 `default` - Default value _"en"_. Language code to display localized messages. Available languages are listed in [languages folder](https://github.com/servocoder/RichFilemanager/tree/master/languages).
 
 `available` - Array of language codes to display in the language switcher. Listed values should correspond names of JSON translation files in the languages folder.
+
+
+
+## The _formatter_ section
+
+`datetime` - Datetime formatter object. Should contain parameters appropriate to [GlobalizeJs Date Module](https://github.com/globalizejs/globalize/blob/master/doc/api/date/date-formatter.md).
 
 
 
@@ -247,6 +251,27 @@ NOTE: The whole section is [implicit](#implicit-configuration-options). All opti
 `enabled` - Default value _true_. Enable clipboard feature. Displayed at the header and inside context menu. Visibility is based on "copy" and "move" `capabilities`.
 
 `encodeCopyUrl` - Default value _true_. Affect the "copy URL to clipboard" feature. Encode copied URL so it's safe to open in browser. Set to `false` if you want to copy URL as is.   
+
+
+
+## The _filter_ section
+
+Contains object which keys are filters names and values are file extensions that will be filtered out when the particular filter is applied.
+You are free to modify extensions list for predefined filters. Also you can extend the filters list. Just add new a line with associated extensions.
+If you added new filters make sure to update the [index.html](https://github.com/servocoder/RichFilemanager/blob/master/index.html#L69) file
+and include appropriate HTML elements so that your filters become visible in the UI.
+
+
+
+## The _search_ section 
+
+`enabled` - Default value _true_. Enable search feature. Display search box (input element) in the UI.
+
+`recursive` - Default value _false_. The search is performed relative to the currently open folder. By default it's just filtered the preloaded items (client-side approach). Set to `true` if you want to search files/folders recursively (server-side approach).
+
+`caseSensitive` - Default value _false_. Define whether the search will be case sensitive or not.
+
+`typingDelay` - Default value _500_. Enable search trigger on typing. Takes number value or _false_. Set to `false` in order to search by click the button.  
 
 
 
