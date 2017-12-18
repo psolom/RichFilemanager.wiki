@@ -124,19 +124,6 @@ When fire an error you have to add the following HTTP headers to the response (P
     header('HTTP/1.1 500 Internal Server Error');
 ```
 
-This will handle all ajax-request-related errors correct.
-However this approach will fail if an error happens while "download" API method runs.
-To handle this case you have to modify the code as the following:
-
-```php
-    $contentType = ($request_param_mode  === 'download')
-        ? 'text/html; charset=UTF-8'
-        : 'application/json';
-        
-    header('Content-Type: ' . $contentType);
-    header('HTTP/1.1 500 Internal Server Error');
-```
-
 
 # METHODS
 
