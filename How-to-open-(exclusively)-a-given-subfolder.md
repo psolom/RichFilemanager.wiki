@@ -21,7 +21,7 @@ If you interested more secure solution you have to use server-side restriction, 
 Check out solutions for some connectors:
 
 - [PHP connector](https://github.com/servocoder/RichFilemanager-PHP#specify-user-storage-folder)
-- [Java connector](https://github.com/servocoder/RichFilemanager/wiki/Java-Spring-MVC-connector#configuration) 
+- [JAVA connector](https://github.com/fabriceci/RichFilemanager-JAVA#java-part) 
 
 
 ## Combined usage

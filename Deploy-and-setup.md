@@ -23,7 +23,7 @@ Since v2.4.0 PHP connector was moved to [separate repository](https://github.com
 Checkout installation and setup guides for server-side connectors which are going to be installed as additional packages:
  
 * [[PHP connector]]
-* [[Java Spring MVC connector]]
+* [[JAVA connector]]
 * [[Python 3 Flask connector]]
 
 
@@ -47,7 +47,7 @@ The RichFilemanager is designed to work without any special configuration but **
 Check out the description of connector that you use for details:
  
 * [[PHP connector]]
-* [[Java Spring MVC connector]]
+* [[JAVA connector]]
 
 
 

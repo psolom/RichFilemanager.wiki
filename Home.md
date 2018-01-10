@@ -10,7 +10,7 @@
 ## Connectors
 
 * [[PHP connector]]
-* [[Java Spring MVC connector]]
+* [[JAVA connector]]
 * [[Python 3 Flask connector]]
 
 ## HowTo

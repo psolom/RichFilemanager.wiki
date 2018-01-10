@@ -9,16 +9,16 @@ The entry point is a script at the following location which can respond to HTTP 
 
 	[path to FileManager]/connectors/[language extension]/filemanager.[language extension]
 
-RichFilemanager currently includes entry scripts for PHP, MVC, JSP, ASP, ASHX and Node.js connectors in the following locations:
+RichFilemanager currently includes entry scripts for PHP, MVC, ASP, ASHX and Node.js connectors in the following locations:
 
 	PHP: .../connectors/php/filemanager.php
-	JSP: .../connectors/jsp/filemanager.jsp
 	ASHX: .../connectors/ashx/filemanager.ashx
 	Node.js: .../connectors/nodejs/filemanager.js
 	ASP.NET MVC: .../connectors/asp/FileManagerController.cs
-	Java: .../connectors/java/src/main/java/com/fabriceci/fmc/impl/LocalFileManager.java
 	
-Python 3 Flask connector has no entry script, see [details](https://github.com/servocoder/RichFilemanager/issues/164#issuecomment-303532091).
+[[Python 3 Flask connector]] has no entry script, see [details](https://github.com/servocoder/RichFilemanager/issues/164#issuecomment-303532091).
+
+[[JAVA connector]] suggests to use JitPack.
 
 As long as a script exists at this location to respond to requests, you may split up the code (external libraries, configuration files, etc.) however you see fit.
 

@@ -14,12 +14,12 @@ For connectors which are designed as standalone packages and located at separate
 ReadMe.md file or wiki section to get detailed information about configuration file(s) location and extensive description:
 
 * [PHP connector repository](https://github.com/servocoder/RichFilemanager-PHP)
+* [JAVA connector repository](https://github.com/fabriceci/RichFilemanager-JAVA/blob/master/src/main/resources/filemanager.config.default.properties)
 * [Python 3 Flask connector repository](https://github.com/jsooter/RichFilemanager-Python3Flask)
     
-For connectors which are part of RichFilemanager package:
+For connectors which are part of RichFilemanager package (built-in):
 
-    JSP: [.../connectors/jsp/config.properties](https://github.com/servocoder/RichFilemanager/blob/master/connectors/jsp/config.properties)
-    Java: [.../connectors/java/src/main/resources/filemanager.config.default.properties](https://github.com/servocoder/RichFilemanager/blob/master/connectors/java/src/main/resources/filemanager.config.default.properties)
+    None of built-in connectors provides standalone configuration file at the moment. 
     
 Note that not all connectors provide configuration file.
 If you haven't find a link to configuration file for your connector that means configuration options are hardcoded in the connector's code.

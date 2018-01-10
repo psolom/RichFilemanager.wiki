@@ -1,7 +1,7 @@
 #Authors
 * [Pavel Solomienko](https://github.com/servocoder) (main maintainer)
 * [Simon Georget](https://github.com/simogeo) (maintainer)
-* [Fabrice](https://github.com/fabriceci) (Java Spring MVC connector maintainer)
+* [Fabrice](https://github.com/fabriceci) (JAVA connector maintainer)
 * [Richeflits](https://github.com/richeflits) (ASHX connector maintainer)
 * [Josh](https://github.com/jsooter) (Python 3 Flask connector maintainer)
 * [Sinan](https://github.com/sinanbozkus) (ASP connector maintainer)
