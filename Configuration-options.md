@@ -95,15 +95,17 @@ $('.fm-container').richFilemanager({
             $('#modal', parent.document).find('.close').click();
         },
         beforeSetRequestParams: function (requestMethod, requestParams) {
-            // add "jwt" parameter with "your_token" value to all POST requests
-            if (requestMethod === 'POST') {
+            // add "jwt" parameter with "your_token" value to both GET and POST requests
+            if (requestMethod === 'POST' && $.isArray(requestParams)) { // form parameters
+                requestParams.push({name: "jwt", value: "your_token"});
+            } else {
                 requestParams.jwt = 'your_token';
-             }
+            }
             return requestParams;
         },
         beforeSendRequest: function (requestMethod, requestParams) {
-            // prevent all POST requests that lack "jwt" request parameter
-            if (requestMethod === 'POST' && requestParams.jwt === undefined) {
+            // prevent all GET requests that lack "jwt" request parameter
+            if (requestMethod === 'GET' && requestParams.jwt === undefined) {
                 return false;
             }
             return true;
