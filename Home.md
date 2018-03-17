@@ -1,4 +1,4 @@
-# Welcome to the Filemanager wiki!
+# Welcome to the RichFilemanager wiki!
 
 ## Configuration
 
