@@ -16,6 +16,7 @@ ReadMe.md file or wiki section to get detailed information about configuration f
 * [PHP connector repository](https://github.com/servocoder/RichFilemanager-PHP)
 * [JAVA connector repository](https://github.com/fabriceci/RichFilemanager-JAVA/blob/master/src/main/resources/filemanager.config.default.properties)
 * [Python 3 Flask connector repository](https://github.com/jsooter/RichFilemanager-Python3Flask)
+* [NodeJS connector repository](https://github.com/dekyfin/RichFilemanager-NODE)
     
 For connectors which are part of RichFilemanager package (built-in):
 
