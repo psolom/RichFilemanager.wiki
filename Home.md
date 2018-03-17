@@ -12,6 +12,7 @@
 * [[PHP connector]]
 * [[JAVA connector]]
 * [[Python 3 Flask connector]]
+* [[NodeJS connector]]
 
 ## HowTo
 
