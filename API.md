@@ -908,14 +908,16 @@ thumbnail | _(optional)_ If specified then server should return contents of imag
 
 
 
-## GET readfile 
+## GET|HEAD readfile 
 
 Outputs the content of requested file to browser.
 Intended to:
 - display file content in preview mode (if file extension is supported by viewers/editors)
 - read file requested via connector path (not absolute path), for files located outside [document root folder](https://ru.godaddy.com/help/what-is-my-websites-root-directory-9123) or hosted on remote server.
 
-**Method** - GET
+NOTE: ViewerJS file previewer performs a HEAD request right before performing a GET request. Thus HEAD requests should be allowed.
+
+**Method** - GET and HEAD
 
 Parameter | Description
 ------------ | -------------
