@@ -19,3 +19,10 @@ and wish to install / update PHP connector for it. In this case run the **update
 ## Configuration
 
 Follow the [RichFilemanager-PHP](https://github.com/servocoder/RichFilemanager-PHP) repository to find a comprehensive information.
+
+
+## Frameworks integration
+
+It's possible to integrate RichFilemanager with any known PHP framework.
+
+Some integrations are outlined at the Wiki. Follow [the link](https://github.com/servocoder/RichFilemanager-PHP/wiki#integrations) for details.
